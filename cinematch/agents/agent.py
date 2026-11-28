@@ -151,6 +151,7 @@ class AgentTurn:
     context: EveningContext = field(default_factory=EveningContext)
     pending: PendingChoice | None = None
     messages: list[ModelMessage] = field(default_factory=list)
+    tool_calls: int = 0
 
 
 class CineMatchAgent:
@@ -361,6 +362,7 @@ class CineMatchAgent:
             context=registry.context,
             pending=registry.pending,
             messages=messages,
+            tool_calls=registry.tool_calls,
         )
 
     @staticmethod
