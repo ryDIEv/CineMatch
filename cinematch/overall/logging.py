@@ -46,6 +46,23 @@ PAYLOAD_FIELDS = (
     "rule",
     "found",
     "deleted_counts",
+    # Поля событий модуля агентов — agents/140 §1: `ConsentAccepted` (`source`),
+    # `CitySaved` (`city`, `region`, `country`), `GuardrailTriggered` (`retried`),
+    # `SessionBusy` (`active_stage`, `waited_ms`), `turn` (`result`, agents/146 §10).
+    "source",
+    "city",
+    "region",
+    "country",
+    "retried",
+    "active_stage",
+    "waited_ms",
+    "result",
+    # `turn` — `tool_calls`, `model_calls` (agents/146 §10).
+    "tool_calls",
+    "model_calls",
+    # `RatingRequested` — `choice_id`, `days_since` (agents/140 §1).
+    "choice_id",
+    "days_since",
     # Поля событий загрузки каталога и очистки сессий — data/140 §1:
     # `CatalogLoadStarted`, `MoviesUpserted`, `CatalogLoadFinished`, `SessionExpired`.
     "load_id",

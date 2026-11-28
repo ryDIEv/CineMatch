@@ -115,6 +115,8 @@ class ToolRegistry:
 
         self.context: EveningContext = state.context or EveningContext()
         self.pending: PendingChoice | None = state.pending
+        # Число вызовов инструментов за ход — поле `tool_calls` журнала (146 §10).
+        self.tool_calls = 0
         self.trace: list[trace_builder.AgentTrace] = []
         # Карточки всех поисков хода: ответ проверяется только по ним
         # (contracts.md §5, п. 5). Ход может искать дважды, ослабляя критерии
@@ -133,7 +135,12 @@ class ToolRegistry:
     # --- Вспомогательное ---------------------------------------------------
 
     def notify(self, tool: str) -> None:
-        """Событие `progress(tool, <фраза>)` перед вызовом инструмента — 110 §4."""
+        """Событие `progress(tool, <фраза>)` перед вызовом инструмента — 110 §4.
+
+        Здесь же считается `tool_calls` хода для журнала: счётчик не зависит
+        от того, передан ли обработчик прогресса (146 §10).
+        """
+        self.tool_calls += 1
         if self.on_progress is not None:
             self.on_progress("tool", TOOL_PROGRESS[tool])
 
