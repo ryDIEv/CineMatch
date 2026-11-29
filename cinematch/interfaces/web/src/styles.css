@@ -1,0 +1,879 @@
+/* Оформление веб-приложения CineMatch — ui/110, прототип ui/115.
+ *
+ * Токены — таблица ui/110: «сумерки», «зал», текст, приглушённый, «проектор».
+ * Светлая и тёмная темы выбираются настройкой системы (NFR-UI-10); отдельного
+ * переключателя нет. Все анимации отключаются при prefers-reduced-motion
+ * (NFR-UI-11), фокус видим (NFR-UI-08), от 360 px нет горизонтальной прокрутки
+ * страницы (NFR-UI-09).
+ */
+
+:root {
+  color-scheme: dark;
+
+  --dusk: #211e33;
+  --hall: #2b2742;
+  --hall-2: #353051;
+  --line: #47416a;
+  --text: #efebf8;
+  --muted: #aaa3c6;
+  --projector: #f2c46d;
+  --projector-ink: #2a2110;
+  --velvet: #b9475c;
+  --user-bubble: #3c3660;
+  --shadow: 0 18px 40px -18px rgba(8, 6, 20, 0.7);
+  --title: "Prata", "Times New Roman", serif;
+  --ui: "Golos Text", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+
+    --dusk: #f1eef7;
+    --hall: #ffffff;
+    --hall-2: #f6f3fb;
+    --line: #ddd6ec;
+    --text: #231f37;
+    --muted: #6d6688;
+    --projector: #8a5d0a;
+    --projector-ink: #ffffff;
+    --velvet: #a33a4e;
+    --user-bubble: #e7e1f4;
+    --shadow: 0 18px 40px -22px rgba(40, 30, 80, 0.35);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--dusk);
+  color: var(--text);
+  font: 16px/1.55 var(--ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100%;
+}
+
+button,
+textarea,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--projector);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Каркас: боковая панель и сцена ------------------------------- */
+
+.app {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.sidebar {
+  background: var(--hall);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  padding: 22px 16px;
+  gap: 6px;
+  min-height: 0;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.brand {
+  font-family: var(--title);
+  font-size: 26px;
+  letter-spacing: 0.01em;
+  margin: 0 8px 22px;
+}
+
+.brand span {
+  color: var(--projector);
+}
+
+.nav {
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.nav:hover,
+.nav[aria-current="true"] {
+  background: var(--hall-2);
+  color: var(--text);
+}
+
+.sidebar-foot {
+  margin-top: auto;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 0 8px;
+}
+
+.stage {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+/* --- Строка города -------------------------------------------------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  border-bottom: 1px solid var(--line);
+  min-height: 56px;
+}
+
+.city {
+  color: var(--muted);
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* --- Лента ---------------------------------------------------------- */
+
+.feed {
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 32px 28px 16px;
+  scroll-behavior: smooth;
+  min-height: 0;
+}
+
+.feed-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Колонка текста уже ленты: подборка ниже занимает всю ширину (ui/110). */
+.message-agent,
+.consent-wrap {
+  max-width: 640px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message-user {
+  align-self: flex-end;
+  max-width: 520px;
+  background: var(--user-bubble);
+  padding: 10px 16px;
+  border-radius: 18px 18px 4px 18px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message-system {
+  align-self: center;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+  max-width: 640px;
+}
+
+.message-system[data-tone="error"] {
+  color: var(--text);
+  border-left: 2px solid var(--velvet);
+  padding-left: 12px;
+  text-align: left;
+}
+
+/* Скелетон ленты — состояние `loading` (ui/110). */
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.skeleton-line {
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(90deg, var(--hall-2), var(--hall), var(--hall-2));
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.skeleton-line:nth-child(1) {
+  width: 46%;
+}
+
+.skeleton-line:nth-child(2) {
+  width: 72%;
+}
+
+.skeleton-line:nth-child(3) {
+  width: 58%;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* --- Согласие -------------------------------------------------------- */
+
+.consent {
+  background: var(--hall);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+  max-width: 640px;
+}
+
+.consent-text {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* --- Ход работы ------------------------------------------------------ */
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.reel {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid var(--projector);
+  border-top-color: transparent;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- Билеты: главный элемент интерфейса ------------------------------ */
+
+.tickets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 4px 0 2px;
+  width: 100%;
+  padding: 0;
+  list-style: none;
+}
+
+/* Одна-две карточки не растягиваются на всю ширину (ui/110). */
+.tickets[data-count="1"] {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: calc((100% - 32px) / 3);
+}
+
+.tickets[data-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: calc((100% - 16px) * 2 / 3);
+}
+
+.ticket-item {
+  display: flex;
+  min-width: 0;
+}
+
+.ticket {
+  position: relative;
+  width: 100%;
+  background: var(--hall);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  text-align: left;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.ticket:hover:not([disabled]),
+.ticket:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--projector);
+}
+
+.ticket[disabled] {
+  cursor: default;
+  transform: none;
+  opacity: 0.55;
+}
+
+.ticket[data-chosen="true"] {
+  opacity: 1;
+  border-color: var(--projector);
+}
+
+.poster {
+  aspect-ratio: 8 / 7;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #fff;
+  position: relative;
+  background: var(--hall-2);
+  overflow: hidden;
+}
+
+.poster-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 8, 24, 0.1), rgba(10, 8, 24, 0.72));
+}
+
+.poster-title {
+  font-family: var(--title);
+  font-weight: 400;
+  font-size: 25px;
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  position: relative;
+  z-index: 1;
+  overflow-wrap: anywhere;
+}
+
+.poster-age {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 12px;
+  padding: 2px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 6px;
+  z-index: 1;
+}
+
+.stub {
+  border-top: 2px dashed var(--line);
+  padding: 12px 16px 16px;
+  position: relative;
+  flex: 1;
+  display: block;
+}
+
+.stub::before,
+.stub::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--dusk);
+  border: 1px solid var(--line);
+}
+
+.stub::before {
+  left: -9px;
+}
+
+.stub::after {
+  right: -9px;
+}
+
+.ticket-meta {
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ticket-genres {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.ticket-reason {
+  display: block;
+  font-size: 14px;
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.ticket-pick {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--projector);
+  font-weight: 500;
+}
+
+.ticket[disabled] .ticket-pick {
+  visibility: hidden;
+}
+
+.ticket[data-chosen="true"] .ticket-pick {
+  visibility: visible;
+}
+
+/* --- Трасса ---------------------------------------------------------- */
+
+.trace {
+  max-width: 640px;
+  border-left: 2px solid var(--line);
+  padding-left: 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.trace summary {
+  cursor: pointer;
+  color: var(--text);
+}
+
+.trace ol {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.trace li + li {
+  margin-top: 6px;
+}
+
+.trace code {
+  font-size: 13px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+/* --- Поле ввода ------------------------------------------------------ */
+
+.composer {
+  padding: 14px 28px 22px;
+  border-top: 1px solid var(--line);
+}
+
+.composer form {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  background: var(--hall);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 8px 8px 8px 16px;
+}
+
+.composer textarea {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+  border: 0;
+  background: transparent;
+  outline: none;
+  padding: 8px 0;
+  max-height: 140px;
+}
+
+.send {
+  background: var(--projector);
+  color: var(--projector-ink);
+  border: 0;
+  border-radius: 11px;
+  padding: 9px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  flex: none;
+}
+
+.send:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.composer-hint {
+  max-width: 900px;
+  margin: 8px auto 0;
+  font-size: 13px;
+  color: var(--muted);
+  min-height: 1.2em;
+}
+
+/* --- Панели поверх чата: история и мои данные ------------------------ */
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 6, 20, 0.55);
+  z-index: 4;
+}
+
+.drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(420px, 100vw);
+  background: var(--hall);
+  border-left: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  overflow-y: auto;
+  z-index: 5;
+}
+
+.drawer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.drawer h2 {
+  font-family: var(--title);
+  font-weight: 400;
+  font-size: 24px;
+  margin: 0;
+}
+
+.close {
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px 10px;
+  cursor: pointer;
+  flex: none;
+}
+
+.drawer-empty {
+  color: var(--muted);
+  margin: 0;
+}
+
+.drawer-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.drawer-poster {
+  width: 44px;
+  aspect-ratio: 2 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--hall-2);
+  flex: none;
+}
+
+.drawer-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.drawer-row-text {
+  min-width: 0;
+}
+
+.drawer-row-title {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.drawer-score {
+  font-family: var(--title);
+  font-size: 22px;
+  color: var(--projector);
+  align-self: center;
+}
+
+.drawer small {
+  color: var(--muted);
+}
+
+.drawer-facts {
+  margin: 0;
+}
+
+.drawer-facts dt {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.drawer-facts dd {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
+/* --- Поле города ------------------------------------------------------ */
+
+.city-search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.city-search input {
+  flex: 1 1 12rem;
+  min-width: 0;
+  background: var(--hall-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 12px;
+  color: inherit;
+}
+
+.city-search input[aria-invalid="true"] {
+  border-color: var(--velvet);
+}
+
+.city-list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.city-list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.city-list button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+
+.city-list button:hover,
+.city-list button:focus-visible {
+  background: var(--hall-2);
+}
+
+.city-status {
+  margin: 8px 0 0;
+  min-height: 1.2em;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.city-status[data-state="saved"] {
+  color: var(--projector);
+}
+
+.city-status[data-state="clarify"] {
+  color: var(--text);
+}
+
+/* Ошибка города: текст основным цветом, «бархат» — только линией. Красный
+   `--velvet` на «зале» даёт контраст 2,8 и не проходит AA (NFR-UI-07). */
+.city-status[data-state="error"] {
+  color: var(--text);
+  border-left: 2px solid var(--velvet);
+  padding-left: 10px;
+}
+
+.ghost {
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 9px 18px;
+  cursor: pointer;
+}
+
+.delete-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.delete-question {
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--hall-2);
+}
+
+/* --- Узкий экран: верхняя полоса, карточки листаются ----------------- */
+
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .sidebar {
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 16px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto;
+  }
+
+  /* На узком экране — верхняя полоса в одну строку, как в прототипе. */
+  .sidebar nav {
+    flex-direction: row;
+    flex-wrap: nowrap;
+  }
+
+  .brand {
+    margin: 0 12px 0 0;
+    font-size: 22px;
+    white-space: nowrap;
+  }
+
+  .nav {
+    padding: 8px 10px;
+    white-space: nowrap;
+  }
+
+  .sidebar-foot {
+    display: none;
+  }
+
+  .stage {
+    height: auto;
+  }
+
+  .tickets {
+    grid-template-columns: repeat(3, 72%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+    max-width: none;
+  }
+
+  .tickets[data-count="1"],
+  .tickets[data-count="2"] {
+    grid-template-columns: repeat(3, 72%);
+  }
+
+  .ticket-item {
+    scroll-snap-align: start;
+  }
+
+  /* Панель «поверх чата» на узком экране занимает его целиком — иначе от чата
+     остаётся полоска в 0 px и текст обрезается по краю. */
+  .drawer {
+    width: 100%;
+    border-left: 0;
+  }
+
+  .topbar,
+  .feed,
+  .composer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .feed {
+    padding-top: 20px;
+  }
+}
+
+@media (max-width: 420px) {
+  .poster-title {
+    font-size: 21px;
+  }
+
+  .drawer {
+    padding: 18px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

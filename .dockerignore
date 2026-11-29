@@ -18,3 +18,7 @@ tests/
 documents/
 docs/
 .DS_Store
+
+# Веб-приложение: зависимости и сборка ставятся и собираются внутри образа
+cinematch/interfaces/web/node_modules/
+cinematch/interfaces/web/dist/
