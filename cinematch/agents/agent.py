@@ -373,6 +373,7 @@ class CineMatchAgent:
             found=registry.found_cards(),
             available=registry.best_found,
             context=registry.context,
+            excluded_genres=registry.excluded_genres,
         )
 
     async def _first_attempt(

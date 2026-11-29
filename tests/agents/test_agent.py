@@ -41,6 +41,7 @@ from cinematch.agents.guardrails import (
 )
 from cinematch.agents.llm import LlmModels, MeteredModel, TurnUsage
 from cinematch.agents.prompt_loader import PromptLibrary, load_prompts
+from cinematch.agents.tools import MAX_EXCLUDE_GENRES
 from cinematch.data.schemas import PreferenceProfile
 from cinematch.overall.contracts import (
     AgentOutput,
@@ -533,6 +534,46 @@ async def test_new_context_is_used_by_find_movies_in_same_turn(
     assert call["max_runtime"] == 100
 
 
+async def test_sixth_user_ban_does_not_fail_answer_check(prompts: PromptLibrary) -> None:
+    """Шестой запрет в контексте не передаётся, значит, и не отклоняет фильм (ADR-051).
+
+    Предел `exclude_genres` — 5 (data/130 §4.4), поэтому жанр сверх пятого в
+    запрос не уходит. Проверка ответа сверяется с фактическим списком хода:
+    иначе законная выдача давала бы повтор и `LLM_INVALID_OUTPUT`.
+    """
+    data = fake_user_with_ratings()
+    bans = ["Ужасы", "Триллер", "Фантастика", "Приключения", "Семейный", "Комедия"]
+    state = SessionState(stage="dialog", context=EveningContext(genre_avoid=bans))
+    # Фильм 1 — «Драма, Комедия»: его комедийный жанр — шестой в запретах.
+    script = Script(
+        steps=[
+            ("tool", "find_movies", {}),
+            (
+                "answer",
+                _answer(
+                    "Вот три фильма на вечер:",
+                    kind="recommendations",
+                    movie_ids=[21, 17, 1],
+                    reasons=["Спокойная драма.", "Проверенное кино.", "Тёплая история."],
+                ),
+                None,
+            ),
+        ]
+    )
+    agent = _agent(script, data, prompts)
+
+    turn = await agent.run(
+        user_id=DEFAULT_USER_ID,
+        message="ничего из перечисленного, но вечер свободен",
+        state=state,
+    )
+
+    call = data.last_call("find_movies").arguments
+    assert call["exclude_genres"] == bans[:MAX_EXCLUDE_GENRES]
+    assert 1 in turn.output.movie_ids
+    assert script.calls == 2, "один вызов find_movies и один ответ, без повтора"
+
+
 async def test_weakening_keeps_runtime_and_bans(prompts: PromptLibrary) -> None:
     """Ослабление критериев не трогает время и запреты (120 §2.1)."""
     data = fake_user_with_ratings()
@@ -798,6 +839,25 @@ def test_validate_output_rejects_text_over_limit() -> None:
     errors = validate_output(output, found=[])
 
     assert any("text" in error for error in errors)
+
+
+def test_validate_output_uses_genres_actually_sent_to_search() -> None:
+    """Проверка запретов идёт по фактическому `exclude_genres` хода (ADR-051).
+
+    Шестой запрет в запрос не уходит (data/130 §4.4), поэтому фильм с таким
+    жанром законен. Без `excluded_genres` (поиска не было) проверка по-прежнему
+    смотрит на полный `context.genre_avoid`.
+    """
+    bans = ["Ужасы", "Триллер", "Фантастика", "Приключения", "Семейный", "Комедия"]
+    card = MovieCard(
+        movie_id=1, tmdb_id=1, title="Фильм", vote_count=10, genres=["Комедия", "Драма"]
+    )
+    output = AgentOutput(kind="recommendations", text="Вот фильм:", movie_ids=[1], reasons=["Раз."])
+    context = EveningContext(genre_avoid=bans)
+
+    assert validate_output(output, found=[card], context=context, excluded_genres=bans[:5]) == []
+    errors = validate_output(output, found=[card], context=context)
+    assert any("запрещённый жанр" in error for error in errors)
 
 
 def test_format_profile_matches_placeholder_table() -> None:

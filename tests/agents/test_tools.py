@@ -139,9 +139,9 @@ def test_genre_wishes_exempt_automatic_ban() -> None:
 def test_exclude_genres_fits_limit_by_dropping_automatic_bans() -> None:
     """При переполнении первыми отбрасываются профильные запреты (ADR-051).
 
-    Пользовательские запреты не отбрасываются никогда, а запреты, которых нет
-    в справочнике жанров, не передаются вовсе: иначе модуль данных ответил бы
-    `UNKNOWN_GENRE`.
+    Пользовательские запреты в пределах лимита не отбрасываются, а запреты,
+    которых нет в справочнике жанров, не передаются вовсе: иначе модуль данных
+    ответил бы `UNKNOWN_GENRE`.
     """
     data = fake_user_with_ratings()
     profile = _profile(**{"Ужасы": -0.9, "Триллер": -0.8, "Фантастика": -0.4, "Приключения": -0.3})
@@ -156,6 +156,60 @@ def test_exclude_genres_fits_limit_by_dropping_automatic_bans() -> None:
     # Слабее всех профильный запрет «Приключения» — он и уходит первым.
     assert "Приключения" not in exclude
     assert "Ужасы" in exclude
+
+
+def test_exclude_genres_keeps_all_user_bans_over_model_genres() -> None:
+    """4 жанра модели и 3 запрета пользователя — ровно 5 в запросе (data/130 §4.4).
+
+    Приоритет: сначала `context.genre_avoid`, затем жанры модели; автоматических
+    запретов здесь нет, поэтому все три слова пользователя попадают в запрос.
+    """
+    data = fake_user_with_ratings()
+    registry = _registry(data)
+    registry.context = EveningContext(
+        genre_avoid=["Ужасы", "Триллер", "Фантастика"],
+    )
+
+    result = registry.find_movies(
+        genres=["Драма"], exclude_genres=["Приключения", "Семейный", "Комедия", "Драма"]
+    )
+
+    assert not isinstance(result, dict), "INVALID_PARAM быть не должно"
+    exclude = data.last_call("find_movies").arguments["exclude_genres"]
+    assert len(exclude) == MAX_EXCLUDE_GENRES
+    assert {"Ужасы", "Триллер", "Фантастика"} <= set(exclude)
+    # Мест осталось два: влезли первые жанры модели, остальные отброшены.
+    assert {"Приключения", "Семейный"} <= set(exclude)
+
+
+def test_exclude_genres_truncates_user_bans_to_five() -> None:
+    """6 запретов пользователя — в запрос идут первые пять, вызов успешен."""
+    data = fake_user_with_ratings()
+    registry = _registry(data)
+    context_bans = ["Ужасы", "Триллер", "Фантастика", "Приключения", "Семейный", "Комедия"]
+    registry.context = EveningContext(genre_avoid=context_bans)
+
+    result = registry.find_movies()
+
+    assert not isinstance(result, dict), "INVALID_PARAM быть не должно"
+    exclude = data.last_call("find_movies").arguments["exclude_genres"]
+    assert exclude == context_bans[:MAX_EXCLUDE_GENRES]
+    assert "Комедия" not in exclude
+    assert registry.excluded_genres == context_bans[:MAX_EXCLUDE_GENRES]
+
+
+def test_exclude_genres_remembers_genres_actually_sent() -> None:
+    """Проверка ответа получает объединение жанров по всем вызовам хода."""
+    data = fake_user_with_ratings()
+    registry = _registry(data)
+    registry.context = EveningContext(genre_avoid=["Ужасы", "Триллер", "Фантастика"])
+
+    registry.find_movies(exclude_genres=["Приключения", "Семейный"])
+    first = list(registry.excluded_genres or [])
+    registry.find_movies(exclude_genres=["Комедия"])
+
+    assert set(first) <= set(registry.excluded_genres or [])
+    assert {"Ужасы", "Триллер", "Фантастика"} <= set(registry.excluded_genres or [])
 
 
 def test_tool_error_is_returned_to_model_as_result() -> None:
