@@ -8,14 +8,20 @@ from __future__ import annotations
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from typing import Annotated, Any
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI, Request
+from fastapi.responses import JSONResponse
 
 from cinematch.agents.prompt_loader import PromptLibrary, load_prompts
-from cinematch.data.api import get_catalog_size
 from cinematch.data.db import init_database
 from cinematch.overall.config import Settings, load_settings
+from cinematch.overall.errors import ServiceError
 from cinematch.overall.logging import write_event
+
+from .dependencies import DataPort, get_data
+from .errors import error_response
+from .routes import api_router
 
 
 @asynccontextmanager
@@ -33,7 +39,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     prompts: PromptLibrary = load_prompts()
     app.state.prompts = prompts
     init_database(settings.db_path)
-    write_event("backend_ready", payload={"stage": "startup", "count": get_catalog_size()})
+    catalog_size = get_data().get_catalog_size()
+    write_event("backend_ready", payload={"stage": "startup", "count": catalog_size})
     yield
 
 
@@ -47,11 +54,22 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
-    @application.get("/api/v1/health")
-    def health() -> dict[str, object]:
-        """Проверка работы: `{"status": "ok", "catalog_size": N}` (ui/130)."""
-        return {"status": "ok", "catalog_size": get_catalog_size()}
+    @application.exception_handler(ServiceError)
+    async def service_error_handler(_request: Request, error: ServiceError) -> JSONResponse:
+        """Ошибка модулей без потока — `{"code", "message"}` contracts §6.
 
+        `DATA_UNAVAILABLE` в таблице описан только как `AgentResponse.error`;
+        для REST-ответов используется 503 (тот же код и текст, см. описание
+        изменения).
+        """
+        return error_response(error.code, message=error.message)
+
+    @application.get("/api/v1/health")
+    def health(data: Annotated[DataPort, Depends(get_data)]) -> dict[str, Any]:
+        """Проверка работы: `{"status": "ok", "catalog_size": N}` (ui/130)."""
+        return {"status": "ok", "catalog_size": data.get_catalog_size()}
+
+    application.include_router(api_router)
     return application
 
 
