@@ -291,13 +291,16 @@ def history_records(messages: list[ModelMessage]) -> list[dict]:
 
     `SessionState.messages` хранит историю Pydantic AI в JSON-режиме, но тексты
     системных промптов в неё не попадают (contracts §2.5, ADR-047); предел 20
-    соблюдает оркестратор.
+    соблюдает оркестратор. Промпт идёт `instructions` и лежит в JSON-записи
+    запроса — это те же системные тексты, поэтому поле тоже очищается: иначе
+    промпт попадал бы в базу и раздувал историю на каждом ходе.
     """
     records = TYPE_ADAPTER.dump_python(list(messages), mode="json")
     cleaned: list[dict] = []
     for record in records:
         item = dict(record)
         if item.get("kind") == "request":
+            item["instructions"] = None
             parts = [
                 part for part in item.get("parts", []) if part.get("part_kind") != "system-prompt"
             ]

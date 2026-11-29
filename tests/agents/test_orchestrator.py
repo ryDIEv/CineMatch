@@ -17,10 +17,12 @@ from typing import Any
 import pytest
 from pydantic_ai.messages import (
     ModelMessage,
+    ModelRequest,
     ModelResponse,
     SystemPromptPart,
     TextPart,
     ToolCallPart,
+    UserPromptPart,
 )
 from pydantic_ai.models.function import AgentInfo, FunctionModel
 
@@ -38,6 +40,7 @@ from cinematch.agents.orchestrator import (
     START_GREETING,
     UNSAFE_TEXT,
     Orchestrator,
+    history_records,
     is_turn_active,
     looks_like_question,
     match_city_option,
@@ -122,7 +125,13 @@ class Script:
         return ModelResponse(parts=[ToolCallPart(tool_name=tool.name, args={"response": value})])
 
     def system_texts(self) -> list[str]:
-        """Тексты системных частей, которые получила модель агента."""
+        """Тексты системных частей, которые получила модель агента.
+
+        Промпт передаётся `instructions` (agent.py: история сессии хранится без
+        системных частей), поэтому он лежит в `ModelRequest.instructions`, а не
+        в `SystemPromptPart`; старый вариант оставлен на случай прямого вызова
+        модели.
+        """
         for messages in self.seen:
             parts = [
                 part.content
@@ -130,8 +139,14 @@ class Script:
                 for part in message.parts
                 if isinstance(part, SystemPromptPart)
             ]
-            if parts and any("CineMatch" in text for text in parts):
-                return parts
+            instructions = [
+                message.instructions
+                for message in messages
+                if getattr(message, "instructions", None)
+            ]
+            texts = [*parts, *instructions]
+            if texts and any("CineMatch" in text for text in texts):
+                return texts
         return []
 
 
@@ -1031,3 +1046,27 @@ async def test_ts_ag_14_context_merge_keeps_previous_values(
     context = data.get_session_state(DEFAULT_USER_ID).context
     assert context.genre_avoid == []
     assert context.mood == "tired"
+
+
+def test_history_records_drop_system_prompt_text() -> None:
+    """В истории сессии нет системных текстов — contracts §2.5, ADR-047.
+
+    Промпт идёт `instructions` (agent.py), поэтому Pydantic AI пишет его в JSON
+    запроса полем `instructions`. Без очистки он оседал бы в базе и приходил
+    обратно на каждом ходе; `SystemPromptPart` вырезается так же.
+    """
+    request = ModelRequest(
+        parts=[
+            SystemPromptPart(content="Ты — CineMatch, тестовый промпт."),
+            UserPromptPart(content="привет"),
+        ],
+        instructions="Ты — CineMatch, тестовый промпт.",
+    )
+
+    records = history_records([request])
+
+    assert records, "запись с текстом пользователя должна сохраниться"
+    assert all(record.get("instructions") is None for record in records)
+    dumped = json.dumps(records, ensure_ascii=False)
+    assert "CineMatch" not in dumped
+    assert "привет" in dumped

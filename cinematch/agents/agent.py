@@ -300,7 +300,12 @@ class CineMatchAgent:
 
         return Agent(
             output_type=AgentOutput,
-            system_prompt=parts,
+            # Промпт идёт `instructions`, а не `system_prompt`: история сессии
+            # хранится без системных частей (contracts §2.5), и со второго хода
+            # Pydantic AI не подставлял бы `system_prompt`, считая, что история
+            # несёт его сама. `instructions` пересылаются на каждом запросе,
+            # поэтому правила, профиль и контекст действуют в каждом ходе.
+            instructions=parts,
             # Порядок — 130 §4: extract_context первым, затем инструменты данных.
             tools=[self.extract_tool(registry), *registry.tools()],
             deps_type=ToolRegistry,
