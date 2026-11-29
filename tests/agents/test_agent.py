@@ -40,6 +40,7 @@ from cinematch.agents.guardrails import (
     validate_output,
 )
 from cinematch.agents.llm import LlmModels, MeteredModel, TurnUsage
+from cinematch.agents.orchestrator import decode_history, history_records
 from cinematch.agents.prompt_loader import PromptLibrary, load_prompts
 from cinematch.agents.tools import MAX_EXCLUDE_GENRES
 from cinematch.data.schemas import PreferenceProfile
@@ -57,6 +58,25 @@ from tests.fakes.fake_data import DEFAULT_USER_ID, fake_user_with_ratings
 @pytest.fixture(scope="module")
 def prompts() -> PromptLibrary:
     return load_prompts()
+
+
+def _prompt_texts(messages: list[ModelMessage]) -> list[str]:
+    """Системные тексты вызова: `instructions` и `SystemPromptPart`.
+
+    Промпт идёт `instructions` (agent.py: история сессии хранится без системных
+    частей, contracts §2.5), поэтому он лежит в `ModelRequest.instructions`;
+    `SystemPromptPart` остаётся для прямых вызовов модели.
+    """
+    parts = [
+        part.content
+        for message in messages
+        for part in message.parts
+        if isinstance(part, SystemPromptPart)
+    ]
+    instructions = [
+        message.instructions for message in messages if getattr(message, "instructions", None)
+    ]
+    return [*parts, *instructions]
 
 
 def _is_extractor(info: AgentInfo) -> bool:
@@ -115,14 +135,9 @@ class Script:
     def system_texts(self) -> list[str]:
         """Тексты системных сообщений первого вызова агента."""
         for messages in self.seen:
-            parts = [
-                part.content
-                for message in messages
-                for part in message.parts
-                if isinstance(part, SystemPromptPart)
-            ]
-            if parts:
-                return parts
+            texts = _prompt_texts(messages)
+            if texts:
+                return texts
         return []
 
 
@@ -238,6 +253,47 @@ async def test_prompt_placeholders_are_filled(prompts: PromptLibrary) -> None:
     assert "Драма +0,352; Ужасы −0,222" in prompt
     assert "{today}" not in prompt
     assert "{profile}" not in prompt
+
+
+async def test_second_turn_with_history_keeps_system_prompt(prompts: PromptLibrary) -> None:
+    """На повторном ходе промпт доходит до модели: история хранится без него.
+
+    `SessionState.messages` не содержит системных текстов (contracts §2.5), а
+    Pydantic AI с переданной историей не подставляет `system_prompt` заново —
+    поэтому промпт идёт `instructions` и пересылается в каждом ходе. Проверка
+    ловит регресс: без неё правила, профиль, контекст и подсказка о нажатии на
+    карточку пропадали со второго сообщения.
+    """
+    data = fake_user_with_ratings()
+    script = Script(steps=[("answer", _answer(), None)])
+    agent = _agent(script, data, prompts)
+
+    first = await agent.run(
+        user_id=DEFAULT_USER_ID,
+        message="привет",
+        state=SessionState(stage="dialog"),
+        city="Москва",
+        today="28 ноября 2026",
+    )
+    # История сохраняется так же, как в сессии: без системных текстов.
+    history = decode_history(history_records(first.messages))
+    assert all(not record.get("instructions") for record in history_records(first.messages))
+    script.seen.clear()
+
+    await agent.run(
+        user_id=DEFAULT_USER_ID,
+        message="беру второй",
+        state=SessionState(stage="dialog", last_shown_ids=[2]),
+        city="Москва",
+        today="28 ноября 2026",
+        history=history,
+        movie_id=2,
+    )
+
+    prompt = "\n".join(_prompt_texts(script.seen[-1]))
+    assert "Ты — CineMatch" in prompt
+    assert "Город пользователя: Москва." in prompt
+    assert "Человек нажал карточку фильма с movie_id=2." in prompt
 
 
 async def test_profile_is_not_requested_by_tool_during_selection(
@@ -364,7 +420,9 @@ async def test_invalid_output_is_retried_once_with_retry_prompt(
         if getattr(message, "instructions", None)
     ]
     assert retry_instructions
-    assert "не прошёл проверку" in retry_instructions[0]
+    # Основной промпт теперь идёт `instructions`, поэтому причина повтора —
+    # отдельная запись среди них, а не единственная.
+    assert any("не прошёл проверку" in text for text in retry_instructions)
 
 
 async def test_second_invalid_output_raises_llm_invalid_output(
@@ -437,7 +495,7 @@ async def test_movie_outside_search_is_rejected_and_retried(
         for message in script.seen[-1]
         if getattr(message, "instructions", None)
     ]
-    assert retry and "movie_ids" in retry[0]
+    assert retry and any("movie_ids" in text for text in retry)
 
 
 def test_merge_context_scalars_keep_previous_values() -> None:

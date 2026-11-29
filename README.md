@@ -79,6 +79,61 @@ docker compose run --rm backend python -m scripts.load_catalog
 
 Переменные и значения по умолчанию — [config.md](documents/overall/config.md); файл базы — `cinematch.db`.
 
+## Демонстрация
+
+Путь проверки из [замечаний проверки № 2](docs-review-todo.md) — от чистой копии до подборки на живой модели. Нужны Docker с Compose, ключ TMDB API и ключ RouterAI.
+
+1. Скопировать образец и вписать три обязательные переменные ([config.md §1](documents/overall/config.md#1-переменные-окружения)):
+
+   ```bash
+   cp .env.example .env      # TMDB_API_KEY, LLM_API_KEY, LLM_MODEL
+   ```
+
+2. Поднять приложение и дождаться готовности backend:
+
+   ```bash
+   docker compose up --build -d
+   curl -s localhost:8080/api/v1/health        # {"status": "ok", "catalog_size": 0}
+   ```
+
+3. Один раз загрузить каталог из TMDB (`pages`, годы и порог голосов — [110 данных](documents/data/110.ui-ux.md)):
+
+   ```bash
+   docker compose run --rm backend python -m scripts.load_catalog
+   curl -s localhost:8080/api/v1/health        # {"status": "ok", "catalog_size": N}
+   ```
+
+4. Открыть http://localhost:8080. Согласие, город и диалог идут через `/api/v1`; веб-чат модуля интерфейса пока не собран — заглушка каркаса показывает только `/api/v1/health`.
+
+5. Пока интерфейса нет, тот же путь воспроизводится запросами — так проверяется, что агент отвечает, а не макет:
+
+   ```bash
+   # открытие: /start отвечает приветствием этапа и модель не вызывает
+   curl -sN -X POST localhost:8080/api/v1/messages \
+        -H 'content-type: application/json' -d '{"text": "/start"}'
+
+   # согласие кнопкой и город: модель на этих этапах не вызывается
+   curl -s -X POST localhost:8080/api/v1/consent \
+        -H 'content-type: application/json' -d '{"accepted": true}'
+   curl -sN -X POST localhost:8080/api/v1/messages \
+        -H 'content-type: application/json' -d '{"text": "Москва"}'
+
+   # свободная фраза, набранная рукой; ответ — поток SSE
+   curl -sN -X POST localhost:8080/api/v1/messages \
+        -H 'content-type: application/json' \
+        -d '{"text": "Устал после работы, вечером буду один, есть полтора часа. Подбери три фильма, только без ужасов."}'
+   ```
+
+   В потоке видно `progress` (`classify` → `tool` → `check`), затем `response`: три карточки с `movie_id` из загруженного каталога и `trace` с вызовами инструментов (`extract_context`, `get_weather`, `find_movies`). Порядок событий — [130 интерфейса](documents/ui/130.api-contracts.md), тексты — [contracts §3](documents/overall/contracts.md#3-сообщения-о-ходе-работы).
+
+6. Журнал backend (`docker compose logs backend`) содержит записи-конверты `turn` с `model_calls`, `tokens_in`, `tokens_out` и `result`; ключей и текста сообщения в нём нет ([NFR-AG-08, NFR-AG-13](documents/agents/075.nfr.md)). Фильмов вне каталога в подборке нет: модель выбирает только из результатов `find_movies` этого хода.
+
+Автоматическая проверка того же пути — `tests/agents/test_llm_smoke.py`: согласие, город и подбор на настоящей модели и временной базе с фикстурой каталога. Прогон требует ключей:
+
+```bash
+uv run pytest -m llm          # по умолчанию llm-тесты пропускаются
+```
+
 ## Структура репозитория
 
 ```

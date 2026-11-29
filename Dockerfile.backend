@@ -7,6 +7,11 @@ ENV PYTHONUNBUFFERED=1 \
     UV_LINK_MODE=copy \
     UV_PROJECT_ENVIRONMENT=/app/.venv
 
+# Окружение проекта — первым в PATH: команды из build.md §4 вызываются как
+# `python -m scripts.load_catalog`, и без этого они попадали бы в системный
+# python образа, где нет зависимостей проекта.
+ENV PATH="/app/.venv/bin:$PATH"
+
 WORKDIR /app
 
 # uv ставится отдельным слоем: версия фиксирована, чтобы сборки совпадали.
@@ -16,8 +21,12 @@ COPY --from=ghcr.io/astral-sh/uv:0.13.9 /uv /usr/local/bin/uv
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
 
-# Затем код и установка пакета.
-COPY README.md ./
+# Затем код и установка пакета. Миграции, alembic.ini и CLI загрузки каталога
+# нужны в образе: `init_database()` применяет `alembic upgrade head` при старте
+# (build.md §3, п. 4), а `scripts.load_catalog` — команда из build.md §4.
+COPY README.md alembic.ini ./
+COPY migrations ./migrations
+COPY scripts ./scripts
 COPY cinematch ./cinematch
 RUN uv sync --frozen --no-dev
 
