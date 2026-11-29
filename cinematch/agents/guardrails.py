@@ -12,9 +12,10 @@
 4. число фильмов: ровно 3, если поиск вернул не меньше трёх, иначе — сколько
    вернул поиск;
 5. в `kind = question` не больше одного вопроса;
-6. ни один фильм не содержит жанр из `genre_avoid`; автоматические запреты
-   приходят в том же `exclude_genres`, поэтому отдельного шага нет
-   (120 §5, п. 7; ADR-051).
+6. ни один фильм не содержит жанр из фактического `exclude_genres` хода;
+   автоматические запреты приходят в том же списке, поэтому отдельного шага
+   нет (120 §5, п. 7; ADR-051); запреты сверх лимита в запрос не попадают
+   и проверку не отклоняют.
 
 Свободное время не ослабляется никогда: фильм длиннее `available_minutes` —
 ошибка проверки (contracts.md §5, п. 6; 120 §2.1).
@@ -37,13 +38,18 @@ def validate_output(
     found: list[MovieCard],
     available: int | None = None,
     context: EveningContext | None = None,
+    excluded_genres: list[str] | None = None,
 ) -> list[str]:
     """Причины, по которым ответ не прошёл проверку; пусто — ответ годен.
 
     `found` — все карточки, которые `find_movies` вернул за этот ход: модель
     может искать повторно, ослабляя критерии (120 §2.1), поэтому допустимы
     фильмы из любого поиска хода. `available` — размер лучшей выдачи хода:
-    по нему решается, требует ли документ ровно три фильма.
+    по нему решается, требует ли документ ровно три фильма. `excluded_genres`
+    — жанры, фактически ушедшие в `find_movies` за ход: при переполнении
+    лимита часть запретов пользователя не передаётся, и фильм с таким жанром
+    отклонять нельзя (ADR-051). `None` — поиска не было, проверка смотрит
+    на полный `context.genre_avoid`.
     """
     errors: list[str] = []
     by_id = {card.movie_id: card for card in found}
@@ -82,17 +88,25 @@ def validate_output(
         errors.append("text: в вопросе не больше одного знака «?»")
 
     if context is not None:
-        errors.extend(_context_errors(output, by_id, context))
+        errors.extend(_context_errors(output, by_id, context, excluded_genres))
 
     return errors
 
 
 def _context_errors(
-    output: AgentOutput, by_id: dict[int, MovieCard], context: EveningContext
+    output: AgentOutput,
+    by_id: dict[int, MovieCard],
+    context: EveningContext,
+    excluded_genres: list[str] | None = None,
 ) -> list[str]:
-    """Запрещённые жанры и свободное время — жёсткие ограничения (contracts.md §5)."""
+    """Запрещённые жанры и свободное время — жёсткие ограничения (contracts.md §5).
+
+    `excluded_genres` — фактический `exclude_genres` хода; если поиска не было,
+    проверка смотрит на полный `context.genre_avoid`, как раньше.
+    """
     errors: list[str] = []
-    avoid = {normalize_genre(name) for name in context.genre_avoid or []}
+    avoid_source = excluded_genres if excluded_genres is not None else context.genre_avoid
+    avoid = {normalize_genre(name) for name in avoid_source or []}
     for movie_id in output.movie_ids:
         card = by_id.get(movie_id)
         if card is None:

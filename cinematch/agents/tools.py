@@ -6,7 +6,9 @@
 * модель передаёт только содержательные параметры, а `user_id`, `exclude_ids`,
   `mood`, `choice_id` и `source` подставляет код (ADR-008, ADR-050);
 * `exclude_genres` объединяется с `SessionState.context.genre_avoid`, поэтому
-  снять запрет пользователя модель не может (130 §4, п. 1);
+  снять запрет пользователя модель не может (130 §4, п. 1); лимит
+  `MAX_EXCLUDE_GENRES` держит модуль данных (data/130 §4.4), поэтому запреты
+  пользователя сверх пятого в запрос не попадают;
 * автоматические запреты жанров — из таблицы настроения и профиля с весом
   ≤ −0,15, кроме жанров из `genre_wishes` (ADR-051);
 * `max_runtime` не ослабляется: при заданном `available_minutes` действует
@@ -126,6 +128,12 @@ class ToolRegistry:
         # фильма (120 §5, п. 4). Ослабление критериев (120 §2.1) расширяет
         # выдачу, поэтому лучшая выдача — это и есть последняя.
         self.best_found = 0
+        # Жанры, фактически ушедшие в `find_movies` за ход: объединение по всем
+        # успешным вызовам. Проверка ответа сверяет фильмы с этим списком, а не
+        # с полным `context.genre_avoid`: запреты сверх лимита в запрос не
+        # попадают и не должны отклонять законную выдачу. `None` — поиска в
+        # ходе не было, проверка работает по контексту, как раньше.
+        self.excluded_genres: list[str] | None = None
 
         # Справочник жанров: автоматические запреты добавляются только
         # названиями из него, иначе модуль данных ответил бы `UNKNOWN_GENRE`.
@@ -157,6 +165,22 @@ class ToolRegistry:
     def found_cards(self) -> list[MovieCard]:
         """Карточки, из которых модель могла выбирать фильмы в этом ходе."""
         return list(self.found.values())
+
+    def _remember_excluded(self, exclude: list[str] | None) -> None:
+        """Запомнить жанры, фактически ушедшие в `find_movies` за ход.
+
+        Проверка ответа сверяет фильмы с объединением по всем вызовам хода:
+        запреты сверх лимита в запрос не попадают, значит, и отклонять
+        законную выдачу не должны (120 §5, ADR-051).
+        """
+        merged = list(self.excluded_genres or [])
+        seen = {normalize_genre(name) for name in merged}
+        for name in exclude or []:
+            key = normalize_genre(name)
+            if key not in seen:
+                seen.add(key)
+                merged.append(name)
+        self.excluded_genres = merged
 
     @staticmethod
     def _error(error: ToolError) -> dict[str, dict[str, str]]:
@@ -209,24 +233,49 @@ class ToolRegistry:
         return min(requested, mood_runtime)
 
     def _exclude_genres(self, requested: list[str] | None) -> list[str] | None:
-        """Объединить `exclude_genres` модели с запретами пользователя и кода."""
+        """Объединить `exclude_genres` модели с запретами пользователя и кода.
+
+        Лимит `MAX_EXCLUDE_GENRES` — предел модуля данных (data/130 §4.4).
+        Приоритет при переполнении: сначала `context.genre_avoid` (слова
+        пользователя, сверх пятого отбрасываются), затем жанры модели, затем
+        автоматические запреты профиля и настроения — они занимают только
+        оставшиеся места (ADR-051).
+        """
         merged: list[str] = []
         seen: set[str] = set()
 
         def add(name: str) -> None:
-            key = normalize_genre(name)
+            canonical = self._canonical.get(normalize_genre(name), name)
+            key = normalize_genre(canonical)
             if key not in seen:
                 seen.add(key)
-                merged.append(name)
+                merged.append(canonical)
 
-        for name in [*(requested or []), *(self.context.genre_avoid or [])]:
-            add(self._canonical.get(normalize_genre(name), name))
+        # Запреты пользователя — первыми: дубликаты схлопываются после
+        # приведения к каноническому названию, лишние сверх пятого отбрасываются.
+        user_bans: list[str] = []
+        user_seen: set[str] = set()
+        for name in self.context.genre_avoid or []:
+            canonical = self._canonical.get(normalize_genre(name), name)
+            key = normalize_genre(canonical)
+            if key not in user_seen:
+                user_seen.add(key)
+                user_bans.append(canonical)
+        for name in user_bans[:MAX_EXCLUDE_GENRES]:
+            add(name)
 
+        # Жанры модели — после пользовательских и только на оставшиеся места.
+        for name in requested or []:
+            if len(merged) >= MAX_EXCLUDE_GENRES:
+                break
+            add(name)
+
+        # Автоматические запреты занимают только оставшиеся места. При
+        # переполнении лимита первыми отбрасываются они (слабейший профильный,
+        # затем запреты настроения), затем жанры модели, затем запреты
+        # пользователя сверх пятого — они уже отрезаны выше.
         automatic = self._automatic_excludes()
         while len(merged) + len(automatic) > MAX_EXCLUDE_GENRES and automatic:
-            # Отбрасываем самый слабый автоматический запрет: профильные идут
-            # первыми по возрастанию |weight|, затем запреты настроения.
-            # Пользовательские запреты не отбрасываются никогда (ADR-051).
             automatic.pop(0)
         for name, _weight in automatic:
             add(name)
@@ -343,6 +392,7 @@ class ToolRegistry:
 
         self.found.update((card.movie_id, card) for card in movies)
         self.best_found = max(self.best_found, len(movies))
+        self._remember_excluded(exclude)
         self.record(
             trace_builder.trace_entry(
                 "find_movies",
