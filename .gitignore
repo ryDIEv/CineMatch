@@ -28,6 +28,9 @@ htmlcov/
 dist/
 build/
 
+# Node (веб-приложение модуля интерфейса)
+node_modules/
+
 # IDE и ОС
 .idea/
 .vscode/
