@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import httpx
 import pytest
 
 from cinematch.data.clients.tmdb import (
@@ -14,6 +15,7 @@ from cinematch.data.clients.tmdb import (
     MIN_INTERVAL_S,
     REQUEST_TIMEOUT_S,
     US_CERTIFICATIONS,
+    TmdbClient,
     movie_title,
     movie_year,
     normalize_cast,
@@ -186,3 +188,39 @@ def test_ts_db_11_us_table_matches_adr_018() -> None:
         "R": "16+",
         "NC-17": "18+",
     }
+
+
+def test_ts_db_01_read_token_goes_to_authorization_header() -> None:
+    """Токен чтения v4 (JWT) передаётся заголовком, а не параметром `api_key` (§7.1)."""
+    seen: list[httpx.Request] = []
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        return httpx.Response(200, json={"genres": []})
+
+    token = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJ4In0.signature"
+    with TmdbClient(
+        token, transport=httpx.MockTransport(handle), sleep=lambda _: None
+    ) as client:
+        client.genre_list()
+
+    assert seen[0].headers["authorization"] == f"Bearer {token}"
+    assert "api_key" not in seen[0].url.params
+
+
+def test_ts_db_01_v3_key_stays_a_query_param() -> None:
+    """Ключ API v3 (32 символа) по-прежнему уходит параметром `api_key` (§7.1)."""
+    seen: list[httpx.Request] = []
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        return httpx.Response(200, json={"genres": []})
+
+    key = "0123456789abcdef0123456789abcdef"
+    with TmdbClient(
+        key, transport=httpx.MockTransport(handle), sleep=lambda _: None
+    ) as client:
+        client.genre_list()
+
+    assert seen[0].url.params["api_key"] == key
+    assert "authorization" not in seen[0].headers

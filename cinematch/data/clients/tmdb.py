@@ -2,7 +2,11 @@
 
 Запросы (§7.1): справочник жанров, страница `discover`, детали фильма с
 `append_to_response=credits,release_dates`. Все запросы синхронные (ADR-047),
-ключ — параметр `api_key`, `language=ru-RU` и `Accept: application/json`.
+`language=ru-RU` и `Accept: application/json`.
+
+`TMDB_API_KEY` принимается в двух видах: ключ API v3 (32 символа) уходит
+параметром `api_key`, токен чтения v4 (JWT, начинается с `eyJ`) — заголовком
+`Authorization: Bearer`. Иначе TMDB отвечает 401 на токен v4 в параметре.
 
 Правила (§7.4): не больше 40 запросов/с (пауза ≥ 25 мс), тайм-аут 10 с,
 ответ 429 — пауза из `Retry-After`, ответ 5xx или тайм-аут — ряд 1, 2, 4, 8, 16 с;
@@ -123,6 +127,8 @@ class TmdbClient:
         clock: Callable[[], float] = time.monotonic,
     ) -> None:
         self._api_key = api_key
+        # Токен чтения v4 — JWT: он передаётся заголовком, а не параметром (§7.1).
+        self._bearer = api_key.strip().startswith("eyJ")
         self._sleep = sleep
         self._clock = clock
         self._last_request = float("-inf")
@@ -196,8 +202,16 @@ class TmdbClient:
         while True:
             self._pace()
             response: httpx.Response | None
+            if self._bearer:
+                request_params: dict[str, Any] = dict(params)
+                request_headers = {"Authorization": f"Bearer {self._api_key.strip()}"}
+            else:
+                request_params = {**params, "api_key": self._api_key}
+                request_headers = {}
             try:
-                response = self._client.get(path, params={**params, "api_key": self._api_key})
+                response = self._client.get(
+                    path, params=request_params, headers=request_headers
+                )
             except httpx.HTTPError:
                 response = None
 
