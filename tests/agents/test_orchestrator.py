@@ -857,7 +857,8 @@ async def test_ts_ag_12_fixed_texts_match_documents(
     """Тексты отказов и удаления дословно из 110 §5 (TS-AG-12)."""
     assert OFF_TOPIC_TEXT == (
         "Я помогаю только с выбором фильмов. Расскажите, какое настроение и сколько"
-        " есть времени, — подберу что-нибудь на вечер."
+        " есть времени, — подберу что-нибудь на вечер. Если подборка не подошла,"
+        " напишите, что не так: жанр, длительность, настроение."
     )
     assert UNSAFE_TEXT == (
         "С этим не помогу. Могу подобрать фильм на вечер — расскажите о настроении."
@@ -1050,6 +1051,45 @@ async def test_ts_ag_14_context_merge_keeps_previous_values(
     context = data.get_session_state(DEFAULT_USER_ID).context
     assert context.genre_avoid == []
     assert context.mood == "tired"
+
+
+async def test_classifier_gets_dialog_state_from_session(prompts: PromptLibrary) -> None:
+    """Признак этапа берётся из сессии: подборка и ожидающий выбор — ADR-053."""
+    data = _with_pending(_dialog_user(FakeDataModule()))
+    data.save_session_state(
+        DEFAULT_USER_ID, SessionState(stage="dialog", last_shown_ids=[2], shown_ids=[2])
+    )
+    script = Script(steps=[("answer", _answer("Хорошо, поищу другие."))])
+
+    await _orchestrator(data, prompts, script).handle_user_turn(DEFAULT_USER_ID, "не то")
+
+    classifier_prompt = next(
+        part.content
+        for messages in script.seen
+        for message in messages
+        for part in message.parts
+        if isinstance(part, SystemPromptPart) and "Состояние диалога" in part.content
+    )
+    assert "подборка уже показана, ожидает оценки фильм" in classifier_prompt
+
+
+async def test_classifier_sees_no_selection_before_first_recommendation(
+    prompts: PromptLibrary,
+) -> None:
+    """До первой подборки признак этапа — «подборки ещё не было» (ADR-053)."""
+    data = _dialog_user(FakeDataModule())
+    script = Script(steps=[("answer", _answer())])
+
+    await _orchestrator(data, prompts, script).handle_user_turn(DEFAULT_USER_ID, "ещё")
+
+    classifier_prompt = next(
+        part.content
+        for messages in script.seen
+        for message in messages
+        for part in message.parts
+        if isinstance(part, SystemPromptPart) and "Состояние диалога" in part.content
+    )
+    assert "подборки ещё не было, ожидающего выбора нет" in classifier_prompt
 
 
 def test_history_records_drop_system_prompt_text() -> None:

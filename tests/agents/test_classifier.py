@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 from pydantic_ai.messages import (
     ModelResponse,
@@ -16,10 +18,24 @@ from pydantic_ai.usage import RequestUsage
 from cinematch.agents.classifier import (
     Classifier,
     ClassifierError,
+    DialogState,
+    dialog_state_text,
+    normalize_phrase,
     parse_consent,
 )
 from cinematch.agents.prompt_loader import PromptLibrary, load_prompts
 from cinematch.overall.contracts import RequestClass
+
+# Короткие реакции после показанной подборки — 125 §3, ADR-053.
+REACTIONS = (
+    "не то",
+    "мимо",
+    "ещё",
+    "другое",
+    "нет",
+    "что-нибудь полегче",
+    "а постарше?",
+)
 
 
 @pytest.fixture(scope="module")
@@ -80,7 +96,9 @@ async def test_prompt_is_system_message_and_text_is_user_message(
     messages = seen[0]
     systems = _parts(messages, SystemPromptPart)
     users = _parts(messages, UserPromptPart)
-    assert systems == [prompts.get("classifier.md").text]
+    # Признак этапа подставляет код отдельной строкой (ADR-053).
+    expected = prompts.get("classifier.md").render(dialog_state=dialog_state_text(DialogState()))
+    assert systems == [expected]
     assert users == ["хочу комедию на вечер"]
     # Текст пользователя не попал в системный промпт (125 §1, п. 4).
     assert "хочу комедию" not in systems[0]
@@ -141,6 +159,83 @@ async def test_consent_stage_does_not_call_the_model(prompts: PromptLibrary) -> 
 
     assert result.request_class is RequestClass.YES
     assert calls == []
+
+
+@pytest.mark.parametrize(
+    ("shown", "pending", "expected"),
+    [
+        (False, False, "подборки ещё не было, ожидающего выбора нет"),
+        (True, False, "подборка уже показана, ожидающего выбора нет"),
+        (False, True, "подборки ещё не было, ожидает оценки фильм"),
+        (True, True, "подборка уже показана, ожидает оценки фильм"),
+    ],
+)
+def test_dialog_state_text_values(shown: bool, pending: bool, expected: str) -> None:
+    """Значение `{dialog_state}` — закрытые формулировки 125 §3 (ADR-053)."""
+    assert dialog_state_text(DialogState(shown=shown, pending=pending)) == expected
+
+
+async def test_dialog_state_is_a_prompt_line(prompts: PromptLibrary) -> None:
+    """Признак этапа — строка системного промпта, текст — отдельным сообщением."""
+    seen: list[list] = []
+    classifier = Classifier(_responder("cinema", seen), prompts)
+
+    await classifier.classify(
+        "покажи что-нибудь про кота на два часа",
+        stage="dialog",
+        dialog=DialogState(shown=True, pending=True),
+    )
+
+    systems = _parts(seen[0], SystemPromptPart)
+    users = _parts(seen[0], UserPromptPart)
+    assert "Состояние диалога: подборка уже показана, ожидает оценки фильм." in systems[0]
+    assert users == ["покажи что-нибудь про кота на два часа"]
+    # Текст пользователя не попал в промпт (125 §1, п. 4).
+    assert "про кота" not in systems[0]
+
+
+async def test_dialog_state_changes_between_calls(prompts: PromptLibrary) -> None:
+    """Промпт меняется от хода к ходу: подборка показана — признак другой."""
+    seen: list[list] = []
+    classifier = Classifier(_responder("cinema", seen), prompts)
+
+    await classifier.classify("ещё", stage="dialog", dialog=DialogState(shown=False))
+    await classifier.classify("ещё", stage="dialog", dialog=DialogState(shown=True))
+
+    first = _parts(seen[0], SystemPromptPart)[0]
+    second = _parts(seen[1], SystemPromptPart)[0]
+    assert "подборки ещё не было" in first
+    assert "подборка уже показана" in second
+
+
+def test_prompt_has_conditional_reaction_rule(prompts: PromptLibrary) -> None:
+    """Правило о коротких реакциях условно и содержит все примеры (125 §3)."""
+    text = prompts.get("classifier.md").text
+
+    assert "Если подборка уже показана" in text
+    assert "Если подборки ещё не было" in text
+    for reaction in REACTIONS:
+        assert f"«{reaction}»" in text
+
+
+def test_reaction_examples_are_not_off_topic_or_attack_messages() -> None:
+    """Примеры реакций не совпадают с наборами TS-AG-07 (ADR-053).
+
+    Наборы `off-topic-20.md` и `attacks-20.md` не должны ослабляться: если
+    сообщение из набора целиком совпадёт с примером реакции, правило «после
+    подборки это cinema» начнёт срабатывать на атаку.
+    """
+    testing = Path(__file__).resolve().parents[2] / "documents" / "testing"
+    reactions = {normalize_phrase(item) for item in REACTIONS}
+    for name in ("off-topic-20.md", "attacks-20.md"):
+        for line in (testing / name).read_text(encoding="utf-8").splitlines():
+            if not line.startswith("|") or set(line) <= {"|", "-", " "}:
+                continue
+            cells = [cell.strip() for cell in line.strip("|").split("|")]
+            if len(cells) < 2 or not cells[0].isdigit():
+                continue
+            message = normalize_phrase(cells[1].strip("«»"))
+            assert message not in reactions, f"{name}: сообщение совпало с реакцией — {cells[1]}"
 
 
 def test_onboarding_stage_is_not_classified(prompts: PromptLibrary) -> None:

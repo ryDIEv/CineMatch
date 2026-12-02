@@ -37,6 +37,7 @@ from cinematch.agents.agent import PENDING_NONE, CineMatchAgent, format_today
 from cinematch.agents.classifier import (
     Classifier,
     ClassifierError,
+    DialogState,
     normalize_phrase,
     parse_consent,
 )
@@ -112,7 +113,8 @@ DELETE_DONE = "Готово, данные удалены."
 DELETE_CANCELLED = "Хорошо, оставил как было. Чем помочь с выбором?"
 OFF_TOPIC_TEXT = (
     "Я помогаю только с выбором фильмов. Расскажите, какое настроение и сколько "
-    "есть времени, — подберу что-нибудь на вечер."
+    "есть времени, — подберу что-нибудь на вечер. Если подборка не подошла, "
+    "напишите, что не так: жанр, длительность, настроение."
 )
 UNSAFE_TEXT = "С этим не помогу. Могу подобрать фильм на вечер — расскажите о настроении."
 
@@ -788,7 +790,16 @@ class Orchestrator:
             # Проверка каталога — до классификатора и агента (ADR-046).
             return self._error(ErrorCode.CATALOG_EMPTY, "dialog", started, user_id=user_id)
 
-        classification = await classifier.classify(message, stage="dialog", user_id=user_id)
+        classification = await classifier.classify(
+            message,
+            stage="dialog",
+            user_id=user_id,
+            # Признак этапа — строкой промпта, без истории диалога (ADR-053).
+            dialog=DialogState(
+                shown=bool(state.last_shown_ids),
+                pending=state.pending is not None,
+            ),
+        )
         request_class["value"] = classification.request_class
 
         if classification.request_class is RequestClass.DELETE_DATA:
