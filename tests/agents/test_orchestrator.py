@@ -61,6 +61,12 @@ from tests.fakes.fake_data import (
     fake_user_with_ratings,
 )
 
+# Хвост приветствия после города — 110 §5; в таблице он идёт одной строкой.
+CITY_HINTS = (
+    "Можно указать: настроение, сколько есть времени, с кем смотрите, жанры — "
+    "желательные и нежелательные, годы, минимальный рейтинг."
+)
+
 
 @pytest.fixture(scope="module")
 def prompts() -> PromptLibrary:
@@ -242,7 +248,7 @@ async def test_ts_ag_01_button_consent_then_city(prompts: PromptLibrary) -> None
     saved = await orchestrator.handle_user_turn(DEFAULT_USER_ID, "Москва")
 
     assert saved.type == "message"
-    assert saved.text == "Записал: Москва. Что за вечер — устали, есть время?"
+    assert saved.text == ("Записал: Москва. Что за вечер — устали, есть время? " + CITY_HINTS)
     assert saved.stage == "dialog"
     assert data.get_user(DEFAULT_USER_ID)["city"] == "Москва"
     assert script.seen == [], "модель на онбординге не вызывается"
@@ -307,7 +313,9 @@ async def test_ts_ag_01_city_variants_are_offered(
 
     chosen = await orchestrator.handle_user_turn(DEFAULT_USER_ID, "первый")
 
-    assert chosen.text == "Записал: Казань, Татарстан. Что за вечер — устали, есть время?"
+    assert chosen.text == (
+        "Записал: Казань, Татарстан. Что за вечер — устали, есть время? " + CITY_HINTS
+    )
     assert data.get_user(DEFAULT_USER_ID)["city"] == "Казань"
     assert data.get_session_state(DEFAULT_USER_ID).city_options == []
 
@@ -919,7 +927,7 @@ def test_ts_ag_12_texts_are_in_110_table() -> None:
     assert START_GREETING in section
     assert "Вчера вы выбрали «Двое и собака» (2016). Как вам — на сколько из 10?" in section
     assert CITY_PROMPT in section
-    assert "Записал: Москва. Что за вечер — устали, есть время?" in section
+    assert "Записал: Москва. Что за вечер — устали, есть время? " + CITY_HINTS in section
     assert "Нашёл несколько вариантов: Казань (Татарстан), Казань (Кемеровская область)." in section
     assert DELETE_PROMPT in section
     assert DELETE_HELP in section
