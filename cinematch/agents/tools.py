@@ -138,11 +138,13 @@ class ToolRegistry:
         # фильма (120 §5, п. 4). Ослабление критериев (120 §2.1) расширяет
         # выдачу, поэтому лучшая выдача — это и есть последняя.
         self.best_found = 0
-        # Жанры, фактически ушедшие в `find_movies` за ход: объединение по всем
+        # Жанры, фактически ушедшие в `find_movies` за ход: пересечение по всем
         # успешным вызовам. Проверка ответа сверяет фильмы с этим списком, а не
         # с полным `context.genre_avoid`: запреты сверх лимита в запрос не
-        # попадают и не должны отклонять законную выдачу. `None` — поиска в
-        # ходе не было, проверка работает по контексту, как раньше.
+        # попадают и не должны отклонять законную выдачу. Пересечение, а не
+        # объединение: фильм из второй выдачи исключался только её запретами,
+        # и жанр, который был в первой, но не во второй, отклонять нельзя.
+        # `None` — поиска в ходе не было, проверка работает по контексту.
         self.excluded_genres: list[str] | None = None
 
         # Справочник жанров: автоматические запреты добавляются только
@@ -177,20 +179,22 @@ class ToolRegistry:
         return list(self.found.values())
 
     def _remember_excluded(self, exclude: list[str] | None) -> None:
-        """Запомнить жанры, фактически ушедшие в `find_movies` за ход.
+        """Запомнить жанры, исключённые при всех поисках хода.
 
-        Проверка ответа сверяет фильмы с объединением по всем вызовам хода:
-        запреты сверх лимита в запрос не попадают, значит, и отклонять
-        законную выдачу не должны (120 §5, ADR-051).
+        Хранится пересечение по успешным вызовам `find_movies`, а не
+        объединение: выдача второго поиска не могла содержать только жанры,
+        запрещённые первым, поэтому запрет, не ушедший в этот запрос, не
+        должен отклонять его фильмы (120 §5, ADR-051). Запреты сверх лимита в
+        запрос не попадают, значит, и отклонять законную выдачу не должны.
         """
-        merged = list(self.excluded_genres or [])
-        seen = {normalize_genre(name) for name in merged}
-        for name in exclude or []:
-            key = normalize_genre(name)
-            if key not in seen:
-                seen.add(key)
-                merged.append(name)
-        self.excluded_genres = merged
+        current = [name for name in exclude or []]
+        if self.excluded_genres is None:
+            self.excluded_genres = current
+            return
+        kept = {normalize_genre(name) for name in current}
+        self.excluded_genres = [
+            name for name in self.excluded_genres if normalize_genre(name) in kept
+        ]
 
     @staticmethod
     def _error(error: ToolError) -> dict[str, dict[str, str]]:

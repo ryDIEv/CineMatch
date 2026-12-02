@@ -198,18 +198,53 @@ def test_exclude_genres_truncates_user_bans_to_five() -> None:
     assert registry.excluded_genres == context_bans[:MAX_EXCLUDE_GENRES]
 
 
-def test_exclude_genres_remembers_genres_actually_sent() -> None:
-    """Проверка ответа получает объединение жанров по всем вызовам хода."""
+def test_exclude_genres_remembers_the_intersection() -> None:
+    """Проверка ответа получает пересечение запретов по вызовам хода.
+
+    Фильм из второй выдачи исключался только её запретами: жанр «Драма» был
+    в первом запросе (его добавила модель), но не во втором, поэтому он не
+    должен отклонять фильм второй выдачи (120 §5, ADR-051).
+    """
     data = fake_user_with_ratings()
     registry = _registry(data)
-    registry.context = EveningContext(genre_avoid=["Ужасы", "Триллер", "Фантастика"])
+    registry.context = EveningContext(genre_avoid=["Ужасы"])
 
-    registry.find_movies(exclude_genres=["Приключения", "Семейный"])
-    first = list(registry.excluded_genres or [])
-    registry.find_movies(exclude_genres=["Комедия"])
+    registry.find_movies(genres=["Драма"], exclude_genres=["Драма"])
+    registry.find_movies(genres=["Драма"])
 
-    assert set(first) <= set(registry.excluded_genres or [])
-    assert {"Ужасы", "Триллер", "Фантастика"} <= set(registry.excluded_genres or [])
+    assert registry.excluded_genres == ["Ужасы"]
+
+
+def test_drama_from_second_search_passes_validation() -> None:
+    """Фильм с «Драмой» из второй выдачи не отклоняется — пересечение запретов."""
+    from cinematch.agents.guardrails import validate_output
+    from cinematch.overall.contracts import AgentOutput, MovieCard
+
+    data = fake_user_with_ratings()
+    registry = _registry(data)
+    registry.context = EveningContext(genre_avoid=["Ужасы"])
+
+    registry.find_movies(genres=["Драма"], exclude_genres=["Драма"])
+    registry.find_movies(genres=["Драма"])
+
+    card = MovieCard(
+        movie_id=3,
+        tmdb_id=103,
+        title="Северный свет",
+        year=2011,
+        runtime=110,
+        rating=7.2,
+        vote_count=500,
+        genres=["Драма"],
+    )
+    output = AgentOutput(
+        kind="recommendations",
+        text="Вот что подошло.",
+        movie_ids=[3],
+        reasons=["Вы просили драму."],
+    )
+
+    assert validate_output(output, found=[card], excluded_genres=registry.excluded_genres) == []
 
 
 def test_tool_error_is_returned_to_model_as_result() -> None:
