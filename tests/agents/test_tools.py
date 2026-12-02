@@ -252,6 +252,91 @@ def test_find_movies_collects_cards_for_validation() -> None:
     assert registry.best_found >= len(first)
 
 
+# --- Ослабление критериев: 120 §2.1, ADR-054 --------------------------------
+
+
+def test_empty_search_weakens_years_first() -> None:
+    """Пустая выдача — код убирает годы и рейтинг и ищет снова (шаг 1)."""
+    data = fake_user_with_ratings()
+    registry = _registry(data)
+
+    result = registry.find_movies(genres=["Ужасы"], year_from=2030, min_rating=9)
+
+    assert isinstance(result, dict) and "error" not in result
+    assert result["note"].startswith("Критерии ослаблены шагом 1")
+    movies = result["movies"]
+    assert movies, "после ослабления фильмы нашлись"
+    second = data.calls_of("find_movies")[-1].arguments
+    assert second["year_from"] is None and second["year_to"] is None
+    assert second["min_rating"] is None
+    assert second["genres"] == ["Ужасы"], "пожелания по жанрам на шаге 1 остаются"
+
+
+def test_weakening_keeps_max_runtime() -> None:
+    """`max_runtime` не ослабляется никогда — 120 §2.1."""
+    data = fake_user_with_ratings()
+    registry = _registry(data)
+
+    registry.find_movies(genres=["Ужасы"], year_from=2030, max_runtime=90)
+
+    assert data.calls_of("find_movies")[-1].arguments["max_runtime"] == 90
+
+
+def test_weakening_is_visible_in_trace() -> None:
+    """Шаг «Поиск» показывает новые параметры и результат ослабления."""
+    data = fake_user_with_ratings()
+    registry = _registry(data)
+
+    registry.find_movies(genres=["Ужасы"], year_from=2030)
+
+    searches = [entry for entry in registry.trace if entry.step == "Поиск"]
+    assert len(searches) == 2, "первый пустой поиск и повторный"
+    assert "ослабление 1" in searches[-1].action
+    assert searches[-1].summary.startswith("найдено ")
+    assert "ослабление 1" in searches[-1].summary
+    assert "найдено 0 фильмов" in searches[0].summary
+
+
+def test_two_weakenings_at_most() -> None:
+    """Больше двух ослаблений не бывает: три запроса и пустой ответ — 120 §2.1."""
+    data = fake_user_with_ratings()
+    calls: list[dict[str, object]] = []
+
+    def empty(**arguments: object) -> list:
+        calls.append(dict(arguments))
+        return []
+
+    data.find_movies = empty  # type: ignore[method-assign]
+    registry = _registry(data)
+
+    result = registry.find_movies(genres=["Драма"], year_from=2000, min_rating=9)
+
+    assert result == []
+    assert len(calls) == 3, "исходный поиск и два шага ослабления"
+    assert calls[1]["year_from"] is None and calls[1]["min_rating"] is None
+    assert calls[2]["genres"] is None, "шаг 2 убирает пожелания по жанрам"
+    assert calls[2]["max_runtime"] is None
+
+
+def test_no_weakening_without_criteria_to_drop() -> None:
+    """Нечего ослаблять — одного запроса достаточно, ответ пустой список."""
+    data = fake_user_with_ratings()
+    calls: list[dict[str, object]] = []
+
+    def empty(**arguments: object) -> list:
+        calls.append(dict(arguments))
+        return []
+
+    data.find_movies = empty  # type: ignore[method-assign]
+    registry = _registry(data)
+
+    result = registry.find_movies()
+
+    assert result == []
+    assert len(calls) == 1
+    assert len([entry for entry in registry.trace if entry.step == "Поиск"]) == 1
+
+
 def test_save_choice_rejects_movie_outside_last_selection() -> None:
     """`save_choice` принимает только фильм последней подборки (130 §4, п. 4)."""
     data = fake_user_with_ratings()

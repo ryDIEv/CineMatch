@@ -105,11 +105,14 @@ def find_movies_action(
     year_to: int | None,
     min_rating: float | None,
     max_runtime: int | None,
+    weakened: str | None = None,
 ) -> str:
     """Действие шага «Поиск»: критерии, с которыми фильмы реально искались.
 
     Параметры — уже с подстановкой кода (`exclude_ids`, `mood`, автоматические
     запреты), поэтому трасса показывает то, что получил модуль данных.
+    `weakened` — номер шага ослабления из 120 §2.1: действие показывает, с
+    какими критериями шёл повторный поиск (ADR-054).
     """
     parts: list[str] = []
     if genres:
@@ -126,6 +129,8 @@ def find_movies_action(
         parts.append(f"рейтинг ≥ {min_rating:g}")
     if max_runtime is not None:
         parts.append(f"длительность ≤ {max_runtime}")
+    if weakened is not None:
+        parts.append(f"ослабление {weakened}")
     return "find_movies(" + "; ".join(parts) + ")" if parts else "find_movies()"
 
 
