@@ -186,7 +186,7 @@ class WeatherClient:
             )
             response.raise_for_status()
             payload = response.json()
-        except (httpx.HTTPError, ValueError):
+        except httpx.HTTPError, ValueError:
             return []
         if not isinstance(payload, Mapping):
             return []
@@ -223,7 +223,7 @@ class WeatherClient:
             )
             response.raise_for_status()
             payload = response.json()
-        except (httpx.HTTPError, ValueError):
+        except httpx.HTTPError, ValueError:
             # §8.4: запись без координат и города; отказ не запоминается.
             write_event("weather_unavailable")
             return None

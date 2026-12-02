@@ -51,9 +51,7 @@ def upgrade() -> None:
         sa.CheckConstraint("runtime IS NULL OR runtime > 0"),
         sa.CheckConstraint("rating IS NULL OR rating BETWEEN 0 AND 10"),
         sa.CheckConstraint("vote_count >= 0"),
-        sa.CheckConstraint(
-            "age_rating IS NULL OR age_rating IN ('0+','6+','12+','16+','18+')"
-        ),
+        sa.CheckConstraint("age_rating IS NULL OR age_rating IN ('0+','6+','12+','16+','18+')"),
         sa.CheckConstraint("adult IN (0, 1)"),
         sa.PrimaryKeyConstraint("id"),
         sa.UniqueConstraint("tmdb_id"),

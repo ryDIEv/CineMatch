@@ -77,9 +77,7 @@ def test_ts_db_01_movie_without_title_is_skipped() -> None:
 
 def test_ts_db_01_movie_without_genres_is_kept() -> None:
     """Фильм без жанров сохраняется: его просто не найдёт жанровый фильтр (§7.2)."""
-    record = normalize_movie(
-        discover_item(11, title="Без жанров"), details(11, genres=[], cast=[])
-    )
+    record = normalize_movie(discover_item(11, title="Без жанров"), details(11, genres=[], cast=[]))
 
     assert record is not None
     assert record.genres == ()
@@ -199,9 +197,7 @@ def test_ts_db_01_read_token_goes_to_authorization_header() -> None:
         return httpx.Response(200, json={"genres": []})
 
     token = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJ4In0.signature"
-    with TmdbClient(
-        token, transport=httpx.MockTransport(handle), sleep=lambda _: None
-    ) as client:
+    with TmdbClient(token, transport=httpx.MockTransport(handle), sleep=lambda _: None) as client:
         client.genre_list()
 
     assert seen[0].headers["authorization"] == f"Bearer {token}"
@@ -217,9 +213,7 @@ def test_ts_db_01_v3_key_stays_a_query_param() -> None:
         return httpx.Response(200, json={"genres": []})
 
     key = "0123456789abcdef0123456789abcdef"
-    with TmdbClient(
-        key, transport=httpx.MockTransport(handle), sleep=lambda _: None
-    ) as client:
+    with TmdbClient(key, transport=httpx.MockTransport(handle), sleep=lambda _: None) as client:
         client.genre_list()
 
     assert seen[0].url.params["api_key"] == key

@@ -58,9 +58,7 @@ def build_profile(session: Session, user_id: str) -> PreferenceProfile:
         # Холодный старт: пустые словари, ratings_count = 0 (data/130 §4.2).
         return PreferenceProfile(genre_weights={}, actor_weights={}, ratings_count=0)
 
-    rating_by_movie = {
-        movie_id: normalized_rating(rating) for movie_id, rating in ratings
-    }
+    rating_by_movie = {movie_id: normalized_rating(rating) for movie_id, rating in ratings}
     movie_ids = [movie_id for movie_id, _rating in ratings]
 
     genre_weights = _weights(catalog.movie_genre_pairs(session, movie_ids), rating_by_movie)

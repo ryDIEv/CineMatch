@@ -25,7 +25,7 @@ def _user(data_db) -> None:
 
 
 def test_ts_db_07_city_resolution_returns_five_variants(
-    open_meteo: tuple[WeatherMock, WeatherClient]
+    open_meteo: tuple[WeatherMock, WeatherClient],
 ) -> None:
     """Неоднозначный город: до пяти вариантов с регионом и страной (§4.12)."""
     mock, _client = open_meteo
@@ -45,7 +45,7 @@ def test_ts_db_07_city_resolution_returns_five_variants(
 
 
 def test_ts_db_07_city_not_found_is_empty_list(
-    open_meteo: tuple[WeatherMock, WeatherClient]
+    open_meteo: tuple[WeatherMock, WeatherClient],
 ) -> None:
     """Пустой ответ геокодирования — `[]`, решение `CITY_NOT_FOUND` за оркестратором."""
     mock, _client = open_meteo
@@ -55,7 +55,7 @@ def test_ts_db_07_city_not_found_is_empty_list(
 
 
 def test_ts_db_07_geocoding_cache_hits_within_24h(
-    open_meteo: tuple[WeatherMock, WeatherClient]
+    open_meteo: tuple[WeatherMock, WeatherClient],
 ) -> None:
     """Кэш геокодирования: ключ — нормализованный запрос, повторного запроса нет."""
     mock, _client = open_meteo
@@ -68,7 +68,7 @@ def test_ts_db_07_geocoding_cache_hits_within_24h(
 
 
 def test_ts_db_07_empty_geocoding_is_not_cached(
-    open_meteo: tuple[WeatherMock, WeatherClient]
+    open_meteo: tuple[WeatherMock, WeatherClient],
 ) -> None:
     """Отрицательный кэш не ведётся: «не найдено» не запоминается (§8.4)."""
     mock, _client = open_meteo
@@ -80,7 +80,7 @@ def test_ts_db_07_empty_geocoding_is_not_cached(
 
 
 def test_ts_db_07_weather_returns_documented_fields(
-    open_meteo: tuple[WeatherMock, WeatherClient]
+    open_meteo: tuple[WeatherMock, WeatherClient],
 ) -> None:
     """`Weather` — город из `users.city`, код WMO, температура до 1 знака, день."""
     mock, _client = open_meteo
@@ -99,9 +99,7 @@ def test_ts_db_07_weather_returns_documented_fields(
     assert weather.is_day is False
 
 
-def test_ts_db_07_weather_cache_30_minutes(
-    open_meteo: tuple[WeatherMock, WeatherClient]
-) -> None:
+def test_ts_db_07_weather_cache_30_minutes(open_meteo: tuple[WeatherMock, WeatherClient]) -> None:
     """Кэш погоды: повтор в пределах 30 минут не идёт в сеть (§8.4)."""
     mock, _client = open_meteo
     _user(None)
@@ -132,9 +130,7 @@ def test_ts_db_07_weather_cache_expires(open_meteo: tuple[WeatherMock, WeatherCl
     assert len(mock.forecast_calls) == 2
 
 
-def test_ts_db_07_no_city_means_no_request(
-    open_meteo: tuple[WeatherMock, WeatherClient]
-) -> None:
+def test_ts_db_07_no_city_means_no_request(open_meteo: tuple[WeatherMock, WeatherClient]) -> None:
     """`None` без запроса, если города нет (§8.4)."""
     mock, _client = open_meteo
     _user(None)
@@ -148,7 +144,7 @@ def test_ts_db_07_no_city_means_no_request(
 
 
 def test_ts_db_07_service_outage_returns_none_without_raising(
-    open_meteo: tuple[WeatherMock, WeatherClient]
+    open_meteo: tuple[WeatherMock, WeatherClient],
 ) -> None:
     """Отказ сервиса — `None`, а не исключение наружу: погода не ломает ход (§4.3)."""
     mock, _client = open_meteo
@@ -179,7 +175,7 @@ def test_ts_db_07_timeout_returns_none(open_meteo: tuple[WeatherMock, WeatherCli
 
 
 def test_ts_db_07_geocoding_outage_is_empty_list(
-    open_meteo: tuple[WeatherMock, WeatherClient]
+    open_meteo: tuple[WeatherMock, WeatherClient],
 ) -> None:
     """Отказ геокодирования — `[]`; оркестратор покажет `CITY_NOT_FOUND`."""
     mock, _client = open_meteo
@@ -217,9 +213,7 @@ def test_ts_db_07_all_wmo_codes_map_to_conditions(code: int, condition: str) -> 
     assert condition_for(code) == condition
 
 
-def test_ts_db_07_weather_request_params(
-    open_meteo: tuple[WeatherMock, WeatherClient]
-) -> None:
+def test_ts_db_07_weather_request_params(open_meteo: tuple[WeatherMock, WeatherClient]) -> None:
     """`forecast` получает `current` и `timezone=auto`; `search` — `count=5`, `language=ru`."""
     mock, _client = open_meteo
     requests: list[httpx.Request] = []
@@ -248,7 +242,7 @@ def test_ts_db_07_weather_request_params(
 
 
 def test_ts_db_07_unknown_wmo_code_gives_unknown(
-    open_meteo: tuple[WeatherMock, WeatherClient]
+    open_meteo: tuple[WeatherMock, WeatherClient],
 ) -> None:
     """Неизвестный код в ответе — `condition = unknown`, а не исключение (§8.3)."""
     mock, _client = open_meteo
@@ -266,7 +260,7 @@ def test_ts_db_07_unknown_wmo_code_gives_unknown(
 
 
 def test_ts_db_07_invalid_weather_payload_is_none(
-    open_meteo: tuple[WeatherMock, WeatherClient]
+    open_meteo: tuple[WeatherMock, WeatherClient],
 ) -> None:
     """Ответ без `current.temperature_2m` — `None` и запись в журнал (§8.4)."""
     mock, _client = open_meteo

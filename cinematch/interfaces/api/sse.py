@@ -70,9 +70,7 @@ async def stream_turn(
     async def produce() -> None:
         try:
             async with asyncio.timeout(timeout_s):
-                response = await orchestrator.handle_user_turn(
-                    user_id, text, movie_id, on_progress
-                )
+                response = await orchestrator.handle_user_turn(user_id, text, movie_id, on_progress)
         except TimeoutError:
             push(error_event(ErrorCode.AGENT_TIMEOUT))
         except ServiceError as error:
