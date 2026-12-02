@@ -67,46 +67,16 @@ def get_data() -> DataPort:
     return api
 
 
-class _MissingOrchestrator:
-    """Оркестратор-заглушка на время стыка: модуль агентов ещё не слит.
-
-    Нужна, чтобы проверки входа (`400` на пустое и слишком длинное сообщение)
-    работали и без модуля агентов: они целиком принадлежат API-слою (ui/130).
-    Любой настоящий вызов хода отвечает `RuntimeError` — молча подменять ответ
-    агента нельзя.
-    """
-
-    _MESSAGE = "модуль агентов не готов: нет cinematch.agents.orchestrator"
-
-    def is_turn_active(self, user_id: str) -> bool:
-        """Активного хода нет: оркестратора в процессе тоже нет."""
-        return False
-
-    async def handle_user_turn(
-        self,
-        user_id: str,
-        message: str,
-        movie_id: int | None = None,
-        on_progress: ProgressFn | None = None,
-    ) -> AgentResponse:
-        raise RuntimeError(self._MESSAGE)
-
-    async def set_consent(self, user_id: str, accepted: bool) -> AgentResponse:
-        raise RuntimeError(self._MESSAGE)
-
-
 def get_orchestrator() -> OrchestratorPort:
     """Модуль агентов процесса — `cinematch.agents.orchestrator`.
 
-    Оркестратор живёт в отдельной ветке (`feat/agents-orchestrator`) и в
-    основную ещё не слит: до слияния `/messages` и `/consent` работают только
-    со стендом `tests/interfaces/run_stub_server.py`, где зависимость
-    подменена. Стык отмечен в описании изменения.
+    Импорт намеренно ленивый: модуль агентов тянет модуль данных. Ошибка
+    импорта не подменяется заглушкой — сервер падает при старте, потому что
+    без оркестратора `/messages` и `/consent` работать не могут, а молча
+    возвращать `RuntimeError` на каждый ход хуже честного падения (ADR-046).
     """
-    try:
-        from cinematch.agents import orchestrator
-    except ImportError:  # pragma: no cover - стык с модулем агентов
-        return _MissingOrchestrator()
+    from cinematch.agents import orchestrator
+
     return orchestrator
 
 
