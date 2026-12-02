@@ -11,7 +11,6 @@ from __future__ import annotations
 import asyncio
 import json
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -54,7 +53,6 @@ from cinematch.overall.contracts import (
     SessionState,
 )
 from cinematch.overall.errors import USER_MESSAGES, ErrorCode
-from tests.fakes import fake_data
 from tests.fakes.fake_data import (
     DEFAULT_USER_ID,
     FakeDataModule,
@@ -563,10 +561,12 @@ async def test_ts_ag_03_refusal_does_not_save_choice(
 async def test_ts_ag_04_start_with_pending_asks_for_rating(
     prompts: PromptLibrary,
     capsys: pytest.CaptureFixture[str],
-    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """`/start` с неоценённым выбором — `feedback_question` с названием (TS-AG-04)."""
-    monkeypatch.setattr(fake_data, "BASE_TIME", datetime.now(UTC))
+    """`/start` с неоценённым выбором — `feedback_question` с названием (TS-AG-04).
+
+    Время записей заглушки считается от запуска (PR #35), поэтому подменять
+    `BASE_TIME` не нужно: выбор сделан минуту назад в любом прогоне.
+    """
     data = _with_pending(_dialog_user(FakeDataModule()))
     script = Script()
 
