@@ -55,9 +55,7 @@ def delete_session(session: Session, user_id: str) -> None:
 
 def purge_expired(session: Session) -> int:
     """Удалить сессии с `expires_at <= now` — data/130 §4.18."""
-    result = session.execute(
-        delete(SessionRow).where(SessionRow.expires_at <= utc_now())
-    )
+    result = session.execute(delete(SessionRow).where(SessionRow.expires_at <= utc_now()))
     return int(result.rowcount or 0)
 
 

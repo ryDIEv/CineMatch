@@ -5,7 +5,7 @@ from __future__ import annotations
 from fastapi.testclient import TestClient
 
 from cinematch.interfaces.api.app import create_app
-from cinematch.interfaces.api.dependencies import get_data
+from cinematch.interfaces.api.dependencies import get_data, get_orchestrator
 from cinematch.interfaces.api.routes import api_router
 from cinematch.overall.errors import USER_MESSAGES, ErrorCode, ServiceError
 
@@ -27,6 +27,20 @@ def test_all_ui_130_paths_are_registered(client: TestClient) -> None:
     schema = client.get("/api/openapi.json").json()
 
     assert set(schema["paths"]) == EXPECTED_PATHS
+
+
+def test_orchestrator_dependency_returns_agents_module() -> None:
+    """`get_orchestrator()` отдаёт модуль агентов, а не заглушку."""
+    from cinematch.agents import orchestrator
+
+    assert get_orchestrator() is orchestrator
+
+
+def test_missing_orchestrator_stub_is_removed() -> None:
+    """Заглушки на время стыка нет: ошибка импорта роняет старт, а не ход."""
+    from cinematch.interfaces.api import dependencies
+
+    assert not hasattr(dependencies, "_MissingOrchestrator")
 
 
 def test_router_has_api_prefix() -> None:

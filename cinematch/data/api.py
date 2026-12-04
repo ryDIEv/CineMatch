@@ -288,9 +288,7 @@ def find_movies(
         if not rows:
             return []
 
-        genres_by_movie = catalog.genre_names_for_movies(
-            session, [row.movie_id for row in rows]
-        )
+        genres_by_movie = catalog.genre_names_for_movies(session, [row.movie_id for row in rows])
         profile = build_profile(session, user_id)
         penalized = (
             catalog.mood_penalty_genres(session, user_id, mood) if mood is not None else set()
@@ -299,9 +297,7 @@ def find_movies(
         scored: list[tuple[float, int, float, int, int, catalog.Candidate]] = []
         for row in rows:
             movie_genres = genres_by_movie.get(row.movie_id, [])
-            score = row.matched + sum(
-                profile.genre_weights.get(name, 0.0) for name in movie_genres
-            )
+            score = row.matched + sum(profile.genre_weights.get(name, 0.0) for name in movie_genres)
             penalty = sum(1 for name in movie_genres if name in penalized)
             score -= float(penalty)
             # Веса округлены до 3 знаков (ADR-013), поэтому равенство score —
@@ -351,9 +347,7 @@ def search_movie(title: str, year: int | None = None) -> list[MovieSummary]:
         year = _require_int(year, "year", MIN_YEAR, MAX_YEAR)
     with db.translate_db_errors(), db.session_scope() as session:
         rows = catalog.search_by_title(session, normalize_text(title), year)
-        return [
-            MovieSummary(movie_id=row.id, title=row.title, year=row.year) for row in rows
-        ]
+        return [MovieSummary(movie_id=row.id, title=row.title, year=row.year) for row in rows]
 
 
 def save_choice(user_id: str, movie_id: int, mood: Mood | None = None) -> dict[str, int]:
@@ -369,9 +363,7 @@ def save_choice(user_id: str, movie_id: int, mood: Mood | None = None) -> dict[s
         if not catalog.movie_exists(session, movie_id):
             raise ToolError(ErrorCode.NOT_FOUND, "Фильм не найден.")
         choices.dismiss_pending(session, user_id)
-        choice_id = choices.insert_pending(
-            session, user_id=user_id, movie_id=movie_id, mood=mood
-        )
+        choice_id = choices.insert_pending(session, user_id=user_id, movie_id=movie_id, mood=mood)
         return {"choice_id": choice_id}
 
 
@@ -764,9 +756,7 @@ def ingest_movies(
     return finish("completed")
 
 
-def _print_progress(
-    *, page: int, pages: int, films: int, skipped: int, started: float
-) -> None:
+def _print_progress(*, page: int, pages: int, films: int, skipped: int, started: float) -> None:
     """Строка прогресса в stderr без переносов — data/110 §1.
 
     Печатается на каждой странице независимо от терминала: при перенаправлении
@@ -776,9 +766,7 @@ def _print_progress(
     hours, rest = divmod(elapsed, 3600)
     minutes, seconds = divmod(rest, 60)
     stamp = f"{hours:02d}:{minutes:02d}:{seconds:02d}" if hours else f"{minutes:02d}:{seconds:02d}"
-    sys.stderr.write(
-        f"\rpage {page}/{pages}  films {films}  skipped {skipped}  elapsed {stamp}"
-    )
+    sys.stderr.write(f"\rpage {page}/{pages}  films {films}  skipped {skipped}  elapsed {stamp}")
     sys.stderr.flush()
 
 

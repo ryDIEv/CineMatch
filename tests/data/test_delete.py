@@ -137,9 +137,7 @@ def test_ts_db_08_purge_expired_writes_event(
     purge_expired()
 
     records = [
-        json.loads(line)
-        for line in capsys.readouterr().out.splitlines()
-        if line.startswith("{")
+        json.loads(line) for line in capsys.readouterr().out.splitlines() if line.startswith("{")
     ]
     events = [record for record in records if record["event"] == "SessionExpired"]
     assert len(events) == 1

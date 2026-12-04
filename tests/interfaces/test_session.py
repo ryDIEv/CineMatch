@@ -43,8 +43,6 @@ def test_session_without_user_is_empty(client: TestClient, stub_data: StubData) 
 
 
 def test_session_reports_pending_feedback(client: TestClient, stub_data: StubData) -> None:
-    stub_data.pending = PendingFeedback(
-        choice_id=3, movie=MOVIE, chosen_at="2026-11-28T18:00:00Z"
-    )
+    stub_data.pending = PendingFeedback(choice_id=3, movie=MOVIE, chosen_at="2026-11-28T18:00:00Z")
 
     assert client.get("/api/v1/session").json()["has_pending_feedback"] is True

@@ -88,7 +88,11 @@ export function App() {
           />
         )}
 
-        <Composer disabled={chat.status === "loading" || busy} onSend={chat.send} />
+        <Composer
+          disabled={chat.status === "loading" || busy}
+          hint={chat.entries.length === 0 ? TEXTS.composer.hint : undefined}
+          onSend={chat.send}
+        />
       </section>
 
       {panel === "history" ? (

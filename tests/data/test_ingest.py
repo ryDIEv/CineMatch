@@ -123,9 +123,7 @@ def test_ts_db_01_genres_without_duplicates(
     assert casts[0].character == "A"
 
 
-def test_ts_db_01_skips_detailed_404_and_counts(
-    tmdb: tuple[TmdbMock, ExternalCalls]
-) -> None:
+def test_ts_db_01_skips_detailed_404_and_counts(tmdb: tuple[TmdbMock, ExternalCalls]) -> None:
     """404 на детали — `skipped`, цикл продолжается (§7.4)."""
     mock, _calls = tmdb
     mock.page_results = lambda page: (
@@ -170,9 +168,7 @@ def test_ts_db_01_reload_updates_rows_and_keeps_ids(
     assert get_catalog_size() == 2
 
 
-def test_ts_db_01_request_params_follow_section_7_1(
-    tmdb: tuple[TmdbMock, ExternalCalls]
-) -> None:
+def test_ts_db_01_request_params_follow_section_7_1(tmdb: tuple[TmdbMock, ExternalCalls]) -> None:
     """`discover` получает `sort_by`, порог голосов, границу года и `include_adult`."""
     mock, _calls = tmdb
     mock.page_results = pages_of(1, per_page=1)
