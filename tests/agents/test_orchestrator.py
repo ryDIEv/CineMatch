@@ -1100,6 +1100,24 @@ async def test_classifier_sees_no_selection_before_first_recommendation(
     assert "подборки ещё не было, ожидающего выбора нет" in classifier_prompt
 
 
+async def test_classifier_gets_asked_flag_from_session(prompts: PromptLibrary) -> None:
+    """Уточняющий вопрос агента виден классификатору: «нет» — не off_topic (ADR-053)."""
+    data = _dialog_user(FakeDataModule())
+    data.save_session_state(DEFAULT_USER_ID, SessionState(stage="dialog", clarifications_asked=1))
+    script = Script(steps=[("answer", _answer())])
+
+    await _orchestrator(data, prompts, script).handle_user_turn(DEFAULT_USER_ID, "нет")
+
+    classifier_prompt = next(
+        part.content
+        for messages in script.seen
+        for message in messages
+        for part in message.parts
+        if isinstance(part, SystemPromptPart) and "Состояние диалога" in part.content
+    )
+    assert "агент задал уточняющий вопрос" in classifier_prompt
+
+
 def test_history_records_drop_system_prompt_text() -> None:
     """В истории сессии нет системных текстов — contracts §2.5, ADR-047.
 

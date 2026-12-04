@@ -805,6 +805,7 @@ class Orchestrator:
             dialog=DialogState(
                 shown=bool(state.last_shown_ids),
                 pending=state.pending is not None,
+                asked=state.clarifications_asked > 0,
             ),
         )
         request_class["value"] = classification.request_class

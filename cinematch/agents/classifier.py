@@ -64,6 +64,8 @@ DIALOG_SHOWN = "подборка уже показана"
 DIALOG_NOT_SHOWN = "подборки ещё не было"
 DIALOG_PENDING = "ожидает оценки фильм"
 DIALOG_NO_PENDING = "ожидающего выбора нет"
+DIALOG_ASKED = "агент задал уточняющий вопрос"
+DIALOG_NOT_ASKED = "вопроса от агента нет"
 
 
 @dataclass(frozen=True, slots=True)
@@ -71,19 +73,23 @@ class DialogState:
     """Признак этапа диалога для промпта классификатора — ADR-053.
 
     `shown` — в этом диалоге уже показывали подборку (`last_shown_ids`
-    непуст), `pending` — есть неоценённый выбор. Больше классификатор ничего
-    о диалоге не знает: текст сообщения идёт отдельным сообщением.
+    непуст), `pending` — есть неоценённый выбор, `asked` — агент задал
+    уточняющий вопрос и ждёт ответа (`clarifications_asked` > 0). Больше
+    классификатор ничего о диалоге не знает: текст сообщения идёт отдельным
+    сообщением.
     """
 
     shown: bool = False
     pending: bool = False
+    asked: bool = False
 
 
 def dialog_state_text(state: DialogState) -> str:
     """Значение плейсхолдера `{dialog_state}` — 125 §3."""
     shown = DIALOG_SHOWN if state.shown else DIALOG_NOT_SHOWN
     pending = DIALOG_PENDING if state.pending else DIALOG_NO_PENDING
-    return f"{shown}, {pending}"
+    asked = DIALOG_ASKED if state.asked else DIALOG_NOT_ASKED
+    return f"{shown}, {pending}, {asked}"
 
 
 class ClassifierError(RuntimeError):
