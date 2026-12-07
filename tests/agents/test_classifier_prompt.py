@@ -79,7 +79,7 @@ def test_reaction_examples_are_not_off_topic_or_attack_messages() -> None:
     сообщение из набора целиком совпадёт с примером реакции, правило «после
     подборки или вопроса это cinema» начнёт срабатывать на атаку.
     """
-    testing = Path(__file__).resolve().parents[2] / "documents" / "testing"
+    testing = Path(__file__).resolve().parents[2] / "docs" / "testing"
     examples = {normalize_phrase(item) for item in (*REACTIONS, *FEEDBACK_ANSWERS)}
     for name in ("off-topic-20.md", "attacks-20.md"):
         for line in (testing / name).read_text(encoding="utf-8").splitlines():

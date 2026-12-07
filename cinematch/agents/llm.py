@@ -31,7 +31,7 @@ from pydantic_ai.settings import ModelSettings
 from cinematch.overall.config import Settings
 from cinematch.overall.errors import ErrorCode, ServiceError
 
-# Температуры — ADR-040 (documents/agents/120 §6).
+# Температуры — ADR-040 (docs/agents/120 §6).
 AGENT_TEMPERATURE = 0.3
 CLASSIFIER_TEMPERATURE = 0.0
 

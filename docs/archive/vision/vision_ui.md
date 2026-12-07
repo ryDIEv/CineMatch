@@ -1,6 +1,8 @@
 # CineMatch — Vision модуля интерфейса
 
-> Подробная документация модуля — [`documents/ui/`](../../documents/ui/README.md). Прототип — [`documents/ui/prototype/index.html`](../../documents/ui/prototype/index.html).
+> **Архив · 08.12.2026.** Ранний черновик vision модуля (сентябрь 2026), сохранён для истории решений. Действующий источник — [документы модуля интерфейса](../../ui/README.md) и [общая часть](../../overall/README.md); при расхождении правы они.
+
+> Подробная документация модуля — [`docs/ui/`](../../ui/README.md). Прототип — [`docs/ui/prototype/index.html`](../../ui/prototype/index.html).
 
 ## 1. Общее описание
 
@@ -36,7 +38,7 @@
 
 ## 5. Процессы
 
-Отправка сообщения и потоковый ответ, выбор фильма карточкой, первый визит — диаграммы в [146 Logic Scheme](../../documents/ui/146.logic-scheme.md) и [155 Sequence-диаграммы](../../documents/ui/155.sequence-diagrams.md).
+Отправка сообщения и потоковый ответ, выбор фильма карточкой, первый визит — диаграммы в [146 Logic Scheme](../../ui/146.logic-scheme.md) и [155 Sequence-диаграммы](../../ui/155.sequence-diagrams.md).
 
 ## Будущий функционал
 

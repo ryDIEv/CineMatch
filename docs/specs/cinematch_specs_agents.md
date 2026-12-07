@@ -30,7 +30,7 @@
 
 ## 1.4 Термины и сокращения
 
-Принятые сокращения приведены в приложении А. Термины предметной области (агент, оркестратор, контекст вечера, трасса решений, подборка, неоценённый выбор) определены в глоссарии модуля ИИ-агентов (`documents/agents/010.glossary.md`) и в разделе 2 общих контрактов (`documents/overall/contracts.md`).
+Принятые сокращения приведены в приложении А. Термины предметной области (агент, оркестратор, контекст вечера, трасса решений, подборка, неоценённый выбор) определены в глоссарии модуля ИИ-агентов (`docs/agents/010.glossary.md`) и в разделе 2 общих контрактов (`docs/overall/contracts.md`).
 
 # 2 ОСНОВАНИЯ ДЛЯ РАЗРАБОТКИ
 
@@ -60,13 +60,13 @@
 | Документ | Версия, дата | Что используется в ТЗ |
 |---|---|---|
 | Задание на проектную практику | 2026/27, семестр 3 | Тема, состав системы, часть студента, календарный план, отчётные материалы |
-| `documents/overall/contracts.md` | 0.4.0, 11.11.2026 | Структуры, коды ошибок, пределы, `/start`, согласие, события хода работы |
-| `documents/overall/config.md` | 11.11.2026 | Переменные окружения, тайм-ауты, целевые значения |
-| `documents/overall/build.md` | 11.11.2026 | Структура пакетов, порядок старта, команды, карта «файл → документ» |
-| `documents/agents/010…165` | 0.6, 26.11.2026 | Требования, варианты использования, архитектура, логика, контракты модуля (24 документа: 010–165 и 125) |
-| `documents/agents/125.prompts.md` | промпты 1.2, 26.11.2026 | Файлы промптов, температура, эталонные пары |
-| `documents/testing/` | 11.11.2026 | Сценарии TS-AG, 30 диалогов, 20 атак, 20 сообщений не по теме, методика оценки модели |
-| `documents/rationale.md` | 11.11.2026 | Обзор аналогов, теоретические основания, обоснование технологий |
+| `docs/overall/contracts.md` | 0.4.0, 11.11.2026 | Структуры, коды ошибок, пределы, `/start`, согласие, события хода работы |
+| `docs/overall/config.md` | 11.11.2026 | Переменные окружения, тайм-ауты, целевые значения |
+| `docs/overall/build.md` | 11.11.2026 | Структура пакетов, порядок старта, команды, карта «файл → документ» |
+| `docs/agents/010…165` | 0.6, 26.11.2026 | Требования, варианты использования, архитектура, логика, контракты модуля (24 документа: 010–165 и 125) |
+| `docs/agents/125.prompts.md` | промпты 1.2, 26.11.2026 | Файлы промптов, температура, эталонные пары |
+| `docs/testing/` | 11.11.2026 | Сценарии TS-AG, 30 диалогов, 20 атак, 20 сообщений не по теме, методика оценки модели |
+| `docs/overall/rationale.md` | 11.11.2026 | Обзор аналогов, теоретические основания, обоснование технологий |
 | `docs/specs/cinematch_specs.docx` | 13 листов, 2026 | Ранее подготовленное ТЗ программы; настоящий документ уточняет его общую часть и часть модуля ИИ-агентов |
 
 Настоящая редакция учитывает контракт `0.4.0`: `on_progress` в функции хода, служебное сообщение `/start`, согласие через `set_consent`, `RecommendedMovie`, накопление контекста вечера слиянием, проверку каталога и блокировку хода в оркестраторе.
@@ -193,7 +193,7 @@
 4. Программа не должна содержать телеметрии и обращений к сервисам, не перечисленным в 4.9.2.
 5. Архитектура должна допускать подключение нового интерфейса и переход к нескольким пользователям без изменения контрактов модуля агентов и модуля данных.
 6. Порядок старта backend должен соответствовать 4.9.6; отсутствие обязательной переменной конфигурации — остановка с сообщением `CONFIG_MISSING <имя>`, а не падение на первом запросе.
-7. Структура пакетов должна соответствовать `documents/overall/build.md`; общие модели и конфигурация живут только в `cinematch/overall/`.
+7. Структура пакетов должна соответствовать `docs/overall/build.md`; общие модели и конфигурация живут только в `cinematch/overall/`.
 8. Промпты должны храниться отдельными файлами в `cinematch/agents/prompts/` и читаться при старте; строки промптов в коде не пишутся.
 
 ## 4.2 Требования к функциональным характеристикам модуля ИИ-агентов
@@ -676,16 +676,16 @@ CineMatch хранит ваши сообщения, город, историю �
 
 | Файл | Документ, по которому пишется |
 |---|---|
-| `cinematch/overall/config.py` | `documents/overall/config.md` |
-| `cinematch/overall/contracts.py`, `errors.py` | `documents/overall/contracts.md` |
-| `cinematch/overall/logging.py` | `documents/agents/075.nfr.md`, NFR-AG-13 |
-| `cinematch/agents/orchestrator/` | `documents/agents/146.logic-scheme.md`, `130.api-contracts.md` |
-| `cinematch/agents/classifier.py` | `documents/agents/120.data-model.md`, `125.prompts.md` |
-| `cinematch/agents/agent/` | `documents/agents/125.prompts.md`, `145.architecture-decisions.md` (ADR-026, ADR-027) |
-| `cinematch/agents/tools/` | `documents/agents/130.api-contracts.md`, `070.role-matrix.md` |
-| `cinematch/agents/guardrails.py` | `documents/agents/150.component-diagram.md`, `075.nfr.md` |
-| `cinematch/agents/trace.py` | `documents/agents/120.data-model.md` |
-| `cinematch/agents/prompts/*.md` | `documents/agents/125.prompts.md` |
+| `cinematch/overall/config.py` | `docs/overall/config.md` |
+| `cinematch/overall/contracts.py`, `errors.py` | `docs/overall/contracts.md` |
+| `cinematch/overall/logging.py` | `docs/agents/075.nfr.md`, NFR-AG-13 |
+| `cinematch/agents/orchestrator/` | `docs/agents/146.logic-scheme.md`, `130.api-contracts.md` |
+| `cinematch/agents/classifier.py` | `docs/agents/120.data-model.md`, `125.prompts.md` |
+| `cinematch/agents/agent/` | `docs/agents/125.prompts.md`, `145.architecture-decisions.md` (ADR-026, ADR-027) |
+| `cinematch/agents/tools/` | `docs/agents/130.api-contracts.md`, `070.role-matrix.md` |
+| `cinematch/agents/guardrails.py` | `docs/agents/150.component-diagram.md`, `075.nfr.md` |
+| `cinematch/agents/trace.py` | `docs/agents/120.data-model.md` |
+| `cinematch/agents/prompts/*.md` | `docs/agents/125.prompts.md` |
 
 Правила: модуль — пакет верхнего уровня в `cinematch/`; общие модели и конфигурация живут только в `cinematch/overall/`; промпты — только файлы; файлов модуля вне его пакета нет.
 
@@ -805,7 +805,7 @@ CineMatch хранит ваши сообщения, город, историю �
 1. `uv run pytest -q` проходит.
 2. `python scripts/check_docs.py` не находит расхождений.
 3. `docker compose up --build -d` поднимает backend и frontend; `/api/v1/health` отвечает.
-4. Эталонные диалоги из `documents/agents/115.live-prototype.md` воспроизводятся.
+4. Эталонные диалоги из `docs/agents/115.live-prototype.md` воспроизводятся.
 5. Сценарии TS-AG-01…TS-AG-16 проходят; для TS-AG-09 выполнены пороги 24/30, 95 %, 0.
 6. Для каждого падения сохранены вход, ожидаемый и фактический ответ.
 

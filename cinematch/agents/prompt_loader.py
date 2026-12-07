@@ -1,6 +1,6 @@
 """Загрузчик промптов модуля ИИ-агентов.
 
-Единственный источник текстов — documents/agents/125.prompts.md; файлы лежат в
+Единственный источник текстов — docs/agents/125.prompts.md; файлы лежат в
 `cinematch/agents/prompts/` и читаются при старте backend (build.md §3, п. 2).
 Строки промптов в коде не пишутся (NFR-AG-11, ADR-037).
 
@@ -22,7 +22,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
-# Версия промптов — documents/agents/125.prompts.md, шапка документа.
+# Версия промптов — docs/agents/125.prompts.md, шапка документа.
 PROMPTS_VERSION = "1.5"
 
 # Пять файлов и их плейсхолдеры — 125 §2–6; `{genres}` объявлен для
@@ -126,7 +126,7 @@ def load_prompts(directory: Path | None = None) -> PromptLibrary:
         if version != PROMPTS_VERSION:
             raise PromptError(
                 f"{name}: версия {version}, ожидается {PROMPTS_VERSION} "
-                "(documents/agents/125.prompts.md)"
+                "(docs/agents/125.prompts.md)"
             )
 
         body = raw[header.end() :]

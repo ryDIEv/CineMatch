@@ -1,4 +1,4 @@
-"""Загрузчик промптов — documents/agents/125.prompts.md, build.md §3 п. 2."""
+"""Загрузчик промптов — docs/agents/125.prompts.md, build.md §3 п. 2."""
 
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ def test_prompt_texts_match_125_verbatim(library: PromptLibrary) -> None:
     """Тексты файлов совпадают с блоками `125` дословно (125 §1, п. 1)."""
     import re
 
-    doc = (PROMPTS_DIR.parents[2] / "documents" / "agents" / "125.prompts.md").read_text(
+    doc = (PROMPTS_DIR.parents[2] / "docs" / "agents" / "125.prompts.md").read_text(
         encoding="utf-8"
     )
     blocks = {}

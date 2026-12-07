@@ -1,1 +1,1 @@
-"""Модуль данных CineMatch (documents/data/, build.md §6)."""
+"""Модуль данных CineMatch (docs/data/, build.md §6)."""

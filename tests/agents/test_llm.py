@@ -1,4 +1,4 @@
-"""Клиент модели — documents/agents/llm.py, config.md §2, ADR-040, NFR-AG-04, NFR-AG-10."""
+"""Клиент модели — docs/agents/llm.py, config.md §2, ADR-040, NFR-AG-04, NFR-AG-10."""
 
 from __future__ import annotations
 

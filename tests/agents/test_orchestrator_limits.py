@@ -186,7 +186,7 @@ async def test_ts_ag_12_start_has_only_classify_event(prompts: PromptLibrary) ->
 
 def test_ts_ag_12_texts_are_in_110_table() -> None:
     """Приветствия и текст города есть в таблице 110 §5 дословно (1)."""
-    doc = (Path(__file__).resolve().parents[2] / "documents" / "agents" / "110.ui-ux.md").read_text(
+    doc = (Path(__file__).resolve().parents[2] / "docs" / "agents" / "110.ui-ux.md").read_text(
         encoding="utf-8"
     )
     section = doc.split("## 5. Тексты диалога", 1)[1].split("## 6.", 1)[0]

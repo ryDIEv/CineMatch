@@ -39,7 +39,7 @@ from cinematch.data.api import ingest as api_ingest
 from cinematch.overall import config
 
 # Тестовые значения обязательных переменных (config.md §1): реальные ключи
-# в тестах не нужны, сеть запрещена (AGENTS.md, documents/testing/ts-ag.md).
+# в тестах не нужны, сеть запрещена (AGENTS.md, docs/testing/ts-ag.md).
 TEST_TMDB_API_KEY = "test-tmdb-key"
 TEST_LLM_API_KEY = "test-llm-key"
 TEST_LLM_MODEL = "test-model"

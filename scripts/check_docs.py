@@ -3,13 +3,14 @@
 
 Что проверяется (запуск из корня репозитория):
 
-1) полнота комплекта документов — по 23 документа 010…165 в каждом модуле, у агентов 24 (ещё 125);
-2) битые ссылки в Markdown;
-3) пути в косых кавычках, которых нет в репозитории;
-4) ссылки на диаграммы: файл существует, лишних диаграмм нет;
-5) файлы нулевого размера;
-6) трассировка: требования модуля, не попавшие в матрицу 095;
-7) расхождение переменных окружения .env.example и документов.
+1) структура: в docs/ есть обязательные разделы, в корне — только файлы, нужные инструментам;
+2) полнота комплекта документов — по 23 документа 010…165 в каждом модуле, у агентов 24 (ещё 125);
+3) битые ссылки в Markdown;
+4) пути в косых кавычках, которых нет в репозитории;
+5) ссылки на диаграммы: файл существует, лишних диаграмм нет;
+6) файлы нулевого размера;
+7) трассировка: требования модуля, не попавшие в матрицу 095;
+8) расхождение переменных окружения .env.example и документов.
 
 Запуск:  python scripts/check_docs.py
 Код возврата 1 — есть расхождения, 0 — их нет.
@@ -21,7 +22,36 @@ import os
 import re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+DOCS = os.path.join(ROOT, "docs")
 MODULES = ("agents", "data", "ui")
+DOCS_SECTIONS = (
+    "overall",
+    "agents",
+    "data",
+    "ui",
+    "testing",
+    "future",
+    "reviews",
+    "archive",
+    "assets",
+    "specs",
+)
+ROOT_KEEP = (
+    "README.md",
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "opencode.json",
+    "pyproject.toml",
+    "uv.lock",
+    "alembic.ini",
+    "docker-compose.yml",
+    "Dockerfile.backend",
+    "Dockerfile.frontend",
+    "nginx.conf",
+    ".env.example",
+)
+ROOT_MARKDOWN = {"README.md", "AGENTS.md", "CONTRIBUTING.md"}
 EXPECTED = [
     "010",
     "020",
@@ -65,14 +95,14 @@ def report(kind: str, items: list[str]) -> None:
 
 
 def python_files() -> list[str]:
-    """Файлы проверяемого комплекта: documents/, docs/ и README.md."""
+    """Файлы проверяемого комплекта: docs/ и документы в корне."""
     paths = []
-    for folder in (os.path.join(ROOT, "documents"), os.path.join(ROOT, "docs")):
-        for base, _dirs, files in os.walk(folder):
-            paths += [os.path.join(base, f) for f in files if f.endswith(".md")]
-    readme = os.path.join(ROOT, "README.md")
-    if os.path.exists(readme):
-        paths.append(readme)
+    for base, _dirs, files in os.walk(DOCS):
+        paths += [os.path.join(base, f) for f in files if f.endswith(".md")]
+    for name in sorted(ROOT_MARKDOWN):
+        path = os.path.join(ROOT, name)
+        if os.path.exists(path):
+            paths.append(path)
     return paths
 
 
@@ -95,10 +125,40 @@ def expand(text: str, prefix: str) -> set[str]:
     return ids
 
 
+def check_structure() -> None:
+    """Разложенная документация: обязательные разделы и чистый корень."""
+    missing = []
+    for section in DOCS_SECTIONS:
+        if not os.path.isdir(os.path.join(DOCS, section)):
+            missing.append(f"docs/: нет раздела {section}/")
+    if not os.path.exists(os.path.join(DOCS, "README.md")):
+        missing.append("docs/: нет карты документации README.md")
+    for name in sorted(os.listdir(DOCS)):
+        path = os.path.join(DOCS, name)
+        if name.startswith("."):
+            continue
+        if os.path.isfile(path) and name != "README.md":
+            missing.append(f"docs/{name}: документ должен лежать в разделе, а не в корне docs/")
+    report("структура docs/", missing)
+
+    leftovers = []
+    for name in ("documents", "docs-review-todo.md"):
+        if os.path.exists(os.path.join(ROOT, name)):
+            leftovers.append(f"в корне остался {name} — документация живёт в docs/")
+    for name in sorted(os.listdir(ROOT)):
+        path = os.path.join(ROOT, name)
+        if os.path.isfile(path) and name.endswith(".md") and name not in ROOT_MARKDOWN:
+            leftovers.append(f"{name}: в корне остаются только файлы, нужные инструментам")
+    for name in ROOT_KEEP:
+        if not os.path.exists(os.path.join(ROOT, name)):
+            leftovers.append(f"{name}: обязательный файл корня пропал")
+    report("корень репозитория", leftovers)
+
+
 def check_documents() -> None:
     missing = []
     for module in MODULES:
-        folder = os.path.join(ROOT, "documents", module)
+        folder = os.path.join(DOCS, module)
         names = [n for n in os.listdir(folder) if n.endswith(".md") and n != "README.md"]
         numbers = {n.split(".")[0] for n in names}
         allowed = set(EXPECTED)
@@ -152,12 +212,12 @@ def check_links() -> None:
 def check_diagrams() -> None:
     used, existing = set(), set()
     for module in MODULES:
-        folder = os.path.join(ROOT, "documents", module, "diagrams")
+        folder = os.path.join(DOCS, module, "diagrams")
         if not os.path.isdir(folder):
             continue
         existing |= {os.path.join(folder, n) for n in os.listdir(folder)}
     for path in python_files():
-        if "documents" not in path:
+        if os.path.relpath(path, DOCS).split(os.sep)[0] not in MODULES:
             continue
         for target in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", read(path)):
             used.add(os.path.normpath(os.path.join(os.path.dirname(path), target)))
@@ -179,7 +239,7 @@ def check_diagrams() -> None:
 def check_traceability() -> None:
     missing = []
     for module in MODULES:
-        folder = os.path.join(ROOT, "documents", module)
+        folder = os.path.join(DOCS, module)
         matrix = read(os.path.join(folder, "095.requirements-check.md"))
         source = read(os.path.join(folder, "075.nfr.md")) + "\n" + matrix
         defined = set(re.findall(r"(?<![A-Z-])((?:FR|NFR)-[A-Z]+-\d+)", source))
@@ -212,7 +272,7 @@ def check_env() -> None:
         "TELEGRAM_BOT_TOKEN",
         "CLI_USER_ID",
     }
-    docs_folder = os.path.join(ROOT, "documents")
+    docs_folder = DOCS
     in_docs = set()
     for module in MODULES:
         folder = os.path.join(docs_folder, module)
@@ -227,6 +287,7 @@ def check_env() -> None:
 
 def main() -> int:
     print("Проверка документации CineMatch\n" + "=" * 40)
+    check_structure()
     check_documents()
     check_links()
     check_diagrams()

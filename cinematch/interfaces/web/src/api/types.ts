@@ -1,4 +1,4 @@
-// Типы ответов API-слоя — documents/overall/contracts.md §2, documents/ui/130.
+// Типы ответов API-слоя — docs/overall/contracts.md §2, docs/ui/130.
 //
 // Поля повторяют контракт один в один: интерфейс ничего не добавляет к моделям
 // и не переименовывает их (ADR-024, NFR-UI-13).
