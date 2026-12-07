@@ -5,17 +5,19 @@
 ## С чего начать
 
 1. [README.md](../README.md) — что за продукт, состав, как запустить.
-2. [overall/contracts.md](overall/contracts.md) — структуры, коды ошибок, пределы: единственный источник значений.
-3. [overall/config.md](overall/config.md) — переменные окружения, тайм-ауты.
-4. [overall/build.md](overall/build.md) — структура пакетов, порядок старта, карта «файл → документ».
-5. Документ своего модуля — по блокам A–I: [agents/](agents/README.md), [data/](data/README.md), [ui/](ui/README.md).
-6. [overall/roadmap.md](overall/roadmap.md) — план работ и вехи.
+2. [overall/glossary.md](overall/glossary.md) — общие термины системы.
+3. [overall/system-context.md](overall/system-context.md) — система целиком и внешние сервисы.
+4. [overall/contracts.md](overall/contracts.md) — структуры, коды ошибок, пределы: единственный источник значений.
+5. [overall/config.md](overall/config.md) — переменные окружения, тайм-ауты.
+6. [overall/build.md](overall/build.md) — структура пакетов, порядок старта, карта «файл → документ».
+7. Документ своего модуля — по блокам A–I: [agents/](agents/README.md), [data/](data/README.md), [ui/](ui/README.md).
+8. [overall/roadmap.md](overall/roadmap.md) — план работ и вехи.
 
 ## Что где лежит
 
 | Раздел | Что внутри | Вход |
 |---|---|---|
-| [overall/](overall/README.md) | Контракты, конфигурация, сборка, обзор и обоснование, дорожная карта | [contracts](overall/contracts.md), [config](overall/config.md), [build](overall/build.md), [rationale](overall/rationale.md), [roadmap](overall/roadmap.md) |
+| [overall/](overall/README.md) | Контракты, глоссарий, контекст системы, конфигурация, сборка, обзор и обоснование, дорожная карта | [contracts](overall/contracts.md), [glossary](overall/glossary.md), [system-context](overall/system-context.md), [config](overall/config.md), [build](overall/build.md), [rationale](overall/rationale.md), [roadmap](overall/roadmap.md) |
 | [agents/](agents/README.md) | Документы 010–165 модуля ИИ-агентов и `125` (промпты); диаграммы | [README модуля](agents/README.md) |
 | [data/](data/README.md) | Документы 010–165 модуля данных; диаграммы | [README модуля](data/README.md) |
 | [ui/](ui/README.md) | Документы 010–165 модуля интерфейса; диаграммы и интерактивный макет `ui/prototype/index.html` | [README модуля](ui/README.md) |
@@ -31,7 +33,7 @@
 ```
 docs/
 ├── README.md              эта карта
-├── overall/               contracts, config, build, rationale, roadmap
+├── overall/               contracts, glossary, system-context, diagrams/, config, build, rationale, roadmap
 ├── agents/                010…165 (плюс 125.prompts.md), diagrams/
 ├── data/                  010…165, diagrams/
 ├── ui/                    010…165, diagrams/, prototype/

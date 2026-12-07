@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 
 class IngestError(Exception):
-    """Остановка загрузки; видит только сопровождающий — data/130 §6.
+    """Остановка загрузки; видит только установщик — data/130 §6.
 
     `reason = "unauthorized"` — ответ 401 или нет `TMDB_API_KEY` (exit code 2);
     `reason = "unavailable"` — TMDB не ответил после пяти попыток (exit code 4).

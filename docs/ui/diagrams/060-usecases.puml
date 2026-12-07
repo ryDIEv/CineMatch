@@ -3,7 +3,7 @@
 left to right direction
 title Варианты использования модуля интерфейса
 actor "Пользователь" as U
-actor "Сопровождающий" as OP
+actor "Установщик" as OP
 rectangle "Модуль интерфейса" {
   usecase "UC-3, UC-4 Подбор\nв чате" as C
   usecase "Выбрать фильм\nнажатием на карточку" as P

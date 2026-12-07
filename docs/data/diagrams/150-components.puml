@@ -3,7 +3,7 @@
 title Компоненты модуля данных
 component "Модуль ИИ-агентов" as AG
 component "API-слой" as API
-actor "Сопровождающий" as OP
+actor "Установщик" as OP
 package "Модуль данных" {
   component "Фасад функций\n(инструменты и\nслужебные функции)" as F
   component "Репозитории\n(каталог, пользователи,\nсессии)" as R
