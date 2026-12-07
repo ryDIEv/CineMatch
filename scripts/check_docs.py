@@ -40,6 +40,7 @@ ROOT_KEEP = (
     "README.md",
     "AGENTS.md",
     "CONTRIBUTING.md",
+    "CHANGELOG.md",
     "LICENSE",
     "opencode.json",
     "pyproject.toml",
@@ -51,7 +52,7 @@ ROOT_KEEP = (
     "nginx.conf",
     ".env.example",
 )
-ROOT_MARKDOWN = {"README.md", "AGENTS.md", "CONTRIBUTING.md"}
+ROOT_MARKDOWN = {"README.md", "AGENTS.md", "CONTRIBUTING.md", "CHANGELOG.md"}
 EXPECTED = [
     "010",
     "020",
