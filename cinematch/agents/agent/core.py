@@ -9,8 +9,8 @@ from typing import Any
 from pydantic_ai import Agent
 from pydantic_ai.exceptions import UnexpectedModelBehavior
 from pydantic_ai.messages import ModelMessage
+from pydantic_ai.settings import ModelSettings
 
-from cinematch.agents.guardrails import validate_output
 from cinematch.agents.llm import LlmModels
 from cinematch.agents.prompt_loader import PromptLibrary
 from cinematch.agents.tools import ToolRegistry
@@ -24,6 +24,7 @@ from cinematch.overall.contracts import (
 )
 from cinematch.overall.errors import ErrorCode, ServiceError, ToolError
 
+from .checks import checked
 from .prompt import (
     CITY_UNKNOWN,
     MINUTES_UNKNOWN,
@@ -38,7 +39,6 @@ from .result import (
     AgentTurn,
     InvalidOutput,
     empty_output,
-    reason_of,
     safe_progress,
 )
 
@@ -86,9 +86,17 @@ class CineMatchAgent:
 
         Плейсхолдера для контекста в таблице 125 нет, а 146 §6, п. 1 требует
         передать агенту накопленный `context`; блок повторяет данные сессии и
-        не содержит собственных указаний.
+        не содержит собственных указаний. Настроение из этого блока пришло из
+        прошлых сообщений: автоматические ограничения по нему не действуют,
+        пока оно не названо в текущем (ADR-051).
         """
-        return f"Что уже известно о вечере: {context_summary(context)}."
+        summary = f"Что уже известно о вечере: {context_summary(context)}."
+        if context.mood is not None:
+            summary += (
+                " Настроение здесь из прошлых сообщений: таблицу настроений"
+                " по нему не применяй, пока оно не названо в текущем."
+            )
+        return summary
 
     # --- extract_context --------------------------------------------------
 
@@ -132,6 +140,18 @@ class CineMatchAgent:
             в этом сообщении; накопленный контекст сливается кодом.
             """
             registry.notify("extract_context")
+            args = (message,)
+            cached = registry.cached_result("extract_context", args)
+            if cached is not None:
+                # Повтор того же сообщения не вызывает модель и не пишет шаг
+                # трассы: результат уже разобран в этом ходе (120 §2.1).
+                return {
+                    **cached,
+                    "note": (
+                        "Уже разбирали это сообщение, результат тот же. "
+                        "Повторно не вызывай extract_context — переходи к find_movies."
+                    ),
+                }
             try:
                 update = await self.extract(message)
             except ToolError as error:
@@ -139,6 +159,7 @@ class CineMatchAgent:
             # Контекст обновляется до find_movies: настроение и профиль
             # превращаются в запреты жанров уже в этом ходе (ADR-051).
             registry.context = merge_context(registry.context, update)
+            registry.note_turn_context(update)
             registry.record(
                 AgentTrace(
                     step="Контекст",
@@ -146,7 +167,9 @@ class CineMatchAgent:
                     summary=context_summary(update),
                 )
             )
-            return registry.context.model_dump(exclude_none=True)
+            result = registry.context.model_dump(exclude_none=True)
+            registry.remember_result("extract_context", args, result)
+            return result
 
         return extract_context
 
@@ -235,7 +258,7 @@ class CineMatchAgent:
         registry.notify_check()
 
         if reason is None:
-            reason = reason_of(self._validate(registry, output))
+            output, reason = checked(registry, output)
 
         if reason is not None:
             output, messages = await self._retry_turn(agent, registry, message, messages, reason)
@@ -294,20 +317,10 @@ class CineMatchAgent:
         """Один повтор после проверки; невалидный повтор — `LLM_INVALID_OUTPUT`."""
         output, messages = await self._retry(agent, registry, message, messages, reason)
         registry.notify_check()
-        if self._validate(registry, output):
+        output, remaining = checked(registry, output)
+        if remaining is not None:
             raise ServiceError(ErrorCode.LLM_INVALID_OUTPUT)
         return output, messages
-
-    @staticmethod
-    def _validate(registry: ToolRegistry, output: AgentOutput) -> list[str]:
-        """Проверка ответа по состоянию хода — 120 §5, contracts.md §5."""
-        return validate_output(
-            output,
-            found=registry.found_cards(),
-            available=registry.best_found,
-            context=registry.context,
-            excluded_genres=registry.excluded_genres,
-        )
 
     async def _first_attempt(
         self,
@@ -338,7 +351,13 @@ class CineMatchAgent:
         """Второй запрос после невалидного ответа — `retry_invalid_output.md`."""
         instructions = self.prompts.render("retry_invalid_output.md", error=reason)
         try:
-            return await self._ask(agent, registry, message, history, instructions=instructions)
+            # Инструменты уже вызваны в первом запросе: повтор исправляет только
+            # ответ по готовым результатам. Иначе модель повторяет поиск и
+            # упирается в лимит 8 вызовов (`LIMIT_EXCEEDED`, NFR-AG-10).
+            # Температура повтора — 0 (125 §1): исправление должно быть
+            # детерминированным, а не новой вариацией того же ответа.
+            with agent.override(tools=[], model_settings=ModelSettings(temperature=0)):
+                return await self._ask(agent, registry, message, history, instructions=instructions)
         except InvalidOutput as error:
             raise ServiceError(ErrorCode.LLM_INVALID_OUTPUT) from error
 

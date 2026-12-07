@@ -39,19 +39,25 @@ def test_drama_from_second_search_passes_validation() -> None:
         reasons=["Вы просили драму."],
     )
 
-    assert validate_output(output, found=[card], excluded_genres=registry.excluded_genres) == []
+    assert (
+        validate_output(output, found=[card], excluded_genres=registry.turn_state.excluded_genres)
+        == []
+    )
 
 
-def test_tool_error_is_returned_to_model_as_result() -> None:
-    """`UNKNOWN_GENRE` получает модель результатом, а не исключением (contracts §6)."""
+def test_unknown_genre_is_reported_to_model_as_note() -> None:
+    """Неизвестный жанр не уходит в данные: модель получает пометку (125 §2)."""
     data = fake_user_with_ratings()
     registry = _registry(data)
 
     result = registry.find_movies(genres=["Несуществующий жанр"])
 
     assert isinstance(result, dict)
-    assert result["error"]["code"] == ErrorCode.UNKNOWN_GENRE
-    assert registry.found == {}
+    assert result["movies"] == []
+    assert "не найден в справочнике" in result["note"]
+    assert "error" not in result, "UNKNOWN_GENRE больше не возвращается"
+    assert registry.turn_state.found == {}
+    assert data.calls_of("find_movies") == []
 
 
 def test_catalog_empty_reaches_user_not_model() -> None:
@@ -78,8 +84,8 @@ def test_find_movies_collects_cards_for_validation() -> None:
     first = registry.find_movies(genres=["Драма"], max_runtime=95)
     registry.find_movies(genres=["Комедия"])
 
-    assert {card.movie_id for card in first} <= set(registry.found)
-    assert registry.best_found >= len(first)
+    assert {card.movie_id for card in first} <= set(registry.turn_state.found)
+    assert registry.turn_state.best_found >= len(first)
 
 
 # --- Ослабление критериев: 120 §2.1, ADR-054 --------------------------------

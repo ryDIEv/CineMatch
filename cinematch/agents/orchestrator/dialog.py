@@ -169,8 +169,10 @@ class DialogStage(OrchestratorBase):
         state.context = turn.context
         state.messages = history_records(turn.messages)
         state.pending = turn.pending
-        if turn.output.movie_ids:
+        if turn.output.kind == "recommendations" and turn.output.movie_ids:
             # Новая подборка: последняя показанная тройка и вытеснение старых.
+            # Подтверждение и вопрос об оценке могут нести карточку прошлого
+            # выбора, но последней подборкой они не становятся (120 §3, п. 4).
             state.last_shown_ids = list(turn.output.movie_ids[:MAX_SHOWN_LAST])
             state.shown_ids = append_shown(state.shown_ids, turn.output.movie_ids)
         if turn.output.kind == "question":

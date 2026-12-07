@@ -45,7 +45,7 @@ def test_prompt_texts_match_125_verbatim(library: PromptLibrary) -> None:
     assert set(blocks) == set(EXPECTED_NAMES)
     for name, body in blocks.items():
         header, _, text = body.partition("\n---\n")
-        assert header.strip() == "version: 1.3"
+        assert header.strip() == "version: 1.5"
         assert library.get(name).text.strip() == text.strip()
 
 
@@ -58,10 +58,10 @@ def test_all_five_files_are_loaded(library: PromptLibrary) -> None:
 
 
 @pytest.mark.parametrize("name", EXPECTED_NAMES)
-def test_version_is_1_3(name: str, library: PromptLibrary) -> None:
-    """В шапке каждого файла — `version: 1.3` (125 §1, п. 1)."""
-    assert PROMPTS_VERSION == "1.3"
-    assert library.get(name).version == "1.3"
+def test_version_is_1_4(name: str, library: PromptLibrary) -> None:
+    """В шапке каждого файла — `version: 1.5` (125 §1, п. 1)."""
+    assert PROMPTS_VERSION == "1.5"
+    assert library.get(name).version == "1.5"
 
 
 def test_system_agent_has_temperature_rule_and_profile(library: PromptLibrary) -> None:
@@ -142,7 +142,7 @@ def test_wrong_version_is_a_startup_error(tmp_path: Path) -> None:
     folder = tmp_path / "prompts"
     shutil.copytree(PROMPTS_DIR, folder)
     path = folder / "classifier.md"
-    updated = path.read_text(encoding="utf-8").replace("version: 1.3", "version: 1.1")
+    updated = path.read_text(encoding="utf-8").replace("version: 1.5", "version: 1.1")
     path.write_text(updated, encoding="utf-8")
 
     with pytest.raises(PromptError, match=r"версия 1\.1"):

@@ -122,6 +122,76 @@ class SearchTools(GenreRules):
             )
         )
 
+    def _criteria(
+        self,
+        genres: list[str] | None,
+        year_from: int | None,
+        year_to: int | None,
+        min_rating: float | None,
+    ) -> tuple[dict[str, Any], list[str]]:
+        """Подготовить содержательные параметры поиска и неизвестные жанры."""
+        wished, unknown = self._canonical_genres(genres)
+        params: dict[str, Any] = {
+            "genres": wished or None,
+            "year_from": year_from,
+            "year_to": year_to,
+            "min_rating": min_rating,
+        }
+        return params, unknown
+
+    def _run_search(
+        self,
+        params: dict[str, Any],
+        *,
+        exclude: list[str] | None,
+        runtime: int | None,
+        limit: int,
+    ) -> list[MovieCard] | dict[str, Any]:
+        """Первый запрос хода: карточки, ошибка модели или `ServiceError`."""
+        try:
+            movies = self._search(**params, exclude=exclude, runtime=runtime, limit=limit)
+        except ToolError as error:
+            return self._error(error)
+        except ServiceError:
+            # CATALOG_EMPTY и DATA_UNAVAILABLE получает пользователь: их
+            # обрабатывает оркестратор (contracts.md §6).
+            raise
+        self._remember_excluded(exclude)
+        self._record_search(movies, **params, exclude=exclude, runtime=runtime, weakened=None)
+        return movies
+
+    @staticmethod
+    def _cache_key(
+        params: dict[str, Any],
+        exclude: list[str] | None,
+        runtime: int | None,
+        limit: int,
+    ) -> tuple[Any, ...]:
+        """Ключ повтора: содержательные критерии и фактически ушедшие запреты."""
+        return (
+            tuple(params["genres"] or ()),
+            params["year_from"],
+            params["year_to"],
+            params["min_rating"],
+            tuple(exclude or ()),
+            runtime,
+            limit,
+        )
+
+    def _repeat(self, previous: list[MovieCard] | dict[str, Any]) -> list[MovieCard] | dict:
+        """Прежний результат с пометкой о повторе — без нового шага трассы."""
+        note = "Уже искали с этими критериями, результат тот же."
+        if isinstance(previous, dict):
+            if "error" in previous:
+                return previous
+            result = dict(previous)
+            result["note"] = f"{result.get('note', '')} {note}".strip()
+            return result
+        return {
+            "movies": [card.model_dump(mode="json") for card in previous],
+            "note": note,
+        }
+
     def find_movies(
         self,
         genres: GenreWishes = None,
@@ -143,47 +213,94 @@ class SearchTools(GenreRules):
         Если поиск ничего не нашёл, код сам ослабляет критерии по 120 §2.1 (не
         больше двух шагов) и возвращает `{"movies": [...], "note": "..."}`:
         `note` говорит модели, какой шаг применён, чтобы она назвала изменение
-        честно. `max_runtime` не ослабляется (ADR-054).
+        честно. Повтор с теми же аргументами возвращает прежний результат с
+        пометкой «уже искали» и в модуль данных не идёт. `max_runtime` не
+        ослабляется (ADR-054).
         """
         self.notify("find_movies")
+        with self._search_lock:
+            return self._find_movies(
+                genres,
+                exclude_genres,
+                year_from,
+                year_to,
+                min_rating,
+                max_runtime,
+                limit,
+            )
+
+    def _find_movies(
+        self,
+        genres: list[str] | None,
+        exclude_genres: list[str] | None,
+        year_from: int | None,
+        year_to: int | None,
+        min_rating: float | None,
+        max_runtime: int | None,
+        limit: int,
+    ) -> list[MovieCard] | dict[str, Any]:
+        """Тело поиска под блокировкой: кэш, ослабление и ответ модели."""
         exclude = self._exclude_genres(exclude_genres)
         runtime = self._effective_runtime(max_runtime)
-        params: dict[str, Any] = {
-            "genres": genres,
-            "year_from": year_from,
-            "year_to": year_to,
-            "min_rating": min_rating,
-        }
+        params, unknown = self._criteria(genres, year_from, year_to, min_rating)
+        key = self._cache_key(params, exclude, runtime, limit)
+        cached = self.cached_result("find_movies", key)
+        if cached is not None:
+            return self._repeat(cached)
+        if genres and not params["genres"]:
+            # В запросе не осталось ни одного жанра справочника: искать «всё
+            # подряд» нельзя — модель получила бы не то, что просил человек.
+            answer = self._answer([], weakened=None, unknown=unknown)
+            self.remember_result("find_movies", key, answer)
+            return answer
 
-        try:
-            movies = self._search(**params, exclude=exclude, runtime=runtime, limit=limit)
-        except ToolError as error:
-            return self._error(error)
-        except ServiceError:
-            # CATALOG_EMPTY и DATA_UNAVAILABLE получает пользователь: их
-            # обрабатывает оркестратор (contracts.md §6).
-            raise
-        self._remember_excluded(exclude)
-        self._record_search(movies, **params, exclude=exclude, runtime=runtime, weakened=None)
+        movies = self._run_search(params, exclude=exclude, runtime=runtime, limit=limit)
+        if isinstance(movies, dict):
+            self.remember_result("find_movies", key, movies)
+            return movies
 
         weakened: str | None = None
         if not movies:
             movies, weakened = self._weaken(params, exclude=exclude, runtime=runtime, limit=limit)
-        return self._answer(movies, weakened)
+        answer = self._answer(movies, weakened, unknown)
+        self.remember_result("find_movies", key, answer)
+        return answer
 
-    def _answer(self, movies: list[MovieCard], weakened: str | None) -> list[MovieCard] | dict:
-        """Запомнить карточки хода и собрать ответ модели — 120 §2.1, contracts §5."""
-        self.found.update((card.movie_id, card) for card in movies)
-        self.best_found = max(self.best_found, len(movies))
-        if weakened is None:
+    def _answer(
+        self,
+        movies: list[MovieCard],
+        weakened: str | None,
+        unknown: list[str] | None = None,
+    ) -> list[MovieCard] | dict:
+        """Запомнить карточки хода и собрать ответ модели — 120 §2.1, contracts §5.
+
+        `note` объединяет две ситуации: жанр не найден в справочнике и критерии
+        ослаблены кодом. Модель обязана назвать изменение честно, поэтому
+        пометка не теряется ни в одном из случаев.
+        """
+        self.turn_state.found.update((card.movie_id, card) for card in movies)
+        self.turn_state.best_found = max(self.turn_state.best_found, len(movies))
+        notes: list[str] = []
+        if unknown:
+            notes.append(self._unknown_note(unknown))
+        if weakened is not None:
+            notes.append(
+                f"Критерии ослаблены шагом {weakened} ({WEAKEN_TEXT[weakened]}): "
+                f"найдено {len(movies)} фильмов. Скажите, что именно изменили."
+            )
+        if not notes:
             return movies
         return {
             "movies": [card.model_dump(mode="json") for card in movies],
-            "note": (
-                f"Критерии ослаблены шагом {weakened} ({WEAKEN_TEXT[weakened]}): "
-                f"найдено {len(movies)} фильмов. Скажите, что именно изменили."
-            ),
+            "note": " ".join(notes),
         }
+
+    def _unknown_note(self, unknown: list[str]) -> str:
+        """Пометка о жанрах, которых нет в справочнике — 125 §2, ADR-051."""
+        names = ", ".join(f"«{name}»" for name in unknown)
+        word = "жанр" if len(unknown) == 1 else "жанры"
+        verb = "не найден" if len(unknown) == 1 else "не найдены"
+        return f"{word} {names} {verb} в справочнике, доступны: " + ", ".join(self._genres) + "."
 
     def _weaken(
         self,

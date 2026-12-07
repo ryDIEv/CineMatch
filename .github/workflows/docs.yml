@@ -25,6 +25,8 @@ jobs:
         run: uv run ruff check .
       - name: Формат
         run: uv run ruff format --check .
+      - name: Размер файлов и функций
+        run: uv run python scripts/check_code_size.py
 
   web:
     runs-on: ubuntu-latest

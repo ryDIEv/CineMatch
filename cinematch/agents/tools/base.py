@@ -6,7 +6,9 @@
 
 from __future__ import annotations
 
+import threading
 from collections.abc import Callable
+from dataclasses import dataclass, field
 from typing import Any
 
 from cinematch.data.schemas import PreferenceProfile
@@ -45,6 +47,25 @@ TOOL_PROGRESS: dict[str, str] = {
 }
 
 
+@dataclass(slots=True)
+class TurnState:
+    """Состояние поиска одного хода — 120 §2.1, §5.
+
+    `found` — карточки всех поисков хода: ответ проверяется только по ним
+    (contracts.md §5, п. 5). `best_found` — размер лучшей выдачи: по нему
+    проверка решает, нужно ли ровно три фильма (120 §5, п. 4). `excluded_genres`
+    — пересечение жанров, фактически ушедших в `find_movies`; `None` — поиска
+    не было. `turn_mood` — настроение, названное в текущем сообщении (ADR-051).
+    `title_found` — размер выдачи поиска по названию (120 §5, п. 4).
+    """
+
+    found: dict[int, MovieCard] = field(default_factory=dict)
+    best_found: int = 0
+    excluded_genres: list[str] | None = None
+    turn_mood: str | None = None
+    title_found: int = 0
+
+
 class ToolRegistryBase:
     """Инструменты агента для одного хода поверх модуля данных.
 
@@ -76,27 +97,36 @@ class ToolRegistryBase:
         # Число вызовов инструментов за ход — поле `tool_calls` журнала (146 §10).
         self.tool_calls = 0
         self.trace: list[AgentTrace] = []
-        # Карточки всех поисков хода: ответ проверяется только по ним
-        # (contracts.md §5, п. 5). Ход может искать дважды, ослабляя критерии
-        # (120 §2.1), поэтому хранится объединение, а не только последняя выдача.
-        self.found: dict[int, MovieCard] = {}
-        # Размер лучшей выдачи хода: по нему проверка решает, нужно ли ровно три
-        # фильма (120 §5, п. 4). Ослабление критериев (120 §2.1) расширяет
-        # выдачу, поэтому лучшая выдача — это и есть последняя.
-        self.best_found = 0
-        # Жанры, фактически ушедшие в `find_movies` за ход: пересечение по всем
-        # успешным вызовам. Проверка ответа сверяет фильмы с этим списком, а не
-        # с полным `context.genre_avoid`: запреты сверх лимита в запрос не
-        # попадают и не должны отклонять законную выдачу. Пересечение, а не
-        # объединение: фильм из второй выдачи исключался только её запретами,
-        # и жанр, который был в первой, но не во второй, отклонять нельзя.
-        # `None` — поиска в ходе не было, проверка работает по контексту.
-        self.excluded_genres: list[str] | None = None
+        # Состояние поиска хода: карточки, размеры выдач и запреты.
+        self.turn_state = TurnState()
+        # Кэш повторных вызовов инструментов с теми же аргументами в ходе.
+        self.cache: dict[tuple[str, tuple[Any, ...]], Any] = {}
+        # Параллельные вызовы `find_movies` с одинаковыми аргументами не должны
+        # оба уйти в модуль данных: второй ждёт первого и читает кэш.
+        self._search_lock = threading.Lock()
 
         # Справочник жанров: автоматические запреты добавляются только
         # названиями из него, иначе модуль данных ответил бы `UNKNOWN_GENRE`.
         self._genres: list[str] = list(self.data.get_genres())
         self._canonical = {normalize_genre(name): name for name in self._genres}
+
+    def note_turn_context(self, update: EveningContext) -> None:
+        """Запомнить настроение, названное в текущем сообщении — ADR-051.
+
+        Настроение из прошлых ходов остаётся в `context.mood`, но автоматические
+        ограничения по нему не действуют: их включает только значение, пришедшее
+        из `extract_context` этого хода.
+        """
+        if update.mood is not None:
+            self.turn_state.turn_mood = update.mood
+
+    def cached_result(self, tool: str, args: tuple[Any, ...]) -> Any | None:
+        """Прежний результат инструмента с теми же аргументами в этом ходе."""
+        return self.cache.get((tool, args))
+
+    def remember_result(self, tool: str, args: tuple[Any, ...], result: Any) -> None:
+        """Запомнить результат инструмента для повтора без нового вызова."""
+        self.cache[(tool, args)] = result
 
     def notify(self, tool: str) -> None:
         """Событие `progress(tool, <фраза>)` перед вызовом инструмента — 110 §4.
@@ -120,7 +150,7 @@ class ToolRegistryBase:
 
     def found_cards(self) -> list[MovieCard]:
         """Карточки, из которых модель могла выбирать фильмы в этом ходе."""
-        return list(self.found.values())
+        return list(self.turn_state.found.values())
 
     @staticmethod
     def _error(error: ToolError) -> dict[str, dict[str, str]]:

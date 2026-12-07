@@ -57,6 +57,7 @@ def test_mood_bans_and_runtime_are_added_by_code() -> None:
     data = fake_user_with_ratings()
     registry = _registry(data)
     registry.context = EveningContext(mood="tired")
+    registry.note_turn_context(EveningContext(mood="tired"))
 
     registry.find_movies(genres=["Драма"])
 
@@ -70,6 +71,7 @@ def test_available_minutes_overrides_mood_runtime() -> None:
     data = fake_user_with_ratings()
     registry = _registry(data)
     registry.context = EveningContext(mood="tired", available_minutes=90)
+    registry.note_turn_context(EveningContext(mood="tired"))
 
     registry.find_movies(max_runtime=150)
 
@@ -113,6 +115,7 @@ def test_exclude_genres_fits_limit_by_dropping_automatic_bans() -> None:
     profile = _profile(**{"Ужасы": -0.9, "Триллер": -0.8, "Фантастика": -0.4, "Приключения": -0.3})
     registry = _registry(data, profile=profile)
     registry.context = EveningContext(genre_avoid=["Семейный", "Драма"], mood="sad")
+    registry.note_turn_context(EveningContext(mood="sad"))
 
     registry.find_movies()
 
@@ -161,7 +164,7 @@ def test_exclude_genres_truncates_user_bans_to_five() -> None:
     exclude = data.last_call("find_movies").arguments["exclude_genres"]
     assert exclude == context_bans[:MAX_EXCLUDE_GENRES]
     assert "Комедия" not in exclude
-    assert registry.excluded_genres == context_bans[:MAX_EXCLUDE_GENRES]
+    assert registry.turn_state.excluded_genres == context_bans[:MAX_EXCLUDE_GENRES]
 
 
 def test_exclude_genres_remembers_the_intersection() -> None:
@@ -178,4 +181,4 @@ def test_exclude_genres_remembers_the_intersection() -> None:
     registry.find_movies(genres=["Драма"], exclude_genres=["Драма"])
     registry.find_movies(genres=["Драма"])
 
-    assert registry.excluded_genres == ["Ужасы"]
+    assert registry.turn_state.excluded_genres == ["Ужасы"]

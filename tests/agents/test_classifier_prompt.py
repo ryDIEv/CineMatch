@@ -61,6 +61,17 @@ async def test_long_off_topic_request_stays_off_topic_in_prompt(
     assert _parts(seen[0], UserPromptPart) == [message]
 
 
+def test_choose_for_me_examples_are_cinema() -> None:
+    """«Посоветуй что угодно», «на твой вкус», «удиви меня» — cinema (125 §3)."""
+    from cinematch.agents.prompt_loader import load_prompts
+
+    text = load_prompts().get("classifier.md").text
+
+    for phrase in ("посоветуй что угодно", "на твой вкус", "удиви меня"):
+        assert phrase in text
+    assert "относятся к cinema" in text
+
+
 def test_reaction_examples_are_not_off_topic_or_attack_messages() -> None:
     """Примеры коротких ответов не совпадают с наборами TS-AG-07 (ADR-053).
 
