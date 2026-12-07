@@ -7,10 +7,13 @@
 Порядок проверок — 120 §5:
 
 1. схема `AgentOutput` — её проверяет Pydantic при разборе ответа модели;
-2. все `movie_id` есть в результате `find_movies` текущего хода;
-3. длина `text` ≤ 1200 и каждого `reason` ≤ 240;
-4. число фильмов: ровно 3, если поиск вернул не меньше трёх, иначе — сколько
-   вернул поиск;
+2. все `movie_id` есть в результате `find_movies` текущего хода; для
+   `confirmation` и `feedback_question` — в `last_shown_ids` или `pending`;
+3. длина `text` ≤ 1200 и каждого `reason` ≤ 240; у подтверждения и вопроса
+   об оценке `reasons` пустые и равенство длин не проверяется;
+4. число фильмов: ровно 3, если `find_movies` вернул не меньше трёх, иначе —
+   сколько вернул поиск; поиск по названию (`search_movie`), вернувший один
+   фильм, показывает один;
 5. в `kind = question` не больше одного вопроса;
 6. ни один фильм не содержит жанр из фактического `exclude_genres` хода;
    автоматические запреты приходят в том же списке, поэтому отдельного шага
@@ -39,6 +42,8 @@ def validate_output(
     available: int | None = None,
     context: EveningContext | None = None,
     excluded_genres: list[str] | None = None,
+    allowed_ids: list[int] | None = None,
+    title_found: int = 0,
 ) -> list[str]:
     """Причины, по которым ответ не прошёл проверку; пусто — ответ годен.
 
@@ -50,14 +55,25 @@ def validate_output(
     переполнении лимита часть запретов не передаётся, а запрет, не ушедший в
     конкретный запрос, не должен отклонять его фильм (ADR-051). `None` —
     поиска не было, проверка смотрит на полный `context.genre_avoid`.
+
+    `allowed_ids` — `last_shown_ids` и `pending` хода: для `confirmation` и
+    `feedback_question` модель может приложить карточку из прошлой подборки,
+    которой нет в выдаче текущего хода (120 §5, п. 2). `title_found` — размер
+    выдачи поиска по названию: один найденный фильм не требует «ровно три»
+    (120 §5, п. 4).
     """
     errors: list[str] = []
     by_id = {card.movie_id: card for card in found}
     shows_movies = bool(output.movie_ids) or output.kind == "recommendations"
+    session_kind = output.kind in ("confirmation", "feedback_question")
 
-    errors += _id_errors(output, by_id)
-    errors += _length_errors(output)
-    errors += _count_errors(output, found, available, shows_movies)
+    if session_kind:
+        errors += _session_id_errors(output, allowed_ids or [])
+        errors += _length_errors(output, require_reasons=False)
+    else:
+        errors += _id_errors(output, by_id)
+        errors += _length_errors(output)
+        errors += _count_errors(output, found, available, shows_movies, title_found)
 
     if output.kind == "question" and output.text.count("?") > 1:
         errors.append("text: в вопросе не больше одного знака «?»")
@@ -83,23 +99,53 @@ def _id_errors(output: AgentOutput, by_id: dict[int, MovieCard]) -> list[str]:
     return errors
 
 
-def _length_errors(output: AgentOutput) -> list[str]:
+def _session_id_errors(output: AgentOutput, allowed_ids: list[int]) -> list[str]:
+    """Фильмы подтверждения берутся из прошлой подборки или `pending` — 120 §5, п. 2.
+
+    Подтверждение и вопрос об оценке относятся к выбору, сделанному раньше:
+    `find_movies` в этом ходе обычно не вызывается, поэтому проверять фильмы по
+    выдаче хода нельзя. Модели разрешено приложить карточку выбранного фильма;
+    допустимы только `last_shown_ids` и фильм ожидающего выбора.
+    """
+    errors: list[str] = []
+    unknown = [movie_id for movie_id in output.movie_ids if movie_id not in allowed_ids]
+    if unknown:
+        errors.append(
+            "movie_ids: фильм "
+            + ", ".join(str(movie_id) for movie_id in unknown)
+            + " отсутствует в последней подборке и ожидающем выборе"
+        )
+    if len(set(output.movie_ids)) != len(output.movie_ids):
+        errors.append("movie_ids: фильмы не должны повторяться")
+    return errors
+
+
+def _length_errors(output: AgentOutput, *, require_reasons: bool = True) -> list[str]:
     """Длины текста, объяснений и их согласованность — 120 §5, п. 3."""
     errors: list[str] = []
     if len(output.text) > MAX_TEXT_LENGTH:
         errors.append(f"text: длиннее {MAX_TEXT_LENGTH} символов")
     if any(len(reason) > MAX_REASON_LENGTH for reason in output.reasons):
         errors.append(f"reasons: каждый элемент не длиннее {MAX_REASON_LENGTH} символов")
-    if len(output.reasons) != len(output.movie_ids):
+    # У confirmation и feedback_question объяснений нет: приложенная карточка
+    # не требует reason (125 §2, «Формат ответа»).
+    if require_reasons and len(output.reasons) != len(output.movie_ids):
         errors.append("reasons: длина должна совпадать с длиной movie_ids")
     return errors
 
 
 def _count_errors(
-    output: AgentOutput, found: list[MovieCard], available: int | None, shows_movies: bool
+    output: AgentOutput,
+    found: list[MovieCard],
+    available: int | None,
+    shows_movies: bool,
+    title_found: int = 0,
 ) -> list[str]:
     """Число фильмов ответа — 120 §5, п. 4."""
     search_size = len(found) if available is None else available
+    # Поиск по названию вернул один фильм: правило «ровно три» к нему не
+    # применяется, но показать этот фильм можно (120 §5, п. 4).
+    search_size = max(search_size, title_found)
     if shows_movies and search_size >= MOVIES_IN_RECOMMENDATION:
         if len(output.movie_ids) != MOVIES_IN_RECOMMENDATION:
             return [

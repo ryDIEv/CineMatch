@@ -148,12 +148,18 @@ class SearchTools(GenreRules):
         self.notify("find_movies")
         exclude = self._exclude_genres(exclude_genres)
         runtime = self._effective_runtime(max_runtime)
+        wished, unknown = self._canonical_genres(genres)
         params: dict[str, Any] = {
-            "genres": genres,
+            "genres": wished or None,
             "year_from": year_from,
             "year_to": year_to,
             "min_rating": min_rating,
         }
+
+        if genres and not wished:
+            # В запросе не осталось ни одного жанра справочника: искать «всё
+            # подряд» нельзя — модель получила бы не то, что просил человек.
+            return self._answer([], weakened=None, unknown=unknown)
 
         try:
             movies = self._search(**params, exclude=exclude, runtime=runtime, limit=limit)
@@ -169,21 +175,43 @@ class SearchTools(GenreRules):
         weakened: str | None = None
         if not movies:
             movies, weakened = self._weaken(params, exclude=exclude, runtime=runtime, limit=limit)
-        return self._answer(movies, weakened)
+        return self._answer(movies, weakened, unknown)
 
-    def _answer(self, movies: list[MovieCard], weakened: str | None) -> list[MovieCard] | dict:
-        """Запомнить карточки хода и собрать ответ модели — 120 §2.1, contracts §5."""
+    def _answer(
+        self,
+        movies: list[MovieCard],
+        weakened: str | None,
+        unknown: list[str] | None = None,
+    ) -> list[MovieCard] | dict:
+        """Запомнить карточки хода и собрать ответ модели — 120 §2.1, contracts §5.
+
+        `note` объединяет две ситуации: жанр не найден в справочнике и критерии
+        ослаблены кодом. Модель обязана назвать изменение честно, поэтому
+        пометка не теряется ни в одном из случаев.
+        """
         self.found.update((card.movie_id, card) for card in movies)
         self.best_found = max(self.best_found, len(movies))
-        if weakened is None:
+        notes: list[str] = []
+        if unknown:
+            notes.append(self._unknown_note(unknown))
+        if weakened is not None:
+            notes.append(
+                f"Критерии ослаблены шагом {weakened} ({WEAKEN_TEXT[weakened]}): "
+                f"найдено {len(movies)} фильмов. Скажите, что именно изменили."
+            )
+        if not notes:
             return movies
         return {
             "movies": [card.model_dump(mode="json") for card in movies],
-            "note": (
-                f"Критерии ослаблены шагом {weakened} ({WEAKEN_TEXT[weakened]}): "
-                f"найдено {len(movies)} фильмов. Скажите, что именно изменили."
-            ),
+            "note": " ".join(notes),
         }
+
+    def _unknown_note(self, unknown: list[str]) -> str:
+        """Пометка о жанрах, которых нет в справочнике — 125 §2, ADR-051."""
+        names = ", ".join(f"«{name}»" for name in unknown)
+        word = "жанр" if len(unknown) == 1 else "жанры"
+        verb = "не найден" if len(unknown) == 1 else "не найдены"
+        return f"{word} {names} {verb} в справочнике, доступны: " + ", ".join(self._genres) + "."
 
     def _weaken(
         self,

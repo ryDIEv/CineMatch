@@ -42,16 +42,19 @@ def test_drama_from_second_search_passes_validation() -> None:
     assert validate_output(output, found=[card], excluded_genres=registry.excluded_genres) == []
 
 
-def test_tool_error_is_returned_to_model_as_result() -> None:
-    """`UNKNOWN_GENRE` получает модель результатом, а не исключением (contracts §6)."""
+def test_unknown_genre_is_reported_to_model_as_note() -> None:
+    """Неизвестный жанр не уходит в данные: модель получает пометку (125 §2)."""
     data = fake_user_with_ratings()
     registry = _registry(data)
 
     result = registry.find_movies(genres=["Несуществующий жанр"])
 
     assert isinstance(result, dict)
-    assert result["error"]["code"] == ErrorCode.UNKNOWN_GENRE
+    assert result["movies"] == []
+    assert "не найден в справочнике" in result["note"]
+    assert "error" not in result, "UNKNOWN_GENRE больше не возвращается"
     assert registry.found == {}
+    assert data.calls_of("find_movies") == []
 
 
 def test_catalog_empty_reaches_user_not_model() -> None:

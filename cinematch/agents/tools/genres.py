@@ -10,11 +10,33 @@ from __future__ import annotations
 
 from .base import ToolRegistryBase, normalize_genre
 
-# Пределы `exclude_genres` — 130 §4.1, ADR-051.
+# Пределы `exclude_genres` и `genres` — 130 §4.1, data/130 §4.4, ADR-051.
 MAX_EXCLUDE_GENRES = 5
+MAX_GENRE_WISHES = 5
 
 # Профильный порог автоматического запрета — ADR-051.
 PROFILE_BAN_THRESHOLD = -0.15
+
+# Синонимы жанров: модель и человек называют жанр по-разному, а `find_movies`
+# принимает только названия из справочника `get_genres()`. Ключи нормализованы
+# (`normalize_genre`), значения — канонические названия справочника TMDB.
+GENRE_SYNONYMS: dict[str, tuple[str, ...]] = {
+    "sci-fi": ("фантастика",),
+    "sci fi": ("фантастика",),
+    "сай-фай": ("фантастика",),
+    "сай фай": ("фантастика",),
+    "научная фантастика": ("фантастика",),
+    "фантастика": ("фантастика",),
+    "хоррор": ("ужасы",),
+    "ужасы": ("ужасы",),
+    "мульт": ("мультфильм",),
+    "мультик": ("мультфильм",),
+    "анимация": ("мультфильм",),
+    "мультфильм": ("мультфильм",),
+    "ромком": ("мелодрама", "комедия"),
+    "детектив": ("детектив",),
+    "триллер": ("триллер",),
+}
 
 # Таблица «настроение → критерии», 125 §2, правило 6. Первая строка —
 # запрещённые жанры, вторая — ограничение длительности; длительность
@@ -59,7 +81,7 @@ class GenreRules(ToolRegistryBase):
         Повторы схлопываются — жанр может быть и в настроении, и в профиле.
         """
         wished = {normalize_genre(name) for name in self.context.genre_wishes or []}
-        mood_bans, _runtime = MOOD_CRITERIA.get(self.context.mood or "", ((), None))
+        mood_bans, _runtime = MOOD_CRITERIA.get(self.turn_mood or "", ((), None))
         profile_bans = [
             name
             for name, weight in self.profile.genre_weights.items()
@@ -83,17 +105,49 @@ class GenreRules(ToolRegistryBase):
     def _effective_runtime(self, requested: int | None) -> int | None:
         """Длительность: время пользователя жёстко, иначе — таблица настроения.
 
-        Ослабление критериев (120 §2.1) не трогает `max_runtime`, поэтому
-        запрошенное моделью значение может только уменьшить ограничение.
+        Настроение действует, только если оно названо или выведено из сообщения
+        текущего хода: `turn_mood` пуст для настроения из прошлых ходов
+        (ADR-051). Ослабление критериев (120 §2.1) не трогает `max_runtime`,
+        поэтому запрошенное моделью значение может только уменьшить ограничение.
         """
         if self.context.available_minutes is not None:
             return self.context.available_minutes
-        _bans, mood_runtime = MOOD_CRITERIA.get(self.context.mood or "", ((), None))
+        _bans, mood_runtime = MOOD_CRITERIA.get(self.turn_mood or "", ((), None))
         if mood_runtime is None:
             return requested
         if requested is None:
             return mood_runtime
         return min(requested, mood_runtime)
+
+    def _canonical_genres(
+        self, names: list[str] | None, *, limit: int | None = None
+    ) -> tuple[list[str], list[str]]:
+        """Привести названия к справочнику; вернуть найденные и неизвестные.
+
+        Синонимы (`GENRE_SYNONYMS`) разворачиваются до канонических названий,
+        «ромком» даёт два жанра. Неизвестное название не передаётся в модуль
+        данных — иначе он ответил бы `UNKNOWN_GENRE`; вызывающий сообщает модели,
+        каких названий нет в справочнике (125 §2, ADR-051).
+        """
+        found: list[str] = []
+        missing: list[str] = []
+        seen: set[str] = set()
+        cap = MAX_GENRE_WISHES if limit is None else limit
+        for raw in names or []:
+            key = normalize_genre(raw)
+            for target in GENRE_SYNONYMS.get(key, (key,)):
+                canonical = self._canonical.get(normalize_genre(target))
+                if canonical is None:
+                    name = raw.strip() if target == key else target
+                    if name and name not in missing:
+                        missing.append(name)
+                    continue
+                normalized = normalize_genre(canonical)
+                if normalized in seen or len(found) >= cap:
+                    continue
+                seen.add(normalized)
+                found.append(canonical)
+        return found, missing
 
     def _exclude_genres(self, requested: list[str] | None) -> list[str] | None:
         """Объединить `exclude_genres` модели с запретами пользователя и кода.
@@ -102,7 +156,8 @@ class GenreRules(ToolRegistryBase):
         Приоритет при переполнении: сначала `context.genre_avoid` (слова
         пользователя, сверх пятого отбрасываются), затем жанры модели, затем
         автоматические запреты профиля и настроения — они занимают только
-        оставшиеся места (ADR-051).
+        оставшиеся места (ADR-051). Неизвестные названия отбрасываются: в
+        запрос уходят только жанры справочника.
         """
         merged: list[str] = []
         seen: set[str] = set()
@@ -116,12 +171,13 @@ class GenreRules(ToolRegistryBase):
 
         # Запреты пользователя — первыми: дубликаты схлопываются после
         # приведения к каноническому названию, лишние сверх пятого отбрасываются.
-        user_bans = self._user_bans()
+        user_bans, _unknown = self._canonical_genres(self.context.genre_avoid)
         for name in user_bans[:MAX_EXCLUDE_GENRES]:
             add(name)
 
         # Жанры модели — после пользовательских и только на оставшиеся места.
-        for name in requested or []:
+        model_bans, _unknown = self._canonical_genres(requested)
+        for name in model_bans:
             if len(merged) >= MAX_EXCLUDE_GENRES:
                 break
             add(name)
@@ -136,15 +192,3 @@ class GenreRules(ToolRegistryBase):
         for name, _weight in automatic:
             add(name)
         return merged or None
-
-    def _user_bans(self) -> list[str]:
-        """Запреты пользователя без повторов, в исходном порядке — ADR-051."""
-        user_bans: list[str] = []
-        user_seen: set[str] = set()
-        for name in self.context.genre_avoid or []:
-            canonical = self._canonical.get(normalize_genre(name), name)
-            key = normalize_genre(canonical)
-            if key not in user_seen:
-                user_seen.add(key)
-                user_bans.append(canonical)
-        return user_bans

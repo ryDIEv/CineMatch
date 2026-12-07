@@ -29,4 +29,4 @@ def test_startup_loads_all_prompts(client: TestClient) -> None:
         prompts = client.app.state.prompts
 
     assert tuple(prompts.prompts) == PROMPT_NAMES
-    assert prompts.get("system_agent.md").version == "1.3"
+    assert prompts.get("system_agent.md").version == "1.4"

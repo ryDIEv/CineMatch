@@ -8,6 +8,7 @@ from pydantic import Field
 
 from cinematch.agents import trace as trace_builder
 from cinematch.data.schemas import MovieDetails, MovieSummary
+from cinematch.overall.contracts import MovieCard
 from cinematch.overall.errors import ToolError
 
 from .base import ToolRegistryBase
@@ -47,6 +48,19 @@ class DetailTools(ToolRegistryBase):
             found = self.data.search_movie(title, year)
         except ToolError as error:
             return self._error(error)
+        if len(found) == 1:
+            # Один подходящий фильм можно показать карточкой и выбрать:
+            # проверка ответа считает его выдачей хода, а последняя подборка
+            # обновится как при обычной рекомендации (120 §5, п. 4).
+            self.title_found = max(self.title_found, 1)
+            try:
+                details = self.data.get_movie_with_credits(found[0].movie_id)
+            except ToolError:
+                pass
+            else:
+                self.found[details.movie_id] = MovieCard(
+                    **details.model_dump(exclude={"actors", "overview"})
+                )
         self.record(
             trace_builder.trace_entry(
                 "search_movie",

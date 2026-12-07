@@ -92,11 +92,29 @@ class ToolRegistryBase:
         # и жанр, который был в первой, но не во второй, отклонять нельзя.
         # `None` — поиска в ходе не было, проверка работает по контексту.
         self.excluded_genres: list[str] | None = None
+        # Настроение, названное или выведенное из сообщения текущего хода.
+        # Настроение из прошлых ходов живёт в `context.mood`, но автоматические
+        # запреты и ограничение длительности по нему не действуют (ADR-051).
+        self.turn_mood: str | None = None
+        # Сколько фильмов нашёл `search_movie` в этом ходе. Поиск по названию
+        # возвращает один подходящий фильм, и правило «ровно три» к нему не
+        # применяется (120 §5, п. 4): проверка считает такой размер выдачей хода.
+        self.title_found = 0
 
         # Справочник жанров: автоматические запреты добавляются только
         # названиями из него, иначе модуль данных ответил бы `UNKNOWN_GENRE`.
         self._genres: list[str] = list(self.data.get_genres())
         self._canonical = {normalize_genre(name): name for name in self._genres}
+
+    def note_turn_context(self, update: EveningContext) -> None:
+        """Запомнить настроение, названное в текущем сообщении — ADR-051.
+
+        Настроение из прошлых ходов остаётся в `context.mood`, но автоматические
+        ограничения по нему не действуют: их включает только значение, пришедшее
+        из `extract_context` этого хода.
+        """
+        if update.mood is not None:
+            self.turn_mood = update.mood
 
     def notify(self, tool: str) -> None:
         """Событие `progress(tool, <фраза>)` перед вызовом инструмента — 110 §4.

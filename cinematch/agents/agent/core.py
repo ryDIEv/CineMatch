@@ -9,6 +9,7 @@ from typing import Any
 from pydantic_ai import Agent
 from pydantic_ai.exceptions import UnexpectedModelBehavior
 from pydantic_ai.messages import ModelMessage
+from pydantic_ai.settings import ModelSettings
 
 from cinematch.agents.guardrails import validate_output
 from cinematch.agents.llm import LlmModels
@@ -86,9 +87,17 @@ class CineMatchAgent:
 
         Плейсхолдера для контекста в таблице 125 нет, а 146 §6, п. 1 требует
         передать агенту накопленный `context`; блок повторяет данные сессии и
-        не содержит собственных указаний.
+        не содержит собственных указаний. Настроение из этого блока пришло из
+        прошлых сообщений: автоматические ограничения по нему не действуют,
+        пока оно не названо в текущем (ADR-051).
         """
-        return f"Что уже известно о вечере: {context_summary(context)}."
+        summary = f"Что уже известно о вечере: {context_summary(context)}."
+        if context.mood is not None:
+            summary += (
+                " Настроение здесь из прошлых сообщений: таблицу настроений"
+                " по нему не применяй, пока оно не названо в текущем."
+            )
+        return summary
 
     # --- extract_context --------------------------------------------------
 
@@ -139,6 +148,7 @@ class CineMatchAgent:
             # Контекст обновляется до find_movies: настроение и профиль
             # превращаются в запреты жанров уже в этом ходе (ADR-051).
             registry.context = merge_context(registry.context, update)
+            registry.note_turn_context(update)
             registry.record(
                 AgentTrace(
                     step="Контекст",
@@ -235,7 +245,7 @@ class CineMatchAgent:
         registry.notify_check()
 
         if reason is None:
-            reason = reason_of(self._validate(registry, output))
+            output, reason = self._checked(registry, output)
 
         if reason is not None:
             output, messages = await self._retry_turn(agent, registry, message, messages, reason)
@@ -294,20 +304,53 @@ class CineMatchAgent:
         """Один повтор после проверки; невалидный повтор — `LLM_INVALID_OUTPUT`."""
         output, messages = await self._retry(agent, registry, message, messages, reason)
         registry.notify_check()
-        if self._validate(registry, output):
+        output, remaining = self._checked(registry, output)
+        if remaining is not None:
             raise ServiceError(ErrorCode.LLM_INVALID_OUTPUT)
         return output, messages
 
     @staticmethod
     def _validate(registry: ToolRegistry, output: AgentOutput) -> list[str]:
         """Проверка ответа по состоянию хода — 120 §5, contracts.md §5."""
+        allowed = list(registry.state.last_shown_ids)
+        if registry.pending is not None:
+            allowed.append(registry.pending.movie_id)
         return validate_output(
             output,
             found=registry.found_cards(),
             available=registry.best_found,
             context=registry.context,
             excluded_genres=registry.excluded_genres,
+            allowed_ids=allowed,
+            title_found=registry.title_found,
         )
+
+    def _checked(
+        self, registry: ToolRegistry, output: AgentOutput
+    ) -> tuple[AgentOutput, str | None]:
+        """Проверить ответ и исправить единственное косметическое нарушение.
+
+        Лишние знаки «?» в вопросе не стоят повтора к модели: повтор с той же
+        историей часто повторяет ошибку и тратит вызовы. Если это единственная
+        причина, текст обрезается до первого вопроса; остальные нарушения
+        по-прежнему требуют повтора (120 §5).
+        """
+        errors = self._validate(registry, output)
+        repaired = self._repair_question(output, errors)
+        if repaired is not None:
+            output = repaired
+            errors = self._validate(registry, output)
+        return output, reason_of(errors)
+
+    @staticmethod
+    def _repair_question(output: AgentOutput, errors: list[str]) -> AgentOutput | None:
+        """Оставить первый вопрос, если других ошибок нет — 120 §5, п. 5."""
+        if not errors or not all(error.startswith("text: в вопросе") for error in errors):
+            return None
+        first = output.text.find("?")
+        if first < 0:
+            return None
+        return output.model_copy(update={"text": output.text[: first + 1].rstrip()})
 
     async def _first_attempt(
         self,
@@ -338,7 +381,13 @@ class CineMatchAgent:
         """Второй запрос после невалидного ответа — `retry_invalid_output.md`."""
         instructions = self.prompts.render("retry_invalid_output.md", error=reason)
         try:
-            return await self._ask(agent, registry, message, history, instructions=instructions)
+            # Инструменты уже вызваны в первом запросе: повтор исправляет только
+            # ответ по готовым результатам. Иначе модель повторяет поиск и
+            # упирается в лимит 8 вызовов (`LIMIT_EXCEEDED`, NFR-AG-10).
+            # Температура повтора — 0 (125 §1): исправление должно быть
+            # детерминированным, а не новой вариацией того же ответа.
+            with agent.override(tools=[], model_settings=ModelSettings(temperature=0)):
+                return await self._ask(agent, registry, message, history, instructions=instructions)
         except InvalidOutput as error:
             raise ServiceError(ErrorCode.LLM_INVALID_OUTPUT) from error
 
