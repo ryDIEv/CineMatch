@@ -1,0 +1,17 @@
+@startuml
+!include _style.iuml
+title Контекст системы CineMatch
+actor "Пользователь" as user
+actor "Установщик" as installer
+component "CineMatch\n(веб-приложение, API,\nмодули агентов и данных)" as app #E8F0FE
+cloud "RouterAI\n(LLM-шлюз)" as llm
+cloud "TMDB API" as tmdb
+cloud "Open-Meteo" as om
+cloud "image.tmdb.org\n(постеры)" as img
+user --> app : сообщение, /start\n/ AgentResponse
+installer --> app : ключи, команда запуска\n/ отчёт загрузки
+app --> llm : промпт, схемы инструментов\n/ ответ модели
+app --> tmdb : запрос каталога\n/ метаданные фильмов
+app --> om : название города, координаты\n/ варианты города, погода
+user --> img : запрос постера\n/ изображение
+@enduml

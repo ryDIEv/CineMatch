@@ -1,7 +1,7 @@
 @startuml
 !include _style.iuml
 title Загрузка каталога
-actor "Сопровождающий" as OP
+actor "Установщик" as OP
 participant "Скрипт загрузки" as L
 participant "Клиент TMDB" as T
 participant "TMDB API" as API

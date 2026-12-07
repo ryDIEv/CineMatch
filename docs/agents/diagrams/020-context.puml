@@ -6,9 +6,8 @@ component "Модуль интерфейса\n(веб-приложение, API)
 component "Модуль ИИ-агентов" as ag #E8F0FE
 component "Модуль данных" as data
 cloud "RouterAI\n(LLM-шлюз)" as llm
-user --> ui : сообщения
-ui --> ag : handle_user_turn()
-ag --> ui : AgentResponse
-ag --> data : инструменты и\nслужебные функции
-ag --> llm : HTTPS, tool use
+user --> ui : сообщение, /start\n/ AgentResponse
+ui --> ag : handle_user_turn() / AgentResponse
+ag --> data : вызов инструмента\n/ карточки, данные
+ag --> llm : промпт, схемы инструментов\n/ ответ модели
 @enduml

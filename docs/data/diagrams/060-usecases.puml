@@ -2,7 +2,7 @@
 !include _style.iuml
 left to right direction
 title Варианты использования модуля данных
-actor "Сопровождающий" as OP
+actor "Установщик" as OP
 actor "Модуль ИИ-агентов" as AG
 actor "API-слой" as API
 rectangle "Модуль данных" {
