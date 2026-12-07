@@ -27,7 +27,7 @@ from cinematch.data.api import (
     search_movie,
 )
 from cinematch.data.clients.tmdb import IngestError
-from cinematch.data.models import SessionRow, User
+from cinematch.data.models import Movie, SessionRow, User
 from cinematch.data.schemas import Weather
 from cinematch.overall.contracts import SessionState
 from cinematch.overall.errors import ToolError
@@ -58,6 +58,18 @@ def test_search_movie_year_and_empty_result(data_db, session: Session) -> None:
     assert [item.movie_id for item in search_movie("Северный свет", year=1987)] == [4]
     assert [item.movie_id for item in search_movie("Северный свет", year=2000)] == []
     assert search_movie("абракадабра") == []
+
+
+def test_search_movie_by_original_title(data_db, session: Session) -> None:
+    """Иностранное название ищется по `original_title` без ведущего «the» (§4.6)."""
+    load_seed(session)
+    movie = session.get(Movie, 3)
+    assert movie is not None
+    movie.original_title = "The Backrooms"
+    session.commit()
+
+    assert [item.movie_id for item in search_movie("The Backrooms")] == [3]
+    assert [item.movie_id for item in search_movie("backrooms")] == [3]
 
 
 @pytest.mark.parametrize(

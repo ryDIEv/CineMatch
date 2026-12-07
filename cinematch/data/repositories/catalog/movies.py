@@ -44,16 +44,26 @@ def actors_for_movie(session: Session, movie_id: int) -> list[str]:
 def search_by_title(
     session: Session, title_norm: str, year: int | None, limit: int = 5
 ) -> list[Movie]:
-    """Поиск по `title_norm`: точное, с начала, подстрока — data/130 §4.6."""
+    """Поиск по `title_norm` и `original_title` — data/130 §4.6.
+
+    Иностранное название («The Backrooms») сопоставляется с `original_title`
+    без ведущего «the»; порядок: точное, с начала, подстрока названия, затем
+    оригинальное название.
+    """
     exact = Movie.title_norm == title_norm
     prefix = Movie.title_norm.startswith(title_norm, autoescape=True)
     contains = Movie.title_norm.contains(title_norm, autoescape=True)
-    query = select(Movie).where(or_(exact, prefix, contains))
+    original_query = title_norm[4:] if title_norm.startswith("the ") else title_norm
+    original = func.lower(func.coalesce(Movie.original_title, ""))
+    original_contains = original.contains(original_query, autoescape=True)
+    query = select(Movie).where(or_(exact, prefix, contains, original_contains))
     if year is not None:
         query = query.where(Movie.year == year)
     query = query.order_by(
         exact.desc(),
         prefix.desc(),
+        contains.desc(),
+        original_contains.desc(),
         Movie.vote_count.desc(),
         Movie.id.asc(),
     ).limit(limit)

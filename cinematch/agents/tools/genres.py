@@ -25,6 +25,8 @@ GENRE_SYNONYMS: dict[str, tuple[str, ...]] = {
     "sci fi": ("фантастика",),
     "сай-фай": ("фантастика",),
     "сай фай": ("фантастика",),
+    "скай-фай": ("фантастика",),
+    "скай фай": ("фантастика",),
     "научная фантастика": ("фантастика",),
     "фантастика": ("фантастика",),
     "хоррор": ("ужасы",),
@@ -64,12 +66,12 @@ class GenreRules(ToolRegistryBase):
         запрос не попадают, значит, и отклонять законную выдачу не должны.
         """
         current = [name for name in exclude or []]
-        if self.excluded_genres is None:
-            self.excluded_genres = current
+        if self.turn_state.excluded_genres is None:
+            self.turn_state.excluded_genres = current
             return
         kept = {normalize_genre(name) for name in current}
-        self.excluded_genres = [
-            name for name in self.excluded_genres if normalize_genre(name) in kept
+        self.turn_state.excluded_genres = [
+            name for name in self.turn_state.excluded_genres if normalize_genre(name) in kept
         ]
 
     def _automatic_excludes(self) -> list[tuple[str, float]]:
@@ -81,7 +83,7 @@ class GenreRules(ToolRegistryBase):
         Повторы схлопываются — жанр может быть и в настроении, и в профиле.
         """
         wished = {normalize_genre(name) for name in self.context.genre_wishes or []}
-        mood_bans, _runtime = MOOD_CRITERIA.get(self.turn_mood or "", ((), None))
+        mood_bans, _runtime = MOOD_CRITERIA.get(self.turn_state.turn_mood or "", ((), None))
         profile_bans = [
             name
             for name, weight in self.profile.genre_weights.items()
@@ -112,7 +114,7 @@ class GenreRules(ToolRegistryBase):
         """
         if self.context.available_minutes is not None:
             return self.context.available_minutes
-        _bans, mood_runtime = MOOD_CRITERIA.get(self.turn_mood or "", ((), None))
+        _bans, mood_runtime = MOOD_CRITERIA.get(self.turn_state.turn_mood or "", ((), None))
         if mood_runtime is None:
             return requested
         if requested is None:

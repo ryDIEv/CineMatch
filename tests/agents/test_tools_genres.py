@@ -164,7 +164,7 @@ def test_exclude_genres_truncates_user_bans_to_five() -> None:
     exclude = data.last_call("find_movies").arguments["exclude_genres"]
     assert exclude == context_bans[:MAX_EXCLUDE_GENRES]
     assert "Комедия" not in exclude
-    assert registry.excluded_genres == context_bans[:MAX_EXCLUDE_GENRES]
+    assert registry.turn_state.excluded_genres == context_bans[:MAX_EXCLUDE_GENRES]
 
 
 def test_exclude_genres_remembers_the_intersection() -> None:
@@ -181,4 +181,4 @@ def test_exclude_genres_remembers_the_intersection() -> None:
     registry.find_movies(genres=["Драма"], exclude_genres=["Драма"])
     registry.find_movies(genres=["Драма"])
 
-    assert registry.excluded_genres == ["Ужасы"]
+    assert registry.turn_state.excluded_genres == ["Ужасы"]

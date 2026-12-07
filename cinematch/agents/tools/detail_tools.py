@@ -52,13 +52,13 @@ class DetailTools(ToolRegistryBase):
             # Один подходящий фильм можно показать карточкой и выбрать:
             # проверка ответа считает его выдачей хода, а последняя подборка
             # обновится как при обычной рекомендации (120 §5, п. 4).
-            self.title_found = max(self.title_found, 1)
+            self.turn_state.title_found = max(self.turn_state.title_found, 1)
             try:
                 details = self.data.get_movie_with_credits(found[0].movie_id)
             except ToolError:
                 pass
             else:
-                self.found[details.movie_id] = MovieCard(
+                self.turn_state.found[details.movie_id] = MovieCard(
                     **details.model_dump(exclude={"actors", "overview"})
                 )
         self.record(

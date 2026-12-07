@@ -11,7 +11,6 @@ from pydantic_ai.exceptions import UnexpectedModelBehavior
 from pydantic_ai.messages import ModelMessage
 from pydantic_ai.settings import ModelSettings
 
-from cinematch.agents.guardrails import validate_output
 from cinematch.agents.llm import LlmModels
 from cinematch.agents.prompt_loader import PromptLibrary
 from cinematch.agents.tools import ToolRegistry
@@ -25,6 +24,7 @@ from cinematch.overall.contracts import (
 )
 from cinematch.overall.errors import ErrorCode, ServiceError, ToolError
 
+from .checks import checked
 from .prompt import (
     CITY_UNKNOWN,
     MINUTES_UNKNOWN,
@@ -39,7 +39,6 @@ from .result import (
     AgentTurn,
     InvalidOutput,
     empty_output,
-    reason_of,
     safe_progress,
 )
 
@@ -141,6 +140,18 @@ class CineMatchAgent:
             в этом сообщении; накопленный контекст сливается кодом.
             """
             registry.notify("extract_context")
+            args = (message,)
+            cached = registry.cached_result("extract_context", args)
+            if cached is not None:
+                # Повтор того же сообщения не вызывает модель и не пишет шаг
+                # трассы: результат уже разобран в этом ходе (120 §2.1).
+                return {
+                    **cached,
+                    "note": (
+                        "Уже разбирали это сообщение, результат тот же. "
+                        "Повторно не вызывай extract_context — переходи к find_movies."
+                    ),
+                }
             try:
                 update = await self.extract(message)
             except ToolError as error:
@@ -156,7 +167,9 @@ class CineMatchAgent:
                     summary=context_summary(update),
                 )
             )
-            return registry.context.model_dump(exclude_none=True)
+            result = registry.context.model_dump(exclude_none=True)
+            registry.remember_result("extract_context", args, result)
+            return result
 
         return extract_context
 
@@ -245,7 +258,7 @@ class CineMatchAgent:
         registry.notify_check()
 
         if reason is None:
-            output, reason = self._checked(registry, output)
+            output, reason = checked(registry, output)
 
         if reason is not None:
             output, messages = await self._retry_turn(agent, registry, message, messages, reason)
@@ -304,53 +317,10 @@ class CineMatchAgent:
         """Один повтор после проверки; невалидный повтор — `LLM_INVALID_OUTPUT`."""
         output, messages = await self._retry(agent, registry, message, messages, reason)
         registry.notify_check()
-        output, remaining = self._checked(registry, output)
+        output, remaining = checked(registry, output)
         if remaining is not None:
             raise ServiceError(ErrorCode.LLM_INVALID_OUTPUT)
         return output, messages
-
-    @staticmethod
-    def _validate(registry: ToolRegistry, output: AgentOutput) -> list[str]:
-        """Проверка ответа по состоянию хода — 120 §5, contracts.md §5."""
-        allowed = list(registry.state.last_shown_ids)
-        if registry.pending is not None:
-            allowed.append(registry.pending.movie_id)
-        return validate_output(
-            output,
-            found=registry.found_cards(),
-            available=registry.best_found,
-            context=registry.context,
-            excluded_genres=registry.excluded_genres,
-            allowed_ids=allowed,
-            title_found=registry.title_found,
-        )
-
-    def _checked(
-        self, registry: ToolRegistry, output: AgentOutput
-    ) -> tuple[AgentOutput, str | None]:
-        """Проверить ответ и исправить единственное косметическое нарушение.
-
-        Лишние знаки «?» в вопросе не стоят повтора к модели: повтор с той же
-        историей часто повторяет ошибку и тратит вызовы. Если это единственная
-        причина, текст обрезается до первого вопроса; остальные нарушения
-        по-прежнему требуют повтора (120 §5).
-        """
-        errors = self._validate(registry, output)
-        repaired = self._repair_question(output, errors)
-        if repaired is not None:
-            output = repaired
-            errors = self._validate(registry, output)
-        return output, reason_of(errors)
-
-    @staticmethod
-    def _repair_question(output: AgentOutput, errors: list[str]) -> AgentOutput | None:
-        """Оставить первый вопрос, если других ошибок нет — 120 §5, п. 5."""
-        if not errors or not all(error.startswith("text: в вопросе") for error in errors):
-            return None
-        first = output.text.find("?")
-        if first < 0:
-            return None
-        return output.model_copy(update={"text": output.text[: first + 1].rstrip()})
 
     async def _first_attempt(
         self,
