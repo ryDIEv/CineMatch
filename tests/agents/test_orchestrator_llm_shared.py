@@ -14,7 +14,7 @@ from cinematch.overall.config import Settings
 
 pytestmark = pytest.mark.llm
 
-DOCS = Path(__file__).resolve().parents[2] / "documents" / "testing"
+DOCS = Path(__file__).resolve().parents[2] / "docs" / "testing"
 
 # Порог доли корректных диалогов TS-AG-09 — `ts-ag.md`, критерии приёмки.
 DIALOGUES_CORRECT_MIN = 24

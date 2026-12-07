@@ -7,8 +7,10 @@
 | [contracts.md](contracts.md) | структуры (`MovieCard`, `RecommendedMovie`, `AgentResponse`, `EveningContext`, `SessionState`, `AgentOutput`), коды ошибок, `/start`, согласие, `progress`, пределы | все трое, изменения с одобрением |
 | [config.md](config.md) | переменные окружения, тайм-ауты и целевые значения | все трое |
 | [build.md](build.md) | структура репозитория, порядок старта, команды, карта «файл → документ», приёмка сборки | все трое |
+| [rationale.md](rationale.md) | обзор аналогов, теоретические основы, обоснование выбора технологий | все трое |
+| [roadmap.md](roadmap.md) | план работ по неделям, вехи, риски графика | все трое |
 
-Техническое задание общей части и модуля ИИ-агентов — [`docs/specs/cinematch_specs_agents.docx`](../../docs/specs/cinematch_specs_agents.docx).
+Техническое задание общей части и модуля ИИ-агентов — [`docs/specs/cinematch_specs_agents.docx`](../specs/cinematch_specs_agents.docx).
 
 ## Правила
 
@@ -21,10 +23,16 @@
 ## Место в комплекте
 
 ```
-documents/
-├── overall/      этот комплект: контракты, конфигурация, сборка
+docs/
+├── README.md     карта документации: с чего начать
+├── overall/      этот комплект: контракты, конфигурация, сборка, обзор, дорожная карта
 ├── agents/       модуль ИИ-агентов (010…165, 125, diagrams/)
 ├── data/         модуль данных
 ├── ui/           модуль интерфейса + prototype/
-└── rationale.md  обзор, теория, обоснование технологий
+├── testing/      сценарии TS-*, диалоги, атаки, оценка модели
+├── future/       Telegram-бот и CLI вне MVP
+├── reviews/      замечания проверок
+├── specs/        технические задания
+├── archive/      ранние черновики
+└── assets/       скриншоты и схемы
 ```

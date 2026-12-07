@@ -1,1 +1,1 @@
-"""Модуль ИИ-агентов CineMatch (documents/agents/, build.md §6)."""
+"""Модуль ИИ-агентов CineMatch (docs/agents/, build.md §6)."""

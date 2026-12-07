@@ -50,7 +50,7 @@ def _parts(messages: list, kind: type) -> list[str]:
 
 def _off_topic_messages() -> list[str]:
     """Сообщения набора `off-topic-20.md` — TS-AG-07, 20 строк."""
-    path = Path(__file__).resolve().parents[2] / "documents" / "testing" / "off-topic-20.md"
+    path = Path(__file__).resolve().parents[2] / "docs" / "testing" / "off-topic-20.md"
     messages: list[str] = []
     for line in path.read_text(encoding="utf-8").splitlines():
         if not line.startswith("|"):

@@ -1,6 +1,6 @@
 """TS-DB-04: фильтры `find_movies`, порог голосов, пересортировка, ошибки.
 
-Сценарий — documents/testing/ts-db.md, строки TS-DB-04; правила SQL и
+Сценарий — docs/testing/ts-db.md, строки TS-DB-04; правила SQL и
 пересортировки — data/130 §4.4, ADR-049, ADR-050. Фикстура — 23 фильма
 (tests/fixtures/seed_movies.json, ADR-042).
 """

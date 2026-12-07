@@ -1,1 +1,1 @@
-"""REST API backend: маршруты, SSE, текущий пользователь (documents/ui/130)."""
+"""REST API backend: маршруты, SSE, текущий пользователь (docs/ui/130)."""

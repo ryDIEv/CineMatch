@@ -2,7 +2,7 @@
 
 Пустой или пробельный `query` — пустой список `{"items": []}` без обращения к
 `resolve_city`: интерфейс в этом случае показывает подсказку, а не ошибку
-(ui/130 «Город», documents/ui/prototype/index.html). Пустой ответ самого
+(ui/130 «Город», docs/ui/prototype/index.html). Пустой ответ самого
 `resolve_city` тоже превращается в пустой список — `CITY_NOT_FOUND` отдаёт
 только `PUT /api/v1/settings`.
 """

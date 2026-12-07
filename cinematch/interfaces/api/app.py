@@ -1,4 +1,4 @@
-"""FastAPI-приложение CineMatch: маршруты `/api/v1` (documents/ui/130).
+"""FastAPI-приложение CineMatch: маршруты `/api/v1` (docs/ui/130).
 
 Порядок старта backend — build.md §3: конфигурация, готовность базы, промпты,
 маршруты, запись `backend ready`.

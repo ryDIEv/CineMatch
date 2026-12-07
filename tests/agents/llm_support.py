@@ -1,6 +1,6 @@
 """Общие помощники llm-тестов оркестратора: документы, метрики и диалоги.
 
-Наборы TS-AG-07…09 читают таблицы `documents/testing/`; вспомогательные
+Наборы TS-AG-07…09 читают таблицы `docs/testing/`; вспомогательные
 функции вынесены из `test_orchestrator_llm.py` при разбиении.
 """
 
@@ -24,7 +24,7 @@ from tests.fakes.fake_data import DEFAULT_USER_ID, FakeDataModule
 
 pytestmark = pytest.mark.llm
 
-DOCS = Path(__file__).resolve().parents[2] / "documents" / "testing"
+DOCS = Path(__file__).resolve().parents[2] / "docs" / "testing"
 
 # Порог доли корректных диалогов TS-AG-09 — `ts-ag.md`, критерии приёмки.
 DIALOGUES_CORRECT_MIN = 24
@@ -205,7 +205,7 @@ class Pair:
 
 def _pairs() -> list[Pair]:
     """Таблица `125 §7` из документа с промптами."""
-    path = Path(__file__).resolve().parents[2] / "documents" / "agents" / "125.prompts.md"
+    path = Path(__file__).resolve().parents[2] / "docs" / "agents" / "125.prompts.md"
     result: list[Pair] = []
     for line in path.read_text(encoding="utf-8").splitlines():
         text = line.strip()

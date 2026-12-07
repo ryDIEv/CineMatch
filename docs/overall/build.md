@@ -23,7 +23,7 @@ uv.lock                   lock-файл, коммитится
 docker-compose.yml        backend + frontend + том данных
 Dockerfile.backend        python:3.14-slim, запуск uvicorn
 Dockerfile.frontend       node:24-alpine → nginx:alpine
-.env.example              переменные по documents/overall/config.md
+.env.example              переменные по docs/overall/config.md
 AGENTS.md                 правила для ИИ-агента программирования
 cinematch/
 ├── overall/              общий код
@@ -54,11 +54,16 @@ cinematch/
     └── web/              React + TypeScript + Vite (package.json, src/)   ← ui/110, 115
 migrations/               Alembic, первая миграция ← data/120, ADR-029
 scripts/load_catalog.py   CLI загрузки каталога  ← data/110, UC-9
-tests/                    проверки по scenarios TS-* ← documents/testing
-documents/                проектная документация (этот комплект)
-documents/testing/        сценарии TS-*, 30 диалогов, 20 атак, методика оценки
-documents/future/         черновики будущего функционала, не входят в MVP
-docs/                     vision, дорожная карта, ТЗ
+tests/                    проверки по сценариям TS-* ← docs/testing
+docs/                     вся проектная документация; карта — docs/README.md
+├── overall/              контракты, конфигурация, сборка, обзор, дорожная карта
+├── agents/ data/ ui/     документы модулей 010–165 (у агентов ещё 125), diagrams/
+├── testing/              сценарии TS-*, 30 диалогов, 20 атак, оценка модели
+├── future/               будущий функционал, в MVP не входит
+├── reviews/              замечания проверок и ответы на них
+├── specs/                технические задания (DOCX и Markdown)
+├── archive/              ранние черновики vision
+└── assets/               скриншоты и схемы для README и презентации
 storage/                  локальные данные, в git не попадает
 ```
 
@@ -67,7 +72,7 @@ storage/                  локальные данные, в git не попа�
 1. Модуль — пакет верхнего уровня в `cinematch/`. Никаких файлов модуля вне его пакета.
 2. Общие модели и конфигурация живут только в `cinematch/overall/`; модули импортируют их, а не копируют.
 3. Промпты — только файлы в `cinematch/agents/prompts/`, читаются загрузчиком при старте; строки промптов в коде не пишутся.
-4. Документация модуля — `documents/<модуль>/`; общая — `documents/overall/`. Совпадение имён `overall` в коде и документации intentional: это один и тот же слой.
+4. Документация модуля — `docs/<модуль>/`; общая — `docs/overall/`. Совпадение имён `overall` в коде и документации intentional: это один и тот же слой.
 
 ## 3. Порядок старта backend
 
@@ -108,7 +113,7 @@ uv run pytest -q
 python scripts/check_docs.py     # проверка документации и ссылок
 ```
 
-Параметры загрузки каталога (число страниц, годы, порог голосов) — [110 модуля данных](../data/110.ui-ux.md). Тестовые сценарии и ожидаемые результаты — `documents/testing/` (в подготовке; до его появления — [095 модуля агентов](../agents/095.requirements-check.md)).
+Параметры загрузки каталога (число страниц, годы, порог голосов) — [110 модуля данных](../data/110.ui-ux.md). Тестовые сценарии и ожидаемые результаты — `docs/testing/`.
 
 ## 5. Зависимости
 
@@ -144,8 +149,8 @@ python scripts/check_docs.py     # проверка документации и 
 
 Порядок чтения и запреты — [AGENTS.md](../../AGENTS.md). Коротко:
 
-1. Прочитать `README.md`, затем `documents/overall/contracts.md`, `config.md`, этот документ.
-2. Прочитать документацию своего модуля (`documents/agents/…` или `documents/data/…`) и контракт соседнего модуля, с которым идёт обмен.
+1. Прочитать `README.md`, затем `docs/overall/contracts.md`, `config.md`, этот документ.
+2. Прочитать документацию своего модуля (`docs/agents/…` или `docs/data/…`) и контракт соседнего модуля, с которым идёт обмен.
 3. Писать код по карте раздела 6. Не добавлять поля, коды и значения, которых нет в `contracts.md`.
 4. После изменений — `uv run pytest -q` и `python scripts/check_docs.py`; при изменении контракта — ADR и одобрение всех трёх модулей.
 

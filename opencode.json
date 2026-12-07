@@ -3,9 +3,9 @@
   "model": "routerai/deepseek/deepseek-v4.1-flash-1017",
   "small_model": "routerai/deepseek/deepseek-v4.1-flash-1017",
   "instructions": [
-    "documents/overall/contracts.md",
-    "documents/overall/config.md",
-    "documents/overall/build.md"
+    "docs/overall/contracts.md",
+    "docs/overall/config.md",
+    "docs/overall/build.md"
   ],
   "permission": {
     "edit": {

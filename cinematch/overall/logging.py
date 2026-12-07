@@ -1,7 +1,7 @@
 """Структурный журнал CineMatch — одна строка JSON на запись.
 
 Форма записи — конверт events schema: `event`, `schema_version`, `event_id`,
-`user_id`, `occurred_at`, `payload` (documents/agents/140.event-schema.md).
+`user_id`, `occurred_at`, `payload` (docs/agents/140.event-schema.md).
 Служебные поля хода (шаг, длительность, токены, код и т. п.) лежат в `payload`
 по белому списку; всё остальное отбрасывается.
 

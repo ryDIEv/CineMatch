@@ -1,1 +1,1 @@
-"""Тесты API-слоя CineMatch (documents/ui/130)."""
+"""Тесты API-слоя CineMatch (docs/ui/130)."""

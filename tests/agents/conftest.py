@@ -1,7 +1,7 @@
 """Тесты модуля агентов: загрузчик промптов, модель и классификатор.
 
 Реальные запросы запрещены на весь набор: модели подменяются `TestModel` и
-`FunctionModel`, ключи не читаются (AGENTS.md, documents/testing/ts-ag.md).
+`FunctionModel`, ключи не читаются (AGENTS.md, docs/testing/ts-ag.md).
 """
 
 from __future__ import annotations
