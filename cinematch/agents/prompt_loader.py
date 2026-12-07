@@ -7,7 +7,7 @@
 Загрузчик проверяет при старте:
 
 * все пять файлов на месте — отсутствие файла останавливает backend;
-* в шапке каждого файла `version: 1.2` (125 §1, п. 1);
+* в шапке каждого файла `version: 1.3` (125 §1, п. 1);
 * в тексте нет плейсхолдеров, которых нет в таблице 125, — опечатка в имени
   плейсхолдера иначе молча дошла бы до модели.
 
@@ -23,7 +23,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 # Версия промптов — documents/agents/125.prompts.md, шапка документа.
-PROMPTS_VERSION = "1.2"
+PROMPTS_VERSION = "1.3"
 
 # Пять файлов и их плейсхолдеры — 125 §2–6; `{genres}` объявлен для
 # `system_agent.md` таблицей §2 и используется в `extract_context.md`.
@@ -37,7 +37,7 @@ PROMPT_PLACEHOLDERS: dict[str, tuple[str, ...]] = {
         "pending_feedback",
         "profile",
     ),
-    "classifier.md": (),
+    "classifier.md": ("dialog_state",),
     "confirm_yes_no.md": (),
     "extract_context.md": ("genres",),
     "retry_invalid_output.md": ("error",),
@@ -121,7 +121,7 @@ def load_prompts(directory: Path | None = None) -> PromptLibrary:
 
         header = _HEADER_RE.match(raw)
         if header is None:
-            raise PromptError(f"{name}: нет шапки «version: 1.2» и строки «---»")
+            raise PromptError(f"{name}: нет шапки «version: 1.3» и строки «---»")
         version = header.group("version")
         if version != PROMPTS_VERSION:
             raise PromptError(

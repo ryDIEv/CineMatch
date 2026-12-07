@@ -11,6 +11,8 @@ import { TEXTS } from "../texts";
 interface ComposerProps {
   /** Ввод заблокирован: идёт ход или экран в состоянии `loading`. */
   disabled: boolean;
+  /** Подсказка о критериях подбора — только на первом экране (ui/110). */
+  hint?: string;
   onSend: (text: string) => void;
 }
 
@@ -23,7 +25,7 @@ function fit(field: HTMLTextAreaElement | null) {
   field.style.height = `${next}px`;
 }
 
-export function Composer({ disabled, onSend }: ComposerProps) {
+export function Composer({ disabled, hint, onSend }: ComposerProps) {
   const field = useRef<HTMLTextAreaElement>(null);
 
   // Первая раскладка: подгоняем высоту под placeholder и размер окна.
@@ -71,7 +73,7 @@ export function Composer({ disabled, onSend }: ComposerProps) {
           {TEXTS.composer.send}
         </button>
       </form>
-      <p className="composer-hint" />
+      <p className="composer-hint">{hint ?? ""}</p>
     </div>
   );
 }

@@ -45,7 +45,7 @@ def test_prompt_texts_match_125_verbatim(library: PromptLibrary) -> None:
     assert set(blocks) == set(EXPECTED_NAMES)
     for name, body in blocks.items():
         header, _, text = body.partition("\n---\n")
-        assert header.strip() == "version: 1.2"
+        assert header.strip() == "version: 1.3"
         assert library.get(name).text.strip() == text.strip()
 
 
@@ -58,10 +58,10 @@ def test_all_five_files_are_loaded(library: PromptLibrary) -> None:
 
 
 @pytest.mark.parametrize("name", EXPECTED_NAMES)
-def test_version_is_1_2(name: str, library: PromptLibrary) -> None:
-    """В шапке каждого файла — `version: 1.2` (125 §1, п. 1)."""
-    assert PROMPTS_VERSION == "1.2"
-    assert library.get(name).version == "1.2"
+def test_version_is_1_3(name: str, library: PromptLibrary) -> None:
+    """В шапке каждого файла — `version: 1.3` (125 §1, п. 1)."""
+    assert PROMPTS_VERSION == "1.3"
+    assert library.get(name).version == "1.3"
 
 
 def test_system_agent_has_temperature_rule_and_profile(library: PromptLibrary) -> None:
@@ -109,11 +109,25 @@ def test_retry_prompt_has_error_placeholder(library: PromptLibrary) -> None:
     assert "movie_ids" in prompt.render(error="фильм вне результатов поиска")
 
 
-def test_classifier_prompts_have_no_placeholders(library: PromptLibrary) -> None:
-    """Текст пользователя в промпт не подставляется (125 §1, п. 4)."""
-    for name in ("classifier.md", "confirm_yes_no.md"):
-        assert library.get(name).placeholders == ()
-        assert "{" not in library.get(name).text
+def test_classifier_prompt_has_only_dialog_state_placeholder(library: PromptLibrary) -> None:
+    """В промпт классификатора подставляется только признак этапа — ADR-053.
+
+    Текст пользователя в промпт не попадает (125 §1, п. 4), поэтому другого
+    источника подстановки у `classifier.md` быть не может.
+    """
+    prompt = library.get("classifier.md")
+
+    assert prompt.placeholders == ("dialog_state",)
+    assert "{dialog_state}" in prompt.text
+    assert "{user" not in prompt.text
+
+
+def test_confirm_prompt_has_no_placeholders(library: PromptLibrary) -> None:
+    """Промпт `confirm_yes_no.md` — без подстановок (125 §4)."""
+    prompt = library.get("confirm_yes_no.md")
+
+    assert prompt.placeholders == ()
+    assert "{" not in prompt.text
 
 
 def test_missing_file_is_a_startup_error(tmp_path: Path) -> None:
@@ -128,7 +142,7 @@ def test_wrong_version_is_a_startup_error(tmp_path: Path) -> None:
     folder = tmp_path / "prompts"
     shutil.copytree(PROMPTS_DIR, folder)
     path = folder / "classifier.md"
-    updated = path.read_text(encoding="utf-8").replace("version: 1.2", "version: 1.1")
+    updated = path.read_text(encoding="utf-8").replace("version: 1.3", "version: 1.1")
     path.write_text(updated, encoding="utf-8")
 
     with pytest.raises(PromptError, match=r"версия 1\.1"):

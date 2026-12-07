@@ -60,9 +60,7 @@ def test_ts_db_06_new_choice_dismisses_previous(data_db, session: Session) -> No
     pending = get_pending_feedback(TEST_USER)
     assert pending is not None and pending.movie.movie_id == 2
     # Частичный уникальный индекс пропускает только один `pending`.
-    pending_rows = session.scalars(
-        select(UserChoice).where(UserChoice.status == "pending")
-    ).all()
+    pending_rows = session.scalars(select(UserChoice).where(UserChoice.status == "pending")).all()
     assert len(pending_rows) == 1
 
 
@@ -243,9 +241,7 @@ def test_ts_db_06_history_merges_ratings_and_choices(data_db, session: Session) 
     assert choice_item.rating is None and choice_item.mood_match is None
     assert choice_item.movie.title == "Тихий дом у моря"
     # Время по убыванию.
-    assert [item.at for item in items] == sorted(
-        (item.at for item in items), reverse=True
-    )
+    assert [item.at for item in items] == sorted((item.at for item in items), reverse=True)
 
     limited = get_history(TEST_USER, limit=1)
     assert len(limited) == 1

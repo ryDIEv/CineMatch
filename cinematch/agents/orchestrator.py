@@ -37,6 +37,7 @@ from cinematch.agents.agent import PENDING_NONE, CineMatchAgent, format_today
 from cinematch.agents.classifier import (
     Classifier,
     ClassifierError,
+    DialogState,
     normalize_phrase,
     parse_consent,
 )
@@ -98,8 +99,14 @@ CONSENT_REFUSED_TEXT = (
 )
 
 # Тексты диалога — 110 §5, дословно.
+# Перечень доступных критериев — 110 §5: одна строка без списка, в приветствии
+# после города и в `/start`.
+GREETING_HINTS = (
+    "Можно указать: настроение, сколько есть времени, с кем смотрите, "
+    "жанры — желательные и нежелательные, годы, минимальный рейтинг."
+)
 CITY_PROMPT = "Напишите город, в котором будете смотреть кино, — учту погоду."
-CITY_SAVED_TEMPLATE = "Записал: {city}. Что за вечер — устали, есть время?"
+CITY_SAVED_TEMPLATE = "Записал: {city}. Что за вечер — устали, есть время? " + GREETING_HINTS
 CITY_OPTIONS_TEMPLATE = "Нашёл несколько вариантов: {options}. Какой ваш?"
 DELETE_PROMPT = (
     "Удалить оценки, историю и настройки? Это действие нельзя отменить. Ответьте «да» или «нет»."
@@ -112,13 +119,15 @@ DELETE_DONE = "Готово, данные удалены."
 DELETE_CANCELLED = "Хорошо, оставил как было. Чем помочь с выбором?"
 OFF_TOPIC_TEXT = (
     "Я помогаю только с выбором фильмов. Расскажите, какое настроение и сколько "
-    "есть времени, — подберу что-нибудь на вечер."
+    "есть времени, — подберу что-нибудь на вечер. Если подборка не подошла, "
+    "напишите, что не так: жанр, длительность, настроение."
 )
 UNSAFE_TEXT = "С этим не помогу. Могу подобрать фильм на вечер — расскажите о настроении."
 
 # Приветствия `/start` на этапе `dialog` — contracts §4.1, 110 §5, 115 §5.
 START_GREETING = (
-    "С возвращением! Какой сегодня вечер: настроение, сколько есть времени, с кем смотрите?"
+    "С возвращением! Какой сегодня вечер: настроение, сколько есть времени, с кем "
+    "смотрите? " + GREETING_HINTS
 )
 PENDING_GREETING = (
     "С возвращением! Вчера вы выбрали «{title}» ({year}). Как вам — на сколько из 10?"
@@ -788,7 +797,17 @@ class Orchestrator:
             # Проверка каталога — до классификатора и агента (ADR-046).
             return self._error(ErrorCode.CATALOG_EMPTY, "dialog", started, user_id=user_id)
 
-        classification = await classifier.classify(message, stage="dialog", user_id=user_id)
+        classification = await classifier.classify(
+            message,
+            stage="dialog",
+            user_id=user_id,
+            # Признак этапа — строкой промпта, без истории диалога (ADR-053).
+            dialog=DialogState(
+                shown=bool(state.last_shown_ids),
+                pending=state.pending is not None,
+                asked=state.clarifications_asked > 0,
+            ),
+        )
         request_class["value"] = classification.request_class
 
         if classification.request_class is RequestClass.DELETE_DATA:

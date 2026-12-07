@@ -46,9 +46,7 @@ def test_ts_db_03_unauthorized_stops_with_failed(
     assert len([call for call in mock.calls if call.url.path.endswith("/genre/movie/list")]) == 1
 
 
-def test_ts_db_03_rate_limit_waits_retry_after(
-    tmdb: tuple[TmdbMock, ExternalCalls]
-) -> None:
+def test_ts_db_03_rate_limit_waits_retry_after(tmdb: tuple[TmdbMock, ExternalCalls]) -> None:
     """429 с `Retry-After` — пауза из заголовка и повтор того же запроса."""
     mock, calls = tmdb
     mock.page_results = pages_of(1, per_page=1)
@@ -65,7 +63,7 @@ def test_ts_db_03_rate_limit_waits_retry_after(
 
 
 def test_ts_db_03_rate_limit_without_header_uses_backoff(
-    tmdb: tuple[TmdbMock, ExternalCalls]
+    tmdb: tuple[TmdbMock, ExternalCalls],
 ) -> None:
     """429 без `Retry-After` — пауза из ряда 1, 2, 4, 8, 16 с (§7.4)."""
     mock, calls = tmdb
@@ -79,9 +77,7 @@ def test_ts_db_03_rate_limit_without_header_uses_backoff(
     assert backoff(calls.sleeps)[:2] == [BACKOFF_S[0], BACKOFF_S[1]]
 
 
-def test_ts_db_03_server_errors_use_backoff_series(
-    tmdb: tuple[TmdbMock, ExternalCalls]
-) -> None:
+def test_ts_db_03_server_errors_use_backoff_series(tmdb: tuple[TmdbMock, ExternalCalls]) -> None:
     """5xx — тот же ряд пауз; четыре отказа не исчерпывают пять попыток."""
     mock, calls = tmdb
     mock.page_results = pages_of(1, per_page=1)
@@ -120,9 +116,7 @@ def test_ts_db_03_five_server_errors_stop_with_partial(
     assert len([value for value in calls.sleeps if value in BACKOFF_S]) == 4
 
 
-def test_ts_db_03_not_found_on_details_skips_film(
-    tmdb: tuple[TmdbMock, ExternalCalls]
-) -> None:
+def test_ts_db_03_not_found_on_details_skips_film(tmdb: tuple[TmdbMock, ExternalCalls]) -> None:
     """404 на детали — фильм пропускается, счётчик `skipped` (§7.4)."""
     mock, _calls = tmdb
     mock.page_results = lambda page: (
@@ -138,9 +132,7 @@ def test_ts_db_03_not_found_on_details_skips_film(
     assert get_catalog_size() == 1
 
 
-def test_ts_db_03_request_pace_is_at_least_25ms(
-    tmdb: tuple[TmdbMock, ExternalCalls]
-) -> None:
+def test_ts_db_03_request_pace_is_at_least_25ms(tmdb: tuple[TmdbMock, ExternalCalls]) -> None:
     """Темп ≤ 40 запросов/с: пауза между запросами не меньше 25 мс (§7.4)."""
     mock, calls = tmdb
     mock.page_results = pages_of(1, per_page=3)
@@ -152,9 +144,7 @@ def test_ts_db_03_request_pace_is_at_least_25ms(
     assert all(0 <= value <= MIN_INTERVAL_S for value in calls.sleeps)
 
 
-def test_ts_db_03_timeout_is_retried(
-    tmdb: tuple[TmdbMock, ExternalCalls]
-) -> None:
+def test_ts_db_03_timeout_is_retried(tmdb: tuple[TmdbMock, ExternalCalls]) -> None:
     """Тайм-аут запроса — тот же ряд пауз, до пяти повторов (§7.4)."""
     import httpx
 

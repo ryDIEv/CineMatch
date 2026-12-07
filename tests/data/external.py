@@ -195,9 +195,7 @@ class WeatherMock:
             status = self.fail_paths.get("geocoding")
             if status:
                 return httpx.Response(status)
-            return httpx.Response(
-                200, json={"results": self.geocoding.get(name.lower(), [])}
-            )
+            return httpx.Response(200, json={"results": self.geocoding.get(name.lower(), [])})
 
         if request.url.host == "api.open-meteo.com":
             latitude = round(float(request.url.params["latitude"]), 3)

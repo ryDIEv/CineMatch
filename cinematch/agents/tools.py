@@ -54,6 +54,16 @@ CHECK_PROGRESS = "Проверяю подборку…"
 # Пределы `exclude_genres` — 130 §4.1, ADR-051.
 MAX_EXCLUDE_GENRES = 5
 
+# Ослабление критериев при пустой выдаче — 120 §2.1, ADR-054. Шагов не больше
+# двух, порядок закрытый: сначала годовые рамки и рейтинг, затем пожелания по
+# жанрам. `max_runtime` не ослабляется никогда.
+WEAKEN_YEAR_RATING = "1"
+WEAKEN_GENRES = "2"
+WEAKEN_TEXT: dict[str, str] = {
+    WEAKEN_YEAR_RATING: "без года и минимального рейтинга",
+    WEAKEN_GENRES: "без пожеланий по жанрам",
+}
+
 # Профильный порог автоматического запрета — ADR-051.
 PROFILE_BAN_THRESHOLD = -0.15
 
@@ -128,11 +138,13 @@ class ToolRegistry:
         # фильма (120 §5, п. 4). Ослабление критериев (120 §2.1) расширяет
         # выдачу, поэтому лучшая выдача — это и есть последняя.
         self.best_found = 0
-        # Жанры, фактически ушедшие в `find_movies` за ход: объединение по всем
+        # Жанры, фактически ушедшие в `find_movies` за ход: пересечение по всем
         # успешным вызовам. Проверка ответа сверяет фильмы с этим списком, а не
         # с полным `context.genre_avoid`: запреты сверх лимита в запрос не
-        # попадают и не должны отклонять законную выдачу. `None` — поиска в
-        # ходе не было, проверка работает по контексту, как раньше.
+        # попадают и не должны отклонять законную выдачу. Пересечение, а не
+        # объединение: фильм из второй выдачи исключался только её запретами,
+        # и жанр, который был в первой, но не во второй, отклонять нельзя.
+        # `None` — поиска в ходе не было, проверка работает по контексту.
         self.excluded_genres: list[str] | None = None
 
         # Справочник жанров: автоматические запреты добавляются только
@@ -167,20 +179,22 @@ class ToolRegistry:
         return list(self.found.values())
 
     def _remember_excluded(self, exclude: list[str] | None) -> None:
-        """Запомнить жанры, фактически ушедшие в `find_movies` за ход.
+        """Запомнить жанры, исключённые при всех поисках хода.
 
-        Проверка ответа сверяет фильмы с объединением по всем вызовам хода:
-        запреты сверх лимита в запрос не попадают, значит, и отклонять
-        законную выдачу не должны (120 §5, ADR-051).
+        Хранится пересечение по успешным вызовам `find_movies`, а не
+        объединение: выдача второго поиска не могла содержать только жанры,
+        запрещённые первым, поэтому запрет, не ушедший в этот запрос, не
+        должен отклонять его фильмы (120 §5, ADR-051). Запреты сверх лимита в
+        запрос не попадают, значит, и отклонять законную выдачу не должны.
         """
-        merged = list(self.excluded_genres or [])
-        seen = {normalize_genre(name) for name in merged}
-        for name in exclude or []:
-            key = normalize_genre(name)
-            if key not in seen:
-                seen.add(key)
-                merged.append(name)
-        self.excluded_genres = merged
+        current = [name for name in exclude or []]
+        if self.excluded_genres is None:
+            self.excluded_genres = current
+            return
+        kept = {normalize_genre(name) for name in current}
+        self.excluded_genres = [
+            name for name in self.excluded_genres if normalize_genre(name) in kept
+        ]
 
     @staticmethod
     def _error(error: ToolError) -> dict[str, dict[str, str]]:
@@ -330,6 +344,71 @@ class ToolRegistry:
         )
         return weather
 
+    def _search(
+        self,
+        *,
+        genres: list[str] | None,
+        exclude: list[str] | None,
+        year_from: int | None,
+        year_to: int | None,
+        min_rating: float | None,
+        runtime: int | None,
+        limit: int,
+    ) -> list[MovieCard]:
+        """Один запрос к модулю данных с уже подставленными служебными полями.
+
+        Ошибки инструмента и сервиса не перехватываются: их обрабатывает
+        `find_movies` — модель и пользователь получают разные ответы
+        (contracts.md §6, п. 1).
+        """
+        return self.data.find_movies(
+            user_id=self.user_id,
+            genres=genres,
+            exclude_genres=exclude,
+            year_from=year_from,
+            year_to=year_to,
+            min_rating=min_rating,
+            max_runtime=runtime,
+            exclude_ids=list(self.state.shown_ids),
+            mood=self.context.mood,
+            limit=limit,
+        )
+
+    def _record_search(
+        self,
+        movies: list[MovieCard],
+        *,
+        genres: list[str] | None,
+        exclude: list[str] | None,
+        year_from: int | None,
+        year_to: int | None,
+        min_rating: float | None,
+        runtime: int | None,
+        weakened: str | None,
+    ) -> None:
+        """Шаг «Поиск» трассы: критерии, с которыми шёл запрос, и результат.
+
+        Ослабление видно и в параметрах действия, и в сводке — 120 §2.1.
+        """
+        summary = f"найдено {len(movies)} фильмов"
+        if weakened is not None:
+            summary += f", ослабление {weakened}"
+        self.record(
+            trace_builder.trace_entry(
+                "find_movies",
+                trace_builder.find_movies_action(
+                    genres=genres,
+                    exclude_genres=exclude,
+                    year_from=year_from,
+                    year_to=year_to,
+                    min_rating=min_rating,
+                    max_runtime=runtime,
+                    weakened=weakened,
+                ),
+                summary,
+            )
+        )
+
     def find_movies(
         self,
         genres: Annotated[
@@ -358,7 +437,7 @@ class ToolRegistry:
             int | None, Field(ge=30, le=600, description="Максимальная длительность в минутах")
         ] = None,
         limit: Annotated[int, Field(ge=3, le=30)] = 15,
-    ) -> list[MovieCard] | dict[str, dict[str, str]]:
+    ) -> list[MovieCard] | dict[str, Any]:
         """Найти фильмы по критериям.
 
         Жанры объединяются по ИЛИ, выше идут фильмы с большим числом
@@ -366,48 +445,85 @@ class ToolRegistry:
         пользователя: фильмы его любимых жанров идут выше. Уже показанные в
         сессии и оценённые пользователем исключаются автоматически. Все
         параметры необязательные.
+
+        Если поиск ничего не нашёл, код сам ослабляет критерии по 120 §2.1 (не
+        больше двух шагов) и возвращает `{"movies": [...], "note": "..."}`:
+        `note` говорит модели, какой шаг применён, чтобы она назвала изменение
+        честно. `max_runtime` не ослабляется (ADR-054).
         """
         self.notify("find_movies")
         exclude = self._exclude_genres(exclude_genres)
         runtime = self._effective_runtime(max_runtime)
+        params: dict[str, Any] = {
+            "genres": genres,
+            "year_from": year_from,
+            "year_to": year_to,
+            "min_rating": min_rating,
+        }
+
         try:
-            movies = self.data.find_movies(
-                user_id=self.user_id,
-                genres=genres,
-                exclude_genres=exclude,
-                year_from=year_from,
-                year_to=year_to,
-                min_rating=min_rating,
-                max_runtime=runtime,
-                exclude_ids=list(self.state.shown_ids),
-                mood=self.context.mood,
-                limit=limit,
-            )
+            movies = self._search(**params, exclude=exclude, runtime=runtime, limit=limit)
         except ToolError as error:
             return self._error(error)
         except ServiceError:
             # CATALOG_EMPTY и DATA_UNAVAILABLE получает пользователь: их
             # обрабатывает оркестратор (contracts.md §6).
             raise
+        self._remember_excluded(exclude)
+        self._record_search(movies, **params, exclude=exclude, runtime=runtime, weakened=None)
+
+        weakened: str | None = None
+        if not movies:
+            movies, weakened = self._weaken(params, exclude=exclude, runtime=runtime, limit=limit)
 
         self.found.update((card.movie_id, card) for card in movies)
         self.best_found = max(self.best_found, len(movies))
-        self._remember_excluded(exclude)
-        self.record(
-            trace_builder.trace_entry(
-                "find_movies",
-                trace_builder.find_movies_action(
-                    genres=genres,
-                    exclude_genres=exclude,
-                    year_from=year_from,
-                    year_to=year_to,
-                    min_rating=min_rating,
-                    max_runtime=runtime,
-                ),
-                f"найдено {len(movies)} фильмов",
+        if weakened is None:
+            return movies
+        return {
+            "movies": [card.model_dump(mode="json") for card in movies],
+            "note": (
+                f"Критерии ослаблены шагом {weakened} ({WEAKEN_TEXT[weakened]}): "
+                f"найдено {len(movies)} фильмов. Скажите, что именно изменили."
+            ),
+        }
+
+    def _weaken(
+        self,
+        params: dict[str, Any],
+        *,
+        exclude: list[str] | None,
+        runtime: int | None,
+        limit: int,
+    ) -> tuple[list[MovieCard], str | None]:
+        """Ослабить критерии по 120 §2.1: не больше двух шагов, по порядку.
+
+        Шаг 1 — убрать годы и `min_rating`, шаг 2 — убрать пожелания по жанрам;
+        запреты пользователя и `max_runtime` остаются. Каждая попытка даёт шаг
+        «Поиск» в трассе. Возвращается выдача и номер шага, который её дал;
+        `None` — не помог ни один.
+        """
+        steps: list[tuple[str, dict[str, Any]]] = []
+        if (
+            params["year_from"] is not None
+            or params["year_to"] is not None
+            or params["min_rating"] is not None
+        ):
+            steps.append(
+                (WEAKEN_YEAR_RATING, {"year_from": None, "year_to": None, "min_rating": None})
             )
-        )
-        return movies
+        if params["genres"]:
+            steps.append((WEAKEN_GENRES, {"genres": None}))
+
+        current = dict(params)
+        movies: list[MovieCard] = []
+        for step, change in steps:
+            current.update(change)
+            movies = self._search(**current, exclude=exclude, runtime=runtime, limit=limit)
+            self._record_search(movies, **current, exclude=exclude, runtime=runtime, weakened=step)
+            if movies:
+                return movies, step
+        return movies, None
 
     def get_movie_with_credits(
         self, movie_id: Annotated[int, Field(description="Идентификатор фильма из каталога")]

@@ -28,9 +28,7 @@ def dismiss_pending(session: Session, user_id: str) -> None:
     )
 
 
-def insert_pending(
-    session: Session, *, user_id: str, movie_id: int, mood: str | None
-) -> int:
+def insert_pending(session: Session, *, user_id: str, movie_id: int, mood: str | None) -> int:
     """Новый `pending` выбор; `mood` — настроение на момент выбора (ADR-050)."""
     choice = UserChoice(
         user_id=user_id,
@@ -58,9 +56,7 @@ def close_choice(session: Session, choice_id: int) -> bool:
 def pending_choice(session: Session, user_id: str) -> UserChoice | None:
     """Ожидающий выбор пользователя — источник истины (data/130 §4.15)."""
     return session.scalar(
-        select(UserChoice).where(
-            UserChoice.user_id == user_id, UserChoice.status == "pending"
-        )
+        select(UserChoice).where(UserChoice.user_id == user_id, UserChoice.status == "pending")
     )
 
 
@@ -70,12 +66,8 @@ def history_rows(session: Session, user_id: str, limit: int) -> list[tuple[str, 
     Возврат — пары `(kind, строка)`, где строка — `UserRating` или `UserChoice`;
     сортировка выполняется в памяти по `rated_at` / `chosen_at`.
     """
-    ratings = list(
-        session.scalars(select(UserRating).where(UserRating.user_id == user_id))
-    )
-    choices = list(
-        session.scalars(select(UserChoice).where(UserChoice.user_id == user_id))
-    )
+    ratings = list(session.scalars(select(UserRating).where(UserRating.user_id == user_id)))
+    choices = list(session.scalars(select(UserChoice).where(UserChoice.user_id == user_id)))
     merged: list[tuple[str, object]] = [("rating", row) for row in ratings]
     merged += [("choice", row) for row in choices]
     merged.sort(key=_history_key, reverse=True)

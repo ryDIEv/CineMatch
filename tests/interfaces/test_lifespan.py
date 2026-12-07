@@ -47,9 +47,7 @@ def recorder(monkeypatch: pytest.MonkeyPatch) -> Recorder:
     monkeypatch.setattr(app_module, "init_database", record.init_database)
     monkeypatch.setattr(app_module, "write_event", lambda *args, **kwargs: {})
     # Размер каталога для `backend ready` берётся у модуля данных; базы в тесте нет.
-    monkeypatch.setattr(
-        app_module, "get_data", lambda: SimpleNamespace(get_catalog_size=lambda: 0)
-    )
+    monkeypatch.setattr(app_module, "get_data", lambda: SimpleNamespace(get_catalog_size=lambda: 0))
     return record
 
 

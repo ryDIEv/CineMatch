@@ -106,9 +106,7 @@ def find_candidates(
     """
     matched = _matched_subquery(genre_ids) if genre_ids else None
     if matched is not None:
-        query = select(Movie, matched.c.matched).outerjoin(
-            matched, matched.c.movie_id == Movie.id
-        )
+        query = select(Movie, matched.c.matched).outerjoin(matched, matched.c.movie_id == Movie.id)
         matched_column = func.coalesce(matched.c.matched, 0)
     else:
         # Без `genres` подзапрос не выполняется: matched = 0 у всех строк (data/130 §4.4).
@@ -172,9 +170,7 @@ def find_candidates(
     ]
 
 
-def genre_names_for_movies(
-    session: Session, movie_ids: Iterable[int]
-) -> dict[int, list[str]]:
+def genre_names_for_movies(session: Session, movie_ids: Iterable[int]) -> dict[int, list[str]]:
     """Жанры фильмов по возрастанию `genres.tmdb_id` — data/120 §4."""
     ids = list(movie_ids)
     if not ids:
@@ -305,9 +301,7 @@ def all_ratings(session: Session, user_id: str) -> list[tuple[int, int]]:
     """Все оценки `(movie_id, rating)` — профиль считается по всем (ADR-013)."""
     return list(
         session.execute(
-            select(UserRating.movie_id, UserRating.rating).where(
-                UserRating.user_id == user_id
-            )
+            select(UserRating.movie_id, UserRating.rating).where(UserRating.user_id == user_id)
         ).all()
     )
 
@@ -485,4 +479,3 @@ def _upsert_person(session: Session, actor: CastRef) -> Person:
     else:
         person.name = actor.name
     return person
-

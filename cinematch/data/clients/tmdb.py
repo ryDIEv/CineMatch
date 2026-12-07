@@ -155,9 +155,7 @@ class TmdbClient:
         payload = self._get("/genre/movie/list", {"language": LANGUAGE})
         return list(payload.get("genres") or [])
 
-    def discover_page(
-        self, page: int, *, min_votes: int, from_year: int
-    ) -> list[dict[str, Any]]:
+    def discover_page(self, page: int, *, min_votes: int, from_year: int) -> list[dict[str, Any]]:
         """`GET /discover/movie` — до 20 фильмов страницы (§7.1, шаг 2)."""
         payload = self._get(
             "/discover/movie",
@@ -209,9 +207,7 @@ class TmdbClient:
                 request_params = {**params, "api_key": self._api_key}
                 request_headers = {}
             try:
-                response = self._client.get(
-                    path, params=request_params, headers=request_headers
-                )
+                response = self._client.get(path, params=request_params, headers=request_headers)
             except httpx.HTTPError:
                 response = None
 
@@ -245,9 +241,7 @@ class TmdbClient:
             elif response is None or response.status_code >= 500:
                 delay = BACKOFF_S[min(failure, len(BACKOFF_S) - 1)]
             else:
-                raise IngestError(
-                    "unavailable", f"TMDB ответил {response.status_code} на {path}"
-                )
+                raise IngestError("unavailable", f"TMDB ответил {response.status_code} на {path}")
 
             failure += 1
             if failure >= MAX_ATTEMPTS:

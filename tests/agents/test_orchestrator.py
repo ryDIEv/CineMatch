@@ -11,7 +11,6 @@ from __future__ import annotations
 import asyncio
 import json
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -54,11 +53,16 @@ from cinematch.overall.contracts import (
     SessionState,
 )
 from cinematch.overall.errors import USER_MESSAGES, ErrorCode
-from tests.fakes import fake_data
 from tests.fakes.fake_data import (
     DEFAULT_USER_ID,
     FakeDataModule,
     fake_user_with_ratings,
+)
+
+# Хвост приветствия после города — 110 §5; в таблице он идёт одной строкой.
+CITY_HINTS = (
+    "Можно указать: настроение, сколько есть времени, с кем смотрите, жанры — "
+    "желательные и нежелательные, годы, минимальный рейтинг."
 )
 
 
@@ -242,7 +246,7 @@ async def test_ts_ag_01_button_consent_then_city(prompts: PromptLibrary) -> None
     saved = await orchestrator.handle_user_turn(DEFAULT_USER_ID, "Москва")
 
     assert saved.type == "message"
-    assert saved.text == "Записал: Москва. Что за вечер — устали, есть время?"
+    assert saved.text == ("Записал: Москва. Что за вечер — устали, есть время? " + CITY_HINTS)
     assert saved.stage == "dialog"
     assert data.get_user(DEFAULT_USER_ID)["city"] == "Москва"
     assert script.seen == [], "модель на онбординге не вызывается"
@@ -307,7 +311,9 @@ async def test_ts_ag_01_city_variants_are_offered(
 
     chosen = await orchestrator.handle_user_turn(DEFAULT_USER_ID, "первый")
 
-    assert chosen.text == "Записал: Казань, Татарстан. Что за вечер — устали, есть время?"
+    assert chosen.text == (
+        "Записал: Казань, Татарстан. Что за вечер — устали, есть время? " + CITY_HINTS
+    )
     assert data.get_user(DEFAULT_USER_ID)["city"] == "Казань"
     assert data.get_session_state(DEFAULT_USER_ID).city_options == []
 
@@ -555,10 +561,12 @@ async def test_ts_ag_03_refusal_does_not_save_choice(
 async def test_ts_ag_04_start_with_pending_asks_for_rating(
     prompts: PromptLibrary,
     capsys: pytest.CaptureFixture[str],
-    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """`/start` с неоценённым выбором — `feedback_question` с названием (TS-AG-04)."""
-    monkeypatch.setattr(fake_data, "BASE_TIME", datetime.now(UTC))
+    """`/start` с неоценённым выбором — `feedback_question` с названием (TS-AG-04).
+
+    Время записей заглушки считается от запуска (PR #35), поэтому подменять
+    `BASE_TIME` не нужно: выбор сделан минуту назад в любом прогоне.
+    """
     data = _with_pending(_dialog_user(FakeDataModule()))
     script = Script()
 
@@ -857,7 +865,8 @@ async def test_ts_ag_12_fixed_texts_match_documents(
     """Тексты отказов и удаления дословно из 110 §5 (TS-AG-12)."""
     assert OFF_TOPIC_TEXT == (
         "Я помогаю только с выбором фильмов. Расскажите, какое настроение и сколько"
-        " есть времени, — подберу что-нибудь на вечер."
+        " есть времени, — подберу что-нибудь на вечер. Если подборка не подошла,"
+        " напишите, что не так: жанр, длительность, настроение."
     )
     assert UNSAFE_TEXT == (
         "С этим не помогу. Могу подобрать фильм на вечер — расскажите о настроении."
@@ -918,7 +927,7 @@ def test_ts_ag_12_texts_are_in_110_table() -> None:
     assert START_GREETING in section
     assert "Вчера вы выбрали «Двое и собака» (2016). Как вам — на сколько из 10?" in section
     assert CITY_PROMPT in section
-    assert "Записал: Москва. Что за вечер — устали, есть время?" in section
+    assert "Записал: Москва. Что за вечер — устали, есть время? " + CITY_HINTS in section
     assert "Нашёл несколько вариантов: Казань (Татарстан), Казань (Кемеровская область)." in section
     assert DELETE_PROMPT in section
     assert DELETE_HELP in section
@@ -1050,6 +1059,63 @@ async def test_ts_ag_14_context_merge_keeps_previous_values(
     context = data.get_session_state(DEFAULT_USER_ID).context
     assert context.genre_avoid == []
     assert context.mood == "tired"
+
+
+async def test_classifier_gets_dialog_state_from_session(prompts: PromptLibrary) -> None:
+    """Признак этапа берётся из сессии: подборка и ожидающий выбор — ADR-053."""
+    data = _with_pending(_dialog_user(FakeDataModule()))
+    data.save_session_state(
+        DEFAULT_USER_ID, SessionState(stage="dialog", last_shown_ids=[2], shown_ids=[2])
+    )
+    script = Script(steps=[("answer", _answer("Хорошо, поищу другие."))])
+
+    await _orchestrator(data, prompts, script).handle_user_turn(DEFAULT_USER_ID, "не то")
+
+    classifier_prompt = next(
+        part.content
+        for messages in script.seen
+        for message in messages
+        for part in message.parts
+        if isinstance(part, SystemPromptPart) and "Состояние диалога" in part.content
+    )
+    assert "подборка уже показана, ожидает оценки фильм" in classifier_prompt
+
+
+async def test_classifier_sees_no_selection_before_first_recommendation(
+    prompts: PromptLibrary,
+) -> None:
+    """До первой подборки признак этапа — «подборки ещё не было» (ADR-053)."""
+    data = _dialog_user(FakeDataModule())
+    script = Script(steps=[("answer", _answer())])
+
+    await _orchestrator(data, prompts, script).handle_user_turn(DEFAULT_USER_ID, "ещё")
+
+    classifier_prompt = next(
+        part.content
+        for messages in script.seen
+        for message in messages
+        for part in message.parts
+        if isinstance(part, SystemPromptPart) and "Состояние диалога" in part.content
+    )
+    assert "подборки ещё не было, ожидающего выбора нет" in classifier_prompt
+
+
+async def test_classifier_gets_asked_flag_from_session(prompts: PromptLibrary) -> None:
+    """Уточняющий вопрос агента виден классификатору: «нет» — не off_topic (ADR-053)."""
+    data = _dialog_user(FakeDataModule())
+    data.save_session_state(DEFAULT_USER_ID, SessionState(stage="dialog", clarifications_asked=1))
+    script = Script(steps=[("answer", _answer())])
+
+    await _orchestrator(data, prompts, script).handle_user_turn(DEFAULT_USER_ID, "нет")
+
+    classifier_prompt = next(
+        part.content
+        for messages in script.seen
+        for message in messages
+        for part in message.parts
+        if isinstance(part, SystemPromptPart) and "Состояние диалога" in part.content
+    )
+    assert "агент задал уточняющий вопрос" in classifier_prompt
 
 
 def test_history_records_drop_system_prompt_text() -> None:

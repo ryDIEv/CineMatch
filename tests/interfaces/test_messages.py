@@ -159,9 +159,7 @@ def test_llm_error_text_is_verbatim(
     error = read_sse(_post(client, text="привет").text)[-1]
 
     assert error.data["code"] == "LLM_UNAVAILABLE"
-    assert error.data["message"] == (
-        "Сервис подбора временно недоступен. Попробуйте через минуту."
-    )
+    assert error.data["message"] == ("Сервис подбора временно недоступен. Попробуйте через минуту.")
 
 
 def test_session_busy_race_inside_stream_is_error_event(

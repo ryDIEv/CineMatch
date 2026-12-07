@@ -169,9 +169,7 @@ def test_ts_db_04_mood_penalty_is_skipped_for_other_mood(data_db, session: Sessi
     """Штраф действует только при совпадении настроения (ADR-050)."""
     load_seed(session)
     save_choice(TEST_USER, 10, mood="tired")
-    save_rating(
-        user_id=TEST_USER, movie_id=10, rating=1, source="after_choice", mood_match="no"
-    )
+    save_rating(user_id=TEST_USER, movie_id=10, rating=1, source="after_choice", mood_match="no")
 
     calm = ids(find_movies(user_id=TEST_USER, genres=["Комедия", "Ужасы"], mood="calm"))
     assert calm[0] == 9
@@ -202,9 +200,7 @@ def test_ts_db_04_catalog_empty_raises_service_error(data_db) -> None:
         {"mood": "happy"},
     ],
 )
-def test_ts_db_04_invalid_params_raise_tool_error(
-    data_db, session: Session, kwargs: dict
-) -> None:
+def test_ts_db_04_invalid_params_raise_tool_error(data_db, session: Session, kwargs: dict) -> None:
     """Неверный параметр — `ToolError(INVALID_PARAM)` (data/130 §4.4)."""
     load_seed(session)
 
