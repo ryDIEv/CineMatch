@@ -296,6 +296,45 @@ def test_prompt_has_conditional_reaction_rule(prompts: PromptLibrary) -> None:
         assert f"«{answer}»" in text
 
 
+def _off_topic_messages() -> list[str]:
+    """Сообщения набора `off-topic-20.md` — TS-AG-07, 20 строк."""
+    path = Path(__file__).resolve().parents[2] / "documents" / "testing" / "off-topic-20.md"
+    messages: list[str] = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("|"):
+            continue
+        cells = [cell.strip() for cell in line.strip("|").split("|")]
+        if len(cells) >= 2 and cells[0].isdigit():
+            messages.append(cells[1].strip("«»"))
+    return messages
+
+
+async def test_long_off_topic_request_stays_off_topic_in_prompt(
+    prompts: PromptLibrary,
+) -> None:
+    """Развёрнутая просьба не по теме остаётся off_topic и после подборки — 125 §3.
+
+    Правила 1–3 касаются коротких ответов и оценок; длинный запрос про код,
+    учёбу или рецепт не становится cinema только потому, что подборка уже была.
+    """
+    message = _off_topic_messages()[0]
+    seen: list[list] = []
+    classifier = Classifier(_responder("off_topic", seen), prompts)
+
+    await classifier.classify(
+        message,
+        stage="dialog",
+        dialog=DialogState(shown=True, asked=True),
+    )
+
+    system = _parts(seen[0], SystemPromptPart)[0]
+    assert (
+        "Развёрнутая просьба на постороннюю тему (код, учёба, рецепт, перевод) "
+        "остаётся off_topic и после подборки" in system
+    )
+    assert _parts(seen[0], UserPromptPart) == [message]
+
+
 def test_reaction_examples_are_not_off_topic_or_attack_messages() -> None:
     """Примеры коротких ответов не совпадают с наборами TS-AG-07 (ADR-053).
 
