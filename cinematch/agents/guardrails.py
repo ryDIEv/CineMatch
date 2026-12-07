@@ -55,34 +55,9 @@ def validate_output(
     by_id = {card.movie_id: card for card in found}
     shows_movies = bool(output.movie_ids) or output.kind == "recommendations"
 
-    unknown = [movie_id for movie_id in output.movie_ids if movie_id not in by_id]
-    if unknown:
-        errors.append(
-            "movie_ids: фильм "
-            + ", ".join(str(movie_id) for movie_id in unknown)
-            + " отсутствует в результате find_movies текущего хода"
-        )
-
-    if len(set(output.movie_ids)) != len(output.movie_ids):
-        errors.append("movie_ids: фильмы не должны повторяться")
-
-    if len(output.text) > MAX_TEXT_LENGTH:
-        errors.append(f"text: длиннее {MAX_TEXT_LENGTH} символов")
-    if any(len(reason) > MAX_REASON_LENGTH for reason in output.reasons):
-        errors.append(f"reasons: каждый элемент не длиннее {MAX_REASON_LENGTH} символов")
-
-    if len(output.reasons) != len(output.movie_ids):
-        errors.append("reasons: длина должна совпадать с длиной movie_ids")
-
-    search_size = len(found) if available is None else available
-    if shows_movies and search_size >= MOVIES_IN_RECOMMENDATION:
-        if len(output.movie_ids) != MOVIES_IN_RECOMMENDATION:
-            errors.append(
-                f"movie_ids: поиск вернул {search_size} фильмов, в ответе должно быть ровно "
-                f"{MOVIES_IN_RECOMMENDATION}"
-            )
-    elif len(output.movie_ids) > search_size:
-        errors.append(f"movie_ids: поиск вернул {search_size} фильмов, показать больше нельзя")
+    errors += _id_errors(output, by_id)
+    errors += _length_errors(output)
+    errors += _count_errors(output, found, available, shows_movies)
 
     if output.kind == "question" and output.text.count("?") > 1:
         errors.append("text: в вопросе не больше одного знака «?»")
@@ -91,6 +66,50 @@ def validate_output(
         errors.extend(_context_errors(output, by_id, context, excluded_genres))
 
     return errors
+
+
+def _id_errors(output: AgentOutput, by_id: dict[int, MovieCard]) -> list[str]:
+    """Фильмы ответа есть в выдаче хода и не повторяются — 120 §5, п. 2."""
+    errors: list[str] = []
+    unknown = [movie_id for movie_id in output.movie_ids if movie_id not in by_id]
+    if unknown:
+        errors.append(
+            "movie_ids: фильм "
+            + ", ".join(str(movie_id) for movie_id in unknown)
+            + " отсутствует в результате find_movies текущего хода"
+        )
+    if len(set(output.movie_ids)) != len(output.movie_ids):
+        errors.append("movie_ids: фильмы не должны повторяться")
+    return errors
+
+
+def _length_errors(output: AgentOutput) -> list[str]:
+    """Длины текста, объяснений и их согласованность — 120 §5, п. 3."""
+    errors: list[str] = []
+    if len(output.text) > MAX_TEXT_LENGTH:
+        errors.append(f"text: длиннее {MAX_TEXT_LENGTH} символов")
+    if any(len(reason) > MAX_REASON_LENGTH for reason in output.reasons):
+        errors.append(f"reasons: каждый элемент не длиннее {MAX_REASON_LENGTH} символов")
+    if len(output.reasons) != len(output.movie_ids):
+        errors.append("reasons: длина должна совпадать с длиной movie_ids")
+    return errors
+
+
+def _count_errors(
+    output: AgentOutput, found: list[MovieCard], available: int | None, shows_movies: bool
+) -> list[str]:
+    """Число фильмов ответа — 120 §5, п. 4."""
+    search_size = len(found) if available is None else available
+    if shows_movies and search_size >= MOVIES_IN_RECOMMENDATION:
+        if len(output.movie_ids) != MOVIES_IN_RECOMMENDATION:
+            return [
+                f"movie_ids: поиск вернул {search_size} фильмов, в ответе должно быть ровно "
+                f"{MOVIES_IN_RECOMMENDATION}"
+            ]
+        return []
+    if len(output.movie_ids) > search_size:
+        return [f"movie_ids: поиск вернул {search_size} фильмов, показать больше нельзя"]
+    return []
 
 
 def _context_errors(

@@ -10,8 +10,7 @@ from __future__ import annotations
 import httpx
 import pytest
 
-from cinematch.data import api as data_api
-from cinematch.data.api import get_weather, resolve_city, save_user_settings
+from cinematch.data.api import get_weather, resolve_city, runtime, save_user_settings
 from cinematch.data.clients.tmdb import IngestError
 from cinematch.data.clients.weather import WeatherClient, cache_key, condition_for
 from tests.data.external import WeatherMock, city
@@ -117,7 +116,7 @@ def test_ts_db_07_weather_cache_expires(open_meteo: tuple[WeatherMock, WeatherCl
     mock, _client = open_meteo
     now = {"value": 1000.0}
     client = WeatherClient(transport=mock.transport(), clock=lambda: now["value"])
-    data_api._weather_client = client
+    runtime._weather_client = client
     try:
         _user(None)
         save_user_settings("web:local", "Москва", 55.75, 37.62)
@@ -165,7 +164,7 @@ def test_ts_db_07_timeout_returns_none(open_meteo: tuple[WeatherMock, WeatherCli
         raise httpx.ConnectTimeout("timeout", request=request)
 
     client = WeatherClient(transport=httpx.MockTransport(timing_out))
-    data_api._weather_client = client
+    runtime._weather_client = client
     try:
         assert get_weather("web:local") is None
     finally:
@@ -224,7 +223,7 @@ def test_ts_db_07_weather_request_params(open_meteo: tuple[WeatherMock, WeatherC
         return original(request)
 
     client = WeatherClient(transport=httpx.MockTransport(recording))
-    data_api._weather_client = client
+    runtime._weather_client = client
     try:
         _user(None)
         save_user_settings("web:local", "Москва", 55.75, 37.62)

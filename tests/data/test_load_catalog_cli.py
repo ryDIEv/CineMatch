@@ -101,7 +101,7 @@ def test_missing_key_returns_two(
 ) -> None:
     """Нет ключа — exit code 2 и дословный текст data/110 §2."""
     monkeypatch.delenv("TMDB_API_KEY", raising=False)
-    monkeypatch.setattr("cinematch.data.api._parse_env_file", lambda _path: {})
+    monkeypatch.setattr("cinematch.data.api.ingest._parse_env_file", lambda _path: {})
 
     assert main(["--pages", "1"]) == EXIT_UNAUTHORIZED
 

@@ -159,14 +159,14 @@ def test_ts_db_03_timeout_is_retried(tmdb: tuple[TmdbMock, ExternalCalls]) -> No
             raise httpx.ReadTimeout("timeout", request=request)
         return original(request)
 
-    from cinematch.data import api as data_api
+    from cinematch.data.api import runtime
 
-    original_transport = data_api.TMDB_TRANSPORT
-    data_api.TMDB_TRANSPORT = httpx.MockTransport(timing_out)
+    original_transport = runtime.TMDB_TRANSPORT
+    runtime.TMDB_TRANSPORT = httpx.MockTransport(timing_out)
     try:
         report = ingest_movies(pages=1)
     finally:
-        data_api.TMDB_TRANSPORT = original_transport
+        runtime.TMDB_TRANSPORT = original_transport
 
     assert report["status"] == "completed"
     assert backoff(calls.sleeps)[:2] == [BACKOFF_S[0], BACKOFF_S[1]]

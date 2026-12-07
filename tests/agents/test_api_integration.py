@@ -29,10 +29,12 @@ from cinematch.agents.orchestrator import Orchestrator
 from cinematch.agents.prompt_loader import load_prompts
 from cinematch.data import api as data_api
 from cinematch.data import db
+from cinematch.data.api import runtime
 from cinematch.data.clients.weather import WeatherClient
 from cinematch.data.db import init_database
 from cinematch.data.models import Movie, User
 from cinematch.interfaces.api.app import create_app
+from cinematch.overall.contracts import MovieCard
 from tests.data.conftest import TEST_USER, load_seed
 from tests.data.external import WeatherMock, city
 from tests.interfaces.conftest import read_sse
@@ -88,77 +90,98 @@ def _card_hint(messages: list[ModelMessage]) -> int | None:
     return None
 
 
-def _model() -> FunctionModel:
+def _context_response(name: str) -> ModelResponse:
+    """Ответ `extract_context`: контекст вечера (125 §5)."""
+    return ModelResponse(
+        parts=[
+            ToolCallPart(
+                tool_name=name,
+                args={
+                    "mood": "tired",
+                    "energy": "low",
+                    "available_minutes": 90,
+                    "company": "alone",
+                    "genre_avoid": ["Ужасы"],
+                },
+            )
+        ]
+    )
+
+
+def _classifier_response(name: str) -> ModelResponse:
+    """Ответ классификатора: запрос о кино (125 §3)."""
+    return ModelResponse(parts=[ToolCallPart(tool_name=name, args={"response": "cinema"})])
+
+
+def _choice_response(name: str, hint: int, saved: bool) -> ModelResponse:
+    """Нажатие на карточку: `save_choice` или подтверждение выбора."""
+    if not saved:
+        return ModelResponse(parts=[ToolCallPart(tool_name="save_choice", args={"movie_id": hint})])
+    return ModelResponse(
+        parts=[
+            ToolCallPart(
+                tool_name=name,
+                args={
+                    "kind": "confirmation",
+                    "text": "Хороший выбор на вечер.",
+                    "movie_ids": [],
+                    "reasons": [],
+                },
+            )
+        ]
+    )
+
+
+def _find_response(name: str) -> ModelResponse:
+    """Ответ без карточек: запрос подборки."""
+    return ModelResponse(
+        parts=[
+            ToolCallPart(
+                tool_name="find_movies",
+                args={"genres": ["Драма", "Комедия"], "max_runtime": 90},
+            )
+        ]
+    )
+
+
+def _recommendation_response(name: str, cards: list[MovieCard]) -> ModelResponse:
+    """Ответ по найденным карточкам: ровно три фильма."""
+    ids = [card.movie_id for card in cards[:3]]
+    return ModelResponse(
+        parts=[
+            ToolCallPart(
+                tool_name=name,
+                args={
+                    "kind": "recommendations",
+                    "text": "Вот три спокойных фильма до полутора часов:",
+                    "movie_ids": ids,
+                    "reasons": ["Спокойное кино на вечер." for _ in ids],
+                },
+            )
+        ]
+    )
+
+
+def _respond(messages: list[ModelMessage], info: AgentInfo) -> ModelResponse:
     """Сценарий модели: контекст → классификация → поиск → выбор → ответ."""
+    name = info.output_tools[0].name
+    fields = _fields(info)
+    if "mood" in fields:
+        return _context_response(name)
+    if "response" in fields:
+        return _classifier_response(name)
+    hint = _card_hint(messages)
+    if hint is not None:
+        return _choice_response(name, hint, saved=_saved_choice(messages))
+    cards = _found(messages)
+    if not cards:
+        return _find_response(name)
+    return _recommendation_response(name, cards)
 
-    def respond(messages: list[ModelMessage], info: AgentInfo) -> ModelResponse:
-        name = info.output_tools[0].name
-        fields = _fields(info)
-        if "mood" in fields:  # extract_context (125 §5)
-            return ModelResponse(
-                parts=[
-                    ToolCallPart(
-                        tool_name=name,
-                        args={
-                            "mood": "tired",
-                            "energy": "low",
-                            "available_minutes": 90,
-                            "company": "alone",
-                            "genre_avoid": ["Ужасы"],
-                        },
-                    )
-                ]
-            )
-        if "response" in fields:  # классификатор (125 §3)
-            return ModelResponse(parts=[ToolCallPart(tool_name=name, args={"response": "cinema"})])
 
-        hint = _card_hint(messages)
-        if hint is not None and not _saved_choice(messages):
-            # Нажатие на карточку: фильм из последней подборки — `save_choice`.
-            return ModelResponse(
-                parts=[ToolCallPart(tool_name="save_choice", args={"movie_id": hint})]
-            )
-        if hint is not None:
-            return ModelResponse(
-                parts=[
-                    ToolCallPart(
-                        tool_name=name,
-                        args={
-                            "kind": "confirmation",
-                            "text": "Хороший выбор на вечер.",
-                            "movie_ids": [],
-                            "reasons": [],
-                        },
-                    )
-                ]
-            )
-
-        cards = _found(messages)
-        if not cards:
-            return ModelResponse(
-                parts=[
-                    ToolCallPart(
-                        tool_name="find_movies",
-                        args={"genres": ["Драма", "Комедия"], "max_runtime": 90},
-                    )
-                ]
-            )
-        ids = [card.movie_id for card in cards[:3]]
-        return ModelResponse(
-            parts=[
-                ToolCallPart(
-                    tool_name=name,
-                    args={
-                        "kind": "recommendations",
-                        "text": "Вот три спокойных фильма до полутора часов:",
-                        "movie_ids": ids,
-                        "reasons": ["Спокойное кино на вечер." for _ in ids],
-                    },
-                )
-            ]
-        )
-
-    return FunctionModel(respond)
+def _model() -> FunctionModel:
+    """Сценарий модели для интеграционного теста API."""
+    return FunctionModel(_respond)
 
 
 @pytest.fixture
@@ -195,7 +218,7 @@ def weather(monkeypatch: pytest.MonkeyPatch) -> WeatherMock:
     mock = WeatherMock()
     mock.geocoding["москва"] = [city("Москва")]
     client = WeatherClient(transport=mock.transport())
-    monkeypatch.setattr(data_api, "_weather_client", client)
+    monkeypatch.setattr(runtime, "_weather_client", client)
     return mock
 
 

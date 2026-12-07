@@ -32,10 +32,11 @@ cinematch/
 │   ├── errors.py         коды ошибок и тексты          ← overall/contracts.md §6
 │   └── logging.py        структура записи журнала      ← agents/075 NFR-AG-13
 ├── agents/               модуль ИИ-агентов
-│   ├── orchestrator.py   этапы, инварианты, сборка ответа ← agents/146
+│   ├── orchestrator/     этапы сессии: turn, consent, onboarding, dialog,
+│   │                     confirm_delete, locks, texts, base ← agents/146
 │   ├── classifier.py     классификатор запросов           ← agents/120, 125, ADR-005
-│   ├── agent.py          агент CineMatch на Pydantic AI    ← agents/145 ADR-026, 027
-│   ├── tools.py          реестр инструментов и проверки    ← agents/130, 070
+│   ├── agent/            агент CineMatch: core, prompt, result ← agents/145 ADR-026, 027
+│   ├── tools/            реестр и группы инструментов, правила жанров ← agents/130, 070
 │   ├── guardrails.py     проверка ответа и лимиты          ← agents/150
 │   ├── trace.py          сборка трассы                     ← agents/120
 │   └── prompts/          system_agent.md, classifier.md, confirm_yes_no.md,
@@ -43,9 +44,9 @@ cinematch/
 ├── data/                 модуль данных
 │   ├── db.py             подключение SQLite (WAL)          ← data/120, ADR-011
 │   ├── models.py         SQLAlchemy-модели                 ← data/120
-│   ├── api.py            функции-инструменты               ← data/130
+│   ├── api/              функции-инструменты: каталог, оценки, пользователи ← data/130
 │   ├── repositories/     запросы к таблицам                ← data/120, 130
-│   ├── clients/tmdb.py   загрузка каталога                 ← data/130, data/060 UC-9
+│   ├── clients/tmdb/     загрузка каталога: transport, normalize ← data/130, UC-9
 │   ├── clients/weather.py погода и геокодирование          ← data/130
 │   └── services/profile.py профиль предпочтений            ← data/145 ADR-013
 └── interfaces/
@@ -123,14 +124,14 @@ python scripts/check_docs.py     # проверка документации и 
 | `cinematch/overall/config.py` | [config.md](config.md) |
 | `cinematch/overall/contracts.py`, `errors.py` | [contracts.md](contracts.md) |
 | `cinematch/overall/logging.py` | [075 агентов](../agents/075.nfr.md) NFR-AG-13 |
-| `cinematch/agents/orchestrator.py` | [146 агентов](../agents/146.logic-scheme.md), [130 агентов](../agents/130.api-contracts.md) |
+| `cinematch/agents/orchestrator/` | [146 агентов](../agents/146.logic-scheme.md), [130 агентов](../agents/130.api-contracts.md) |
 | `cinematch/agents/classifier.py` | [120](../agents/120.data-model.md), [125](../agents/125.prompts.md) |
-| `cinematch/agents/agent.py` | [125](../agents/125.prompts.md), [145](../agents/145.architecture-decisions.md) ADR-026, ADR-027 |
-| `cinematch/agents/tools.py` | [130](../agents/130.api-contracts.md), [070](../agents/070.role-matrix.md) |
+| `cinematch/agents/agent/` | [125](../agents/125.prompts.md), [145](../agents/145.architecture-decisions.md) ADR-026, ADR-027 |
+| `cinematch/agents/tools/` | [130](../agents/130.api-contracts.md), [070](../agents/070.role-matrix.md) |
 | `cinematch/agents/guardrails.py` | [150](../agents/150.component-diagram.md), [075](../agents/075.nfr.md) |
 | `cinematch/agents/prompts/*` | [125](../agents/125.prompts.md) |
 | `cinematch/data/db.py`, `models.py` | [120 данных](../data/120.data-model.md) |
-| `cinematch/data/api.py` | [130 данных](../data/130.api-contracts.md) |
+| `cinematch/data/api/` | [130 данных](../data/130.api-contracts.md) |
 | `cinematch/data/clients/*` | [130 данных](../data/130.api-contracts.md), [060 данных](../data/060.use-cases.md) UC-9 |
 | `cinematch/data/services/profile.py` | [145 данных](../data/145.architecture-decisions.md) ADR-013 |
 | `cinematch/interfaces/api/*` | [130 интерфейса](../ui/130.api-contracts.md), [140 интерфейса](../ui/140.event-schema.md) |
