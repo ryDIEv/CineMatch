@@ -8,14 +8,11 @@
 [![Python 3.14](https://img.shields.io/badge/python-3.14-blue.svg)](pyproject.toml)
 [![Node 24](https://img.shields.io/badge/node-24-5FA04E.svg)](Dockerfile.frontend)
 
-<!--
-Скриншот диалога снимается с демонстрационной сборки и кладётся в docs/assets/demo.gif
-(требования к файлу — docs/assets/README.md). Когда файл появится, раскомментировать строку ниже:
-путь и подпись уже готовы.
+
 ![Диалог с CineMatch: свободная фраза, три карточки и трасса решений][demo]
 
 [demo]: docs/assets/demo.gif
--->
+
 
 ## Попробовать за три шага
 
