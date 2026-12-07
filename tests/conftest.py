@@ -13,7 +13,7 @@
   `load_settings.__kwdefaults__`: путь к файлу зашит в значение по умолчанию
   параметра `env_file` (`config.md` §1, п. 6), и одного `monkeypatch.setattr`
   модуля недостаточно;
-* `cinematch.data.db.ENV_FILE` и `cinematch.data.api.ENV_FILE` — те же модули
+* `cinematch.data.db.ENV_FILE` и `cinematch.data.api.ingest.ENV_FILE` — те же модули
   импортируют имя по значению (`from … import ENV_FILE`), поэтому патчатся
   отдельно;
 * `CINEMATCH_DB_PATH` — файл в `tmp_path`: база не попадает в `storage/`;
@@ -34,8 +34,8 @@ from pathlib import Path
 
 import pytest
 
-from cinematch.data import api as data_api
 from cinematch.data import db
+from cinematch.data.api import ingest as api_ingest
 from cinematch.overall import config
 
 # Тестовые значения обязательных переменных (config.md §1): реальные ключи
@@ -58,7 +58,7 @@ def isolated_env(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Iterator[No
 
     # Модули данных импортировали имя по значению — патчим их атрибуты.
     monkeypatch.setattr(db, "ENV_FILE", absent_env_file)
-    monkeypatch.setattr(data_api, "ENV_FILE", absent_env_file)
+    monkeypatch.setattr(api_ingest, "ENV_FILE", absent_env_file)
 
     monkeypatch.setenv("CINEMATCH_DB_PATH", str(tmp_path / "cinematch.db"))
     monkeypatch.setenv("TMDB_API_KEY", TEST_TMDB_API_KEY)

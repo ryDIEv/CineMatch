@@ -679,10 +679,10 @@ CineMatch хранит ваши сообщения, город, историю �
 | `cinematch/overall/config.py` | `documents/overall/config.md` |
 | `cinematch/overall/contracts.py`, `errors.py` | `documents/overall/contracts.md` |
 | `cinematch/overall/logging.py` | `documents/agents/075.nfr.md`, NFR-AG-13 |
-| `cinematch/agents/orchestrator.py` | `documents/agents/146.logic-scheme.md`, `130.api-contracts.md` |
+| `cinematch/agents/orchestrator/` | `documents/agents/146.logic-scheme.md`, `130.api-contracts.md` |
 | `cinematch/agents/classifier.py` | `documents/agents/120.data-model.md`, `125.prompts.md` |
-| `cinematch/agents/agent.py` | `documents/agents/125.prompts.md`, `145.architecture-decisions.md` (ADR-026, ADR-027) |
-| `cinematch/agents/tools.py` | `documents/agents/130.api-contracts.md`, `070.role-matrix.md` |
+| `cinematch/agents/agent/` | `documents/agents/125.prompts.md`, `145.architecture-decisions.md` (ADR-026, ADR-027) |
+| `cinematch/agents/tools/` | `documents/agents/130.api-contracts.md`, `070.role-matrix.md` |
 | `cinematch/agents/guardrails.py` | `documents/agents/150.component-diagram.md`, `075.nfr.md` |
 | `cinematch/agents/trace.py` | `documents/agents/120.data-model.md` |
 | `cinematch/agents/prompts/*.md` | `documents/agents/125.prompts.md` |

@@ -33,6 +33,7 @@ from cinematch.agents.orchestrator import PROFILE_STEP, Orchestrator
 from cinematch.agents.prompt_loader import PromptLibrary, load_prompts
 from cinematch.data import api as data_api
 from cinematch.data import db
+from cinematch.data.api import runtime
 from cinematch.data.clients.weather import WeatherClient
 from cinematch.data.db import init_database
 from cinematch.data.models import Movie, User
@@ -115,7 +116,7 @@ def open_meteo(monkeypatch: pytest.MonkeyPatch) -> WeatherMock:
     mock = WeatherMock()
     mock.geocoding["москва"] = [city("Москва")]
     client = WeatherClient(transport=mock.transport())
-    monkeypatch.setattr(data_api, "_weather_client", client)
+    monkeypatch.setattr(runtime, "_weather_client", client)
     return mock
 
 
@@ -154,6 +155,60 @@ def _catalog_ids() -> set[int]:
         return {movie.id for movie in session.query(Movie).all()}
 
 
+def _check_cards(response: AgentResponse) -> None:
+    """Три карточки из каталога с объяснениями — contracts §5."""
+    assert response.type == "recommendations", response.text
+    assert response.error_code is None
+    assert response.stage == "dialog"
+    assert response.contract_version == "0.4.0"
+    assert len(response.movies) == 3, [movie.title for movie in response.movies]
+    assert len({movie.movie_id for movie in response.movies}) == 3
+    catalog = _catalog_ids()
+    for movie in response.movies:
+        assert movie.movie_id in catalog, movie.title
+        assert movie.title.strip()
+        assert movie.reason.strip()
+        assert len(movie.reason) <= 240
+
+
+def _check_trace(response: AgentResponse) -> None:
+    """Профиль подставляет код, поиск — вызов инструмента."""
+    assert response.trace[0].step == PROFILE_STEP.step
+    search = [step for step in response.trace if step.step == "Поиск"]
+    assert search, [(step.step, step.action) for step in response.trace]
+    assert any(step.action.startswith("find_movies(") for step in search)
+    assert all(step.summary.startswith("найдено ") for step in search)
+    if any("ужас" in step.summary.lower() for step in response.trace):
+        assert all(FORBIDDEN_GENRE not in movie.genres for movie in response.movies)
+
+
+def _check_progress(events: list[tuple[str, str]]) -> None:
+    """События хода: `classify` первым, затем инструменты, затем проверка."""
+    assert events, "событий progress нет"
+    assert events[0][0] == "classify"
+    assert all(step in {"classify", "tool", "check"} for step, _text in events)
+
+
+def _check_journal(out: str, settings: Settings) -> None:
+    """Журнал: конверт, расход модели, отсутствие секретов и текста сообщения."""
+    records = _journal(out)
+    assert records, "журнал пуст"
+    for record in records:
+        for field in ENVELOPE_FIELDS:
+            assert field in record, f"в записи {record.get('event')} нет поля {field}"
+        assert record["schema_version"] == 1
+    turns = [record for record in records if record["event"] == "turn"]
+    assert turns, "запись turn не сделана"
+    payload = turns[-1]["payload"]
+    assert payload["model_calls"] > 0
+    assert payload["tokens_in"] > 0
+    assert payload["tokens_out"] > 0
+    assert payload["result"] == "recommendations"
+    assert settings.llm_api_key and settings.llm_api_key not in out
+    assert settings.tmdb_api_key and settings.tmdb_api_key not in out
+    assert FREE_PHRASE not in out
+
+
 async def test_full_selection_on_live_model(
     live_settings: Settings,
     prompts: PromptLibrary,
@@ -177,11 +232,9 @@ async def test_full_selection_on_live_model(
         # Согласие кнопкой: модель на этом этапе не вызывается (ADR-033).
         greeting = await orchestrator.handle_user_turn(TEST_USER, "/start")
         assert greeting.type == "consent", greeting.text
-
         accepted = await orchestrator.set_consent(TEST_USER, True)
         assert accepted.type == "question"
         assert accepted.stage == "onboarding"
-
         # Город: `resolve_city` идёт в мок Open-Meteo, модель не участвует.
         saved = await orchestrator.handle_user_turn(TEST_USER, "Москва")
         assert saved.stage == "dialog", saved.text
@@ -195,57 +248,7 @@ async def test_full_selection_on_live_model(
                 break
 
     assert response is not None
-    assert response.type == "recommendations", response.text
-    assert response.error_code is None
-    assert response.stage == "dialog"
-    assert response.contract_version == "0.4.0"
-
-    # Три карточки — ровно столько, сколько требует contracts §5 при запасе
-    # кандидатов; все они лежат в загруженном каталоге, а не выдуманы.
-    assert len(response.movies) == 3, [movie.title for movie in response.movies]
-    assert len({movie.movie_id for movie in response.movies}) == 3
-    catalog = _catalog_ids()
-    for movie in response.movies:
-        assert movie.movie_id in catalog, movie.title
-        assert movie.title.strip()
-        assert movie.reason.strip()
-        assert len(movie.reason) <= 240
-
-    # Трасса: профиль подставляет код, поиск — вызов инструмента.
-    assert response.trace[0].step == PROFILE_STEP.step
-    search = [step for step in response.trace if step.step == "Поиск"]
-    assert search, [(step.step, step.action) for step in response.trace]
-    assert any(step.action.startswith("find_movies(") for step in search)
-    assert all(step.summary.startswith("найдено ") for step in search)
-
-    # Если модель разобрала контекст и запрет ужасов дошёл до поиска, ни одна
-    # карточка не содержит запрещённый жанр (contracts §5, п. 7; ADR-051).
-    if any("ужас" in step.summary.lower() for step in response.trace):
-        assert all(FORBIDDEN_GENRE not in movie.genres for movie in response.movies)
-
-    # События хода: `classify` первым, затем инструменты, затем проверка.
-    assert events, "событий progress нет"
-    assert events[0][0] == "classify"
-    assert all(step in {"classify", "tool", "check"} for step, _text in events)
-
-    # Журнал: конверт, расход модели и отсутствие секретов и текста сообщения.
-    out = capsys.readouterr().out
-    records = _journal(out)
-    assert records, "журнал пуст"
-
-    for record in records:
-        for field in ENVELOPE_FIELDS:
-            assert field in record, f"в записи {record.get('event')} нет поля {field}"
-        assert record["schema_version"] == 1
-
-    turns = [record for record in records if record["event"] == "turn"]
-    assert turns, "запись turn не сделана"
-    payload = turns[-1]["payload"]
-    assert payload["model_calls"] > 0
-    assert payload["tokens_in"] > 0
-    assert payload["tokens_out"] > 0
-    assert payload["result"] == "recommendations"
-
-    assert live_settings.llm_api_key and live_settings.llm_api_key not in out
-    assert live_settings.tmdb_api_key and live_settings.tmdb_api_key not in out
-    assert FREE_PHRASE not in out
+    _check_cards(response)
+    _check_trace(response)
+    _check_progress(events)
+    _check_journal(capsys.readouterr().out, live_settings)

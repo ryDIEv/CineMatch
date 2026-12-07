@@ -11,8 +11,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from cinematch.data import api as data_api
 from cinematch.data import db
+from cinematch.data.api import ingest as api_ingest
 from cinematch.overall import config
 
 REPO_ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
@@ -20,7 +20,7 @@ REPO_ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
 
 def test_dotenv_of_developer_is_not_read(tmp_path: Path) -> None:
     """`ENV_FILE` во всех трёх модулях — отсутствующий файл, а не `.env`."""
-    for module in (config, db, data_api):
+    for module in (config, db, api_ingest):
         env_file = module.ENV_FILE
         assert env_file != REPO_ENV_FILE, module.__name__
         assert not env_file.exists(), module.__name__

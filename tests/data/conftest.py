@@ -16,8 +16,8 @@ import pytest
 from sqlalchemy import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
-from cinematch.data import api as data_api
 from cinematch.data import db
+from cinematch.data.api import runtime
 from cinematch.data.clients.weather import WeatherClient
 from cinematch.data.db import init_database, utc_now
 from cinematch.data.models import Genre, Movie, MovieCast, MovieGenre, Person, User, normalize_text
@@ -59,15 +59,28 @@ def session(data_db: Engine) -> Iterator[Session]:
 def load_seed(session: Session, *, user_id: str = TEST_USER) -> list[Movie]:
     """Вставить фикстуру 23 фильмов, жанры, актёров и пользователя (ADR-042)."""
     payload = json.loads(SEED_MOVIES.read_text(encoding="utf-8"))
+    _seed_genres(session, payload)
+    _seed_people(session, payload)
+    _seed_user(session, user_id)
+    session.flush()
+    movies = _seed_movies(session, payload)
+    session.commit()
+    return movies
+
+
+def _seed_genres(session: Session, payload: list[dict]) -> None:
+    """Жанры фикстуры: уникальные имена, `tmdb_id` со 101."""
     genre_names: list[str] = []
     for item in payload:
         for name in item["genres"]:
             if name not in genre_names:
                 genre_names.append(name)
-
     for order, name in enumerate(sorted(genre_names), start=1):
         session.add(Genre(tmdb_id=100 + order, name=name, name_norm=normalize_text(name)))
 
+
+def _seed_people(session: Session, payload: list[dict]) -> None:
+    """Актёры фикстуры: уникальные имена, `tmdb_id` с 501."""
     person_names: list[str] = []
     for item in payload:
         for name in item.get("actors", []):
@@ -76,6 +89,9 @@ def load_seed(session: Session, *, user_id: str = TEST_USER) -> list[Movie]:
     for order, name in enumerate(person_names, start=1):
         session.add(Person(tmdb_id=500 + order, name=name))
 
+
+def _seed_user(session: Session, user_id: str) -> None:
+    """Пользователь с согласием и городом — стартовое состояние тестов."""
     session.add(
         User(
             user_id=user_id,
@@ -87,11 +103,12 @@ def load_seed(session: Session, *, user_id: str = TEST_USER) -> list[Movie]:
             created_at=utc_now(),
         )
     )
-    session.flush()
 
+
+def _seed_movies(session: Session, payload: list[dict]) -> list[Movie]:
+    """Фильмы, жанры и актёры фикстуры; связи — по именам справочников."""
     genres_by_name = {genre.name: genre for genre in session.query(Genre).all()}
     people_by_name = {person.name: person for person in session.query(Person).all()}
-
     movies: list[Movie] = []
     for item in payload:
         movie = Movie(
@@ -124,8 +141,6 @@ def load_seed(session: Session, *, user_id: str = TEST_USER) -> list[Movie]:
                     character=None,
                 )
             )
-
-    session.commit()
     return movies
 
 
@@ -153,12 +168,12 @@ def tmdb(
     mock = TmdbMock()
     calls = ExternalCalls()
     monkeypatch.setenv("TMDB_API_KEY", "test-key")
-    monkeypatch.setattr(data_api, "TMDB_TRANSPORT", mock.transport())
-    monkeypatch.setattr(data_api, "SLEEP", calls.sleeps.append)
+    monkeypatch.setattr(runtime, "TMDB_TRANSPORT", mock.transport())
+    monkeypatch.setattr(runtime, "SLEEP", calls.sleeps.append)
     try:
         yield mock, calls
     finally:
-        monkeypatch.setattr(data_api, "TMDB_TRANSPORT", None)
+        monkeypatch.setattr(runtime, "TMDB_TRANSPORT", None)
 
 
 @pytest.fixture
@@ -168,10 +183,10 @@ def open_meteo(
     """Подменить транспорт Open-Meteo и сбросить кэш погоды процесса (§8.4)."""
     mock = WeatherMock()
     client = WeatherClient(transport=mock.transport())
-    monkeypatch.setattr(data_api, "WEATHER_TRANSPORT", None)
-    monkeypatch.setattr(data_api, "_weather_client", client)
+    monkeypatch.setattr(runtime, "WEATHER_TRANSPORT", None)
+    monkeypatch.setattr(runtime, "_weather_client", client)
     try:
         yield mock, client
     finally:
         client.close()
-        monkeypatch.setattr(data_api, "_weather_client", None)
+        monkeypatch.setattr(runtime, "_weather_client", None)

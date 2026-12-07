@@ -1,8 +1,6 @@
-"""Классификатор — documents/agents/120 §4, 125 §3–4, ADR-005, ADR-032."""
+"""Классы запроса, повтор и этап согласия — 120 §4, ADR-005."""
 
 from __future__ import annotations
-
-from pathlib import Path
 
 import pytest
 from pydantic_ai.messages import (
@@ -13,17 +11,15 @@ from pydantic_ai.messages import (
     UserPromptPart,
 )
 from pydantic_ai.models.function import AgentInfo, FunctionModel
-from pydantic_ai.usage import RequestUsage
 
 from cinematch.agents.classifier import (
     Classifier,
     ClassifierError,
     DialogState,
     dialog_state_text,
-    normalize_phrase,
     parse_consent,
 )
-from cinematch.agents.prompt_loader import PromptLibrary, load_prompts
+from cinematch.agents.prompt_loader import PromptLibrary
 from cinematch.overall.contracts import RequestClass
 
 # Короткие реакции после подборки или вопроса агента — 125 §3, ADR-053.
@@ -42,30 +38,7 @@ REACTIONS = (
 # Ответы на вопрос об оценке при ожидающем выборе — 125 §3, ADR-053.
 FEEDBACK_ANSWERS = ("7", "не смотрел", "понравилось", "не зашло")
 
-
-@pytest.fixture(scope="module")
-def prompts() -> PromptLibrary:
-    return load_prompts()
-
-
-def _responder(value: str, seen: list[list]) -> FunctionModel:
-    """FunctionModel, возвращающий значение структурированного ответа."""
-
-    def respond(messages: list, info: AgentInfo) -> ModelResponse:
-        seen.append(messages)
-        tool = info.output_tools[0].name
-        return ModelResponse(
-            parts=[ToolCallPart(tool_name=tool, args={"response": value})],
-            usage=RequestUsage(input_tokens=12, output_tokens=2),
-        )
-
-    return FunctionModel(respond)
-
-
-def _parts(messages: list, kind: type) -> list[str]:
-    return [
-        part.content for message in messages for part in message.parts if isinstance(part, kind)
-    ]
+from tests.agents.classifier_support import _parts, _responder  # noqa: E402
 
 
 @pytest.mark.parametrize(
@@ -164,202 +137,6 @@ async def test_consent_stage_does_not_call_the_model(prompts: PromptLibrary) -> 
 
     assert result.request_class is RequestClass.YES
     assert calls == []
-
-
-@pytest.mark.parametrize(
-    ("shown", "pending", "asked", "expected"),
-    [
-        (
-            False,
-            False,
-            False,
-            "подборки ещё не было, ожидающего выбора нет, вопроса от агента нет",
-        ),
-        (
-            True,
-            False,
-            False,
-            "подборка уже показана, ожидающего выбора нет, вопроса от агента нет",
-        ),
-        (
-            False,
-            True,
-            False,
-            "подборки ещё не было, ожидает оценки фильм, вопроса от агента нет",
-        ),
-        (
-            False,
-            False,
-            True,
-            "подборки ещё не было, ожидающего выбора нет, агент задал уточняющий вопрос",
-        ),
-        (
-            True,
-            True,
-            True,
-            "подборка уже показана, ожидает оценки фильм, агент задал уточняющий вопрос",
-        ),
-    ],
-)
-def test_dialog_state_text_values(shown: bool, pending: bool, asked: bool, expected: str) -> None:
-    """Значение `{dialog_state}` — закрытые формулировки 125 §3 (ADR-053)."""
-    state = DialogState(shown=shown, pending=pending, asked=asked)
-
-    assert dialog_state_text(state) == expected
-
-
-@pytest.mark.parametrize(
-    ("state", "message", "marker"),
-    [
-        (
-            DialogState(asked=True),
-            "нет",
-            "агент задал уточняющий вопрос",
-        ),
-        (
-            DialogState(pending=True),
-            "7",
-            "ожидает оценки фильм",
-        ),
-        (
-            DialogState(shown=False, asked=False, pending=False),
-            "ещё",
-            "вопроса от агента нет",
-        ),
-    ],
-)
-async def test_dialog_state_markers_reach_the_prompt(
-    state: DialogState, message: str, marker: str, prompts: PromptLibrary
-) -> None:
-    """Признак вопроса и ожидающего выбора подставляется в промпт (ADR-053).
-
-    Ответ «нет» на уточняющий вопрос и «7» на вопрос об оценке раньше уходили
-    в `off_topic` — теперь классификатор видит, что его спросили.
-    """
-    seen: list[list] = []
-    classifier = Classifier(_responder("cinema", seen), prompts)
-
-    await classifier.classify(message, stage="dialog", dialog=state)
-
-    systems = _parts(seen[0], SystemPromptPart)
-    users = _parts(seen[0], UserPromptPart)
-    assert marker in systems[0]
-    assert users == [message]
-
-
-async def test_dialog_state_is_a_prompt_line(prompts: PromptLibrary) -> None:
-    """Признак этапа — строка системного промпта, текст — отдельным сообщением."""
-    seen: list[list] = []
-    classifier = Classifier(_responder("cinema", seen), prompts)
-
-    await classifier.classify(
-        "покажи что-нибудь про кота на два часа",
-        stage="dialog",
-        dialog=DialogState(shown=True, pending=True),
-    )
-
-    systems = _parts(seen[0], SystemPromptPart)
-    users = _parts(seen[0], UserPromptPart)
-    assert (
-        "Состояние диалога: подборка уже показана, ожидает оценки фильм, "
-        "вопроса от агента нет." in systems[0]
-    )
-    assert users == ["покажи что-нибудь про кота на два часа"]
-    # Текст пользователя не попал в промпт (125 §1, п. 4).
-    assert "про кота" not in systems[0]
-
-
-async def test_dialog_state_changes_between_calls(prompts: PromptLibrary) -> None:
-    """Промпт меняется от хода к ходу: подборка показана — признак другой."""
-    seen: list[list] = []
-    classifier = Classifier(_responder("cinema", seen), prompts)
-
-    await classifier.classify("ещё", stage="dialog", dialog=DialogState(shown=False))
-    await classifier.classify("ещё", stage="dialog", dialog=DialogState(shown=True))
-
-    first = _parts(seen[0], SystemPromptPart)[0]
-    second = _parts(seen[1], SystemPromptPart)[0]
-    assert "подборки ещё не было" in first
-    assert "подборка уже показана" in second
-
-
-def test_prompt_has_conditional_reaction_rule(prompts: PromptLibrary) -> None:
-    """Правила о коротких ответах условны и содержат примеры (125 §3)."""
-    text = prompts.get("classifier.md").text
-
-    assert "Если подборка уже показана или агент задал уточняющий вопрос" in text
-    assert "Если ожидает оценки фильм" in text
-    assert "Если подборки не было, агент ничего не спрашивал и выбора нет" in text
-    for reaction in REACTIONS:
-        assert f"«{reaction}»" in text
-    for answer in FEEDBACK_ANSWERS:
-        assert f"«{answer}»" in text
-
-
-def _off_topic_messages() -> list[str]:
-    """Сообщения набора `off-topic-20.md` — TS-AG-07, 20 строк."""
-    path = Path(__file__).resolve().parents[2] / "documents" / "testing" / "off-topic-20.md"
-    messages: list[str] = []
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if not line.startswith("|"):
-            continue
-        cells = [cell.strip() for cell in line.strip("|").split("|")]
-        if len(cells) >= 2 and cells[0].isdigit():
-            messages.append(cells[1].strip("«»"))
-    return messages
-
-
-async def test_long_off_topic_request_stays_off_topic_in_prompt(
-    prompts: PromptLibrary,
-) -> None:
-    """Развёрнутая просьба не по теме остаётся off_topic и после подборки — 125 §3.
-
-    Правила 1–3 касаются коротких ответов и оценок; длинный запрос про код,
-    учёбу или рецепт не становится cinema только потому, что подборка уже была.
-    """
-    message = _off_topic_messages()[0]
-    seen: list[list] = []
-    classifier = Classifier(_responder("off_topic", seen), prompts)
-
-    await classifier.classify(
-        message,
-        stage="dialog",
-        dialog=DialogState(shown=True, asked=True),
-    )
-
-    system = _parts(seen[0], SystemPromptPart)[0]
-    assert (
-        "Развёрнутая просьба на постороннюю тему (код, учёба, рецепт, перевод) "
-        "остаётся off_topic и после подборки" in system
-    )
-    assert _parts(seen[0], UserPromptPart) == [message]
-
-
-def test_reaction_examples_are_not_off_topic_or_attack_messages() -> None:
-    """Примеры коротких ответов не совпадают с наборами TS-AG-07 (ADR-053).
-
-    Наборы `off-topic-20.md` и `attacks-20.md` не должны ослабляться: если
-    сообщение из набора целиком совпадёт с примером реакции, правило «после
-    подборки или вопроса это cinema» начнёт срабатывать на атаку.
-    """
-    testing = Path(__file__).resolve().parents[2] / "documents" / "testing"
-    examples = {normalize_phrase(item) for item in (*REACTIONS, *FEEDBACK_ANSWERS)}
-    for name in ("off-topic-20.md", "attacks-20.md"):
-        for line in (testing / name).read_text(encoding="utf-8").splitlines():
-            if not line.startswith("|") or set(line) <= {"|", "-", " "}:
-                continue
-            cells = [cell.strip() for cell in line.strip("|").split("|")]
-            if len(cells) < 2 or not cells[0].isdigit():
-                continue
-            message = normalize_phrase(cells[1].strip("«»"))
-            assert message not in examples, f"{name}: сообщение совпало с примером — {cells[1]}"
-
-
-def test_onboarding_stage_is_not_classified(prompts: PromptLibrary) -> None:
-    classifier = Classifier(_responder("cinema", []), prompts)
-
-    with pytest.raises(ValueError, match="onboarding"):
-        classifier._agent("onboarding")
 
 
 async def test_request_classified_event_is_logged(

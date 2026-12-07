@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import asyncio
 import json
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Callable
 from contextlib import suppress
 from typing import Any
 
@@ -64,37 +64,12 @@ async def stream_turn(
         with suppress(RuntimeError):
             loop.call_soon_threadsafe(queue.put_nowait, item)
 
-    def on_progress(step: str, text: str) -> None:
-        push(("progress", {"step": step, "text": text}))
-
-    async def produce() -> None:
-        try:
-            async with asyncio.timeout(timeout_s):
-                response = await orchestrator.handle_user_turn(user_id, text, movie_id, on_progress)
-        except TimeoutError:
-            push(error_event(ErrorCode.AGENT_TIMEOUT))
-        except ServiceError as error:
-            push(error_event(error.code, error.message))
-        except Exception as error:
-            failure.append(error)
-        else:
-            if response.type == "error":
-                # `error_code` заполнен, когда `type = "error"` (contracts §6, п. 4);
-                # API-слой код не подставляет, а передаёт как есть.
-                push(("error", {"code": response.error_code, "message": response.text}))
-            else:
-                push(("response", response.model_dump(mode="json")))
-        finally:
-            push(_END)
-
-    producer = asyncio.create_task(produce())
+    producer = asyncio.create_task(
+        _produce(orchestrator, user_id, text, movie_id, timeout_s, push, failure)
+    )
     try:
-        while True:
-            item = await queue.get()
-            if item is _END:
-                break
-            event, payload = item
-            yield ServerSentEvent(event=event, data=json.dumps(payload, ensure_ascii=False))
+        async for event in _drain(queue):
+            yield event
     finally:
         producer.cancel()
         with suppress(asyncio.CancelledError, Exception):
@@ -102,3 +77,52 @@ async def stream_turn(
 
     if failure:
         raise failure[0]
+
+
+async def _produce(
+    orchestrator: OrchestratorPort,
+    user_id: str,
+    text: str,
+    movie_id: int | None,
+    timeout_s: float,
+    push: Callable[[Any], None],
+    failure: list[BaseException],
+) -> None:
+    """Выполнить ход и положить итоговое событие в очередь — ui/146 §1."""
+    try:
+        async with asyncio.timeout(timeout_s):
+            response = await orchestrator.handle_user_turn(user_id, text, movie_id, _progress(push))
+    except TimeoutError:
+        push(error_event(ErrorCode.AGENT_TIMEOUT))
+    except ServiceError as error:
+        push(error_event(error.code, error.message))
+    except Exception as error:
+        failure.append(error)
+    else:
+        if response.type == "error":
+            # `error_code` заполнен, когда `type = "error"` (contracts §6, п. 4);
+            # API-слой код не подставляет, а передаёт как есть.
+            push(("error", {"code": response.error_code, "message": response.text}))
+        else:
+            push(("response", response.model_dump(mode="json")))
+    finally:
+        push(_END)
+
+
+def _progress(push: Callable[[Any], None]) -> Callable[[str, str], None]:
+    """Обработчик прогресса хода: событие `progress` с шагом и текстом."""
+
+    def on_progress(step: str, text: str) -> None:
+        push(("progress", {"step": step, "text": text}))
+
+    return on_progress
+
+
+async def _drain(queue: asyncio.Queue[Any]) -> AsyncIterator[ServerSentEvent]:
+    """Отдавать события очереди, пока не придёт маркер конца."""
+    while True:
+        item = await queue.get()
+        if item is _END:
+            return
+        event, payload = item
+        yield ServerSentEvent(event=event, data=json.dumps(payload, ensure_ascii=False))

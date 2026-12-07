@@ -46,11 +46,8 @@ def test_ts_db_01_loads_five_pages_and_reports(
     assert (row.movies_upserted, row.movies_skipped) == (10, 0)
 
 
-def test_ts_db_01_normalizes_fields_and_relations(
-    tmdb: tuple[TmdbMock, ExternalCalls], session: Session
-) -> None:
-    """Нормализация §7.2: заголовок, год, длительность, рейтинг, маркировка, связи."""
-    mock, _calls = tmdb
+def _normalization_mock(mock: TmdbMock) -> None:
+    """Ответ TMDB для проверки нормализации: два фильма с разными дефектами."""
     mock.page_results = lambda page: [
         discover_item(
             501,
@@ -68,6 +65,14 @@ def test_ts_db_01_normalizes_fields_and_relations(
         overview="" if tmdb_id == 502 else "Описание",
         cast=[{"id": 77, "name": "Пётр Первый", "character": "Он"}],
     )
+
+
+def test_ts_db_01_normalizes_fields_and_relations(
+    tmdb: tuple[TmdbMock, ExternalCalls], session: Session
+) -> None:
+    """Нормализация §7.2: заголовок, год, длительность, рейтинг, маркировка, связи."""
+    mock, _calls = tmdb
+    _normalization_mock(mock)
 
     ingest_movies(pages=1)
 

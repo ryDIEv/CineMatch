@@ -231,7 +231,7 @@ def test_ingest_movies_validates_params(data_db, kwargs: dict) -> None:
 def test_ingest_movies_requires_tmdb_key(data_db, monkeypatch: pytest.MonkeyPatch) -> None:
     """Без `TMDB_API_KEY` загрузка останавливается: `CONFIG_MISSING` (data/110 §2)."""
     monkeypatch.delenv("TMDB_API_KEY", raising=False)
-    monkeypatch.setattr("cinematch.data.api._parse_env_file", lambda _path: {})
+    monkeypatch.setattr("cinematch.data.api.ingest._parse_env_file", lambda _path: {})
 
     with pytest.raises(IngestError) as error:
         ingest_movies()
