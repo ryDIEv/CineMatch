@@ -194,6 +194,7 @@ def _prepare(dialogue: Dialogue) -> FakeDataModule:
     return data
 
 
+@dataclass
 class Pair:
     """Эталонная пара `125 §7`: сообщение и ожидаемый вид ответа."""
 
