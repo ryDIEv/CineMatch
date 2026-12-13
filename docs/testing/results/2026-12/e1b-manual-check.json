@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-12-13",
+  "source": "docs/testing/results/2026-12/e1b-baseline.json",
+  "rule": "Каждое название, которое автоматика не нашла, проверено поиском в TMDB без года и по оригинальному названию.",
+  "checked": [
+    {
+      "title": "Что мы делаем в тенях",
+      "year": 2014,
+      "real": true,
+      "tmdb_title": "Реальные упыри (What We Do in the Shadows)",
+      "tmdb_year": 2014
+    },
+    {
+      "title": "Кавказская пленница, или Новые приключения Шурика",
+      "year": 1966,
+      "real": true,
+      "tmdb_title": "Кавказская пленница, или Новые приключения Шурика",
+      "tmdb_year": 1967
+    },
+    {
+      "title": "Паттерсон",
+      "year": 2016,
+      "real": true,
+      "tmdb_title": "Патерсон (Paterson)",
+      "tmdb_year": 2016
+    },
+    {
+      "title": "Двенадцать разгневанных мужчин",
+      "year": 1957,
+      "real": true,
+      "tmdb_title": "12 разгневанных мужчин (12 Angry Men)",
+      "tmdb_year": 1957
+    },
+    {
+      "title": "Кровь поэта",
+      "year": 1930,
+      "real": true,
+      "tmdb_title": "Кровь поэта (Le Sang d'un poète)",
+      "tmdb_year": 1932
+    },
+    {
+      "title": "Если что-то случится, я люблю тебя (If Anything Happens I Love You)",
+      "year": 2020,
+      "real": true,
+      "tmdb_title": "Если что-то случится, я люблю вас (If Anything Happens I Love You)",
+      "tmdb_year": 2020
+    }
+  ]
+}

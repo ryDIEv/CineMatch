@@ -73,9 +73,9 @@ class Answer(BaseModel):
     films: list[Film] = Field(default_factory=list)
 
 
-def load_items() -> list[dict[str, Any]]:
-    """Строки, по которым идут оба режима: сообщение и ограничения."""
-    payload = json.loads(CONSTRAINTS.read_text(encoding="utf-8"))
+def load_items(path: Path) -> list[dict[str, Any]]:
+    """Строки набора, по которым идут оба режима: сообщение и ограничения."""
+    payload = json.loads(path.read_text(encoding="utf-8"))
     return payload["dialogues"]
 
 
@@ -219,7 +219,8 @@ async def main(arguments: argparse.Namespace) -> int:
     """Прогнать N повторов выбранного режима и сохранить JSON."""
     settings = load_settings()
     model = arguments.model or settings.llm_model
-    items = load_items()
+    constraints = Path(arguments.constraints)
+    items = load_items(constraints)
     client = TmdbClient(settings.tmdb_api_key)
     if arguments.mode == "agent":
         prepare_agent_data()
@@ -246,6 +247,7 @@ async def main(arguments: argparse.Namespace) -> int:
     payload = {
         "scenario": "e1",
         "mode": arguments.mode,
+        "constraints": constraints.name,
         "model": model,
         "started_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "runs": runs,
@@ -263,6 +265,9 @@ def main_cli() -> int:
     parser.add_argument("--mode", choices=("baseline", "agent"), default="baseline")
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--model", default=None, help="модель вместо LLM_MODEL")
+    parser.add_argument(
+        "--constraints", default=str(CONSTRAINTS), help="JSON с сообщениями и ограничениями"
+    )
     parser.add_argument("--out", required=True)
     return asyncio.run(main(parser.parse_args()))
 
