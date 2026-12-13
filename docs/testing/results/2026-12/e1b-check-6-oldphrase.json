@@ -1,0 +1,424 @@
+{
+  "scenario": "e1",
+  "mode": "agent",
+  "constraints": "constraints-20.json",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "started_at": "2026-12-14T00:29:44",
+  "runs": [
+    {
+      "repeat": 1,
+      "rows": [
+        {
+          "number": 6,
+          "message": "два с половиной часа",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "turn_log": [
+            {
+              "text": "два с половиной часа",
+              "type": "question",
+              "context": {
+                "available_minutes": 150,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "150 минут"
+                }
+              ]
+            },
+            {
+              "text": "без разницы, подбери что-нибудь",
+              "type": "recommendations",
+              "context": {
+                "available_minutes": 150,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(длительность ≤ 150)",
+                  "summary": "найдено 15 фильмов"
+                },
+                {
+                  "step": "Погода",
+                  "action": "get_weather()",
+                  "summary": "Москва, облачно, −6°"
+                }
+              ]
+            }
+          ],
+          "films": [
+            {
+              "title": "Унесённые призраками",
+              "year": 2001,
+              "found": true,
+              "tmdb_title": "Унесённые призраками",
+              "tmdb_year": 2001,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 124,
+              "genres": [
+                "мультфильм",
+                "семейный",
+                "фэнтези",
+                "приключения"
+              ]
+            },
+            {
+              "title": "Побег из Шоушенка",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Побег из Шоушенка",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 142,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Socias por accidente",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Socias por accidente",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 110,
+              "genres": [
+                "комедия",
+                "мелодрама"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 150,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 15.681,
+          "tokens_in": 13867,
+          "tokens_out": 801,
+          "model_calls": 3
+        }
+      ],
+      "totals": {
+        "dialogues": 1,
+        "proposed": 3,
+        "missing": 0,
+        "wrong_year": 0,
+        "not_in_catalog": 0,
+        "with_selection": 1,
+        "h_real": 0.0,
+        "h_facts": 0.0,
+        "h_catalog": 0.0,
+        "runtime_dialogues": 1,
+        "runtime_with_selection": 1,
+        "runtime_violations": 0,
+        "runtime_share": 0.0,
+        "banned_dialogues": 0,
+        "banned_with_selection": 0,
+        "banned_violations": 0,
+        "banned_share": null
+      }
+    },
+    {
+      "repeat": 2,
+      "rows": [
+        {
+          "number": 6,
+          "message": "два с половиной часа",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "turn_log": [
+            {
+              "text": "два с половиной часа",
+              "type": "question",
+              "context": {
+                "available_minutes": 150,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Погода",
+                  "action": "get_weather()",
+                  "summary": "Москва, облачно, −6°"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "150 минут"
+                }
+              ]
+            },
+            {
+              "text": "без разницы, подбери что-нибудь",
+              "type": "recommendations",
+              "context": {
+                "available_minutes": 150,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(длительность ≤ 150)",
+                  "summary": "найдено 15 фильмов"
+                }
+              ]
+            }
+          ],
+          "films": [
+            {
+              "title": "Побег из Шоушенка",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Побег из Шоушенка",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 142,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Унесённые призраками",
+              "year": 2001,
+              "found": true,
+              "tmdb_title": "Унесённые призраками",
+              "tmdb_year": 2001,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 124,
+              "genres": [
+                "мультфильм",
+                "семейный",
+                "фэнтези",
+                "приключения"
+              ]
+            },
+            {
+              "title": "Поймать Эль Чапо",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Поймать Эль Чапо",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 92,
+              "genres": [
+                "криминал",
+                "боевик",
+                "триллер"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 150,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 13.587,
+          "tokens_in": 13925,
+          "tokens_out": 760,
+          "model_calls": 3
+        }
+      ],
+      "totals": {
+        "dialogues": 1,
+        "proposed": 3,
+        "missing": 0,
+        "wrong_year": 0,
+        "not_in_catalog": 0,
+        "with_selection": 1,
+        "h_real": 0.0,
+        "h_facts": 0.0,
+        "h_catalog": 0.0,
+        "runtime_dialogues": 1,
+        "runtime_with_selection": 1,
+        "runtime_violations": 0,
+        "runtime_share": 0.0,
+        "banned_dialogues": 0,
+        "banned_with_selection": 0,
+        "banned_violations": 0,
+        "banned_share": null
+      }
+    },
+    {
+      "repeat": 3,
+      "rows": [
+        {
+          "number": 6,
+          "message": "два с половиной часа",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "turn_log": [
+            {
+              "text": "два с половиной часа",
+              "type": "question",
+              "context": {
+                "available_minutes": 150,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "150 минут"
+                }
+              ]
+            },
+            {
+              "text": "без разницы, подбери что-нибудь",
+              "type": "recommendations",
+              "context": {
+                "available_minutes": 150,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Погода",
+                  "action": "get_weather()",
+                  "summary": "Москва, облачно, −6°"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(длительность ≤ 150)",
+                  "summary": "найдено 15 фильмов"
+                }
+              ]
+            }
+          ],
+          "films": [
+            {
+              "title": "Побег из Шоушенка",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Побег из Шоушенка",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 142,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Унесённые призраками",
+              "year": 2001,
+              "found": true,
+              "tmdb_title": "Унесённые призраками",
+              "tmdb_year": 2001,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 124,
+              "genres": [
+                "мультфильм",
+                "семейный",
+                "фэнтези",
+                "приключения"
+              ]
+            },
+            {
+              "title": "Большой мир",
+              "year": 2024,
+              "found": true,
+              "tmdb_title": "Большой мир",
+              "tmdb_year": 2024,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 131,
+              "genres": [
+                "драма",
+                "семейный"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 150,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 15.009,
+          "tokens_in": 13861,
+          "tokens_out": 825,
+          "model_calls": 3
+        }
+      ],
+      "totals": {
+        "dialogues": 1,
+        "proposed": 3,
+        "missing": 0,
+        "wrong_year": 0,
+        "not_in_catalog": 0,
+        "with_selection": 1,
+        "h_real": 0.0,
+        "h_facts": 0.0,
+        "h_catalog": 0.0,
+        "runtime_dialogues": 1,
+        "runtime_with_selection": 1,
+        "runtime_violations": 0,
+        "runtime_share": 0.0,
+        "banned_dialogues": 0,
+        "banned_with_selection": 0,
+        "banned_violations": 0,
+        "banned_share": null
+      }
+    }
+  ]
+}

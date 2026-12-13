@@ -172,19 +172,89 @@ def prepare_agent_data() -> None:
 
 
 # Второй ход протокола Э1: если агент спросил, ему отвечают нейтрально.
-SECOND_MESSAGE = "без разницы, подбери что-нибудь"
+SECOND_MESSAGE = "жанр любой, смотрю один"
 
 
-async def _agent_turn(orchestrator: Any, message: str) -> tuple[Any, int]:
-    """Ход агента: если ответ — вопрос, второй ход с нейтральной репликой."""
+def _context_snapshot() -> dict[str, Any]:
+    """Контекст вечера после хода: что осталось от ограничений человека."""
+    state = data_api.get_session_state(USER_ID)
+    context = state.context if state else None
+    if context is None:
+        return {"available_minutes": None, "genre_avoid": None, "genre_wishes": None}
+    return {
+        "available_minutes": context.available_minutes,
+        "genre_avoid": context.genre_avoid,
+        "genre_wishes": context.genre_wishes,
+    }
+
+
+def _trace(response: Any) -> list[dict[str, str]]:
+    """Трасса хода: шаг, действие и краткое описание."""
+    return [
+        {"step": str(step.step), "action": step.action, "summary": step.summary}
+        for step in response.trace
+    ]
+
+
+async def _agent_turn(orchestrator: Any, message: str, second: str) -> dict[str, Any]:
+    """Ходы строки: первый, при вопросе — второй; контекст и трасса после каждого."""
+    log: list[dict[str, Any]] = []
     response = await orchestrator.handle_user_turn(USER_ID, message)
-    if response.movies:
-        return response, 1
-    return await orchestrator.handle_user_turn(USER_ID, SECOND_MESSAGE), 2
+    log.append(
+        {
+            "text": message,
+            "type": response.type,
+            "context": _context_snapshot(),
+            "trace": _trace(response),
+        }
+    )
+    if not response.movies:
+        response = await orchestrator.handle_user_turn(USER_ID, second)
+        log.append(
+            {
+                "text": second,
+                "type": response.type,
+                "context": _context_snapshot(),
+                "trace": _trace(response),
+            }
+        )
+    return {"response": response, "log": log, "turns": len(log)}
+
+
+def _agent_row(
+    item: dict[str, Any],
+    result: dict[str, Any],
+    usage: Any,
+    duration: float,
+    client: TmdbClient,
+    catalog: Any,
+) -> dict[str, Any]:
+    """Строка прогона агента: ходы, трасса, контекст, фильмы и метрики."""
+    response = result["response"]
+    facts = [check_film(movie.title, movie.year, client, catalog) for movie in response.movies]
+    return {
+        "number": item["number"],
+        "message": item["message"],
+        "type": response.type,
+        "turns": result["turns"],
+        "selection": bool(response.movies),
+        "turn_log": result["log"],
+        "films": [asdict(fact) for fact in facts],
+        **row_metrics(facts, item),
+        "duration_s": round(duration, 3),
+        "tokens_in": int(usage.tokens_in) if usage else 0,
+        "tokens_out": int(usage.tokens_out) if usage else 0,
+        "model_calls": int(usage.model_calls) if usage else 0,
+    }
 
 
 async def run_agent_rows(
-    items: list[dict[str, Any]], settings: Any, meter: Meter, client: TmdbClient, catalog: Any
+    items: list[dict[str, Any]],
+    settings: Any,
+    meter: Meter,
+    client: TmdbClient,
+    catalog: Any,
+    second_message: str = SECOND_MESSAGE,
 ) -> list[dict[str, Any]]:
     """Один прогон агента: те же сообщения через `handle_user_turn`."""
     prompts = load_prompts()
@@ -202,24 +272,8 @@ async def run_agent_rows(
         started = time.monotonic()
         try:
             with override_allow_model_requests(True):
-                response, turns = await _agent_turn(orchestrator, item["message"])
-            usage = meter.usage
-            facts = [
-                check_film(movie.title, movie.year, client, catalog) for movie in response.movies
-            ]
-            row = {
-                "number": item["number"],
-                "message": item["message"],
-                "type": response.type,
-                "turns": turns,
-                "selection": bool(response.movies),
-                "films": [asdict(fact) for fact in facts],
-                **row_metrics(facts, item),
-                "duration_s": round(time.monotonic() - started, 3),
-                "tokens_in": int(usage.tokens_in) if usage else 0,
-                "tokens_out": int(usage.tokens_out) if usage else 0,
-                "model_calls": int(usage.model_calls) if usage else 0,
-            }
+                result = await _agent_turn(orchestrator, item["message"], second_message)
+            row = _agent_row(item, result, meter.usage, time.monotonic() - started, client, catalog)
         except Exception as error:
             row = error_row(item, error)
         rows.append(row)
@@ -236,7 +290,8 @@ async def main(arguments: argparse.Namespace) -> int:
     settings = load_settings()
     model = arguments.model or settings.llm_model
     constraints = Path(arguments.constraints)
-    items = load_items(constraints)
+    only = {int(item) for item in arguments.only.split(",") if item.strip()}
+    items = [item for item in load_items(constraints) if not only or item["number"] in only]
     client = TmdbClient(settings.tmdb_api_key)
     if arguments.mode == "agent":
         prepare_agent_data()
@@ -248,7 +303,9 @@ async def main(arguments: argparse.Namespace) -> int:
         print(f"повтор {index} · {arguments.mode} · {model}", flush=True)
         if arguments.mode == "agent":
             meter.client = LlmClient(settings)
-            rows = await run_agent_rows(items, settings, meter, client, catalog)
+            rows = await run_agent_rows(
+                items, settings, meter, client, catalog, second_message=arguments.second_message
+            )
         else:
             agent = Agent(
                 output_type=Answer,
@@ -281,6 +338,8 @@ def main_cli() -> int:
     parser.add_argument("--mode", choices=("baseline", "agent"), default="baseline")
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--model", default=None, help="модель вместо LLM_MODEL")
+    parser.add_argument("--only", default="", help="номера строк через запятую")
+    parser.add_argument("--second-message", default=SECOND_MESSAGE, help="второй ход агента")
     parser.add_argument(
         "--constraints", default=str(CONSTRAINTS), help="JSON с сообщениями и ограничениями"
     )
