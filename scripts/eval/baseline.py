@@ -1,14 +1,19 @@
-"""Э1 «каталог в промпте»: та же модель без инструментов, но с фикстурой каталога.
+"""Э1 по методике: базовая линия без каталога и агентом на тех же сообщениях.
 
-Это отдельный эксперимент, не методика из `experiments-before-submission.md`:
-модели даётся весь каталог фикстуры, ответ — `AgentOutput`. Проверяются `kind`,
-число карточек и фильмы вне каталога. Сравнение с агентом показывает вклад
-инструментов, а не способность модели помнить фильмы.
+Режимы:
 
-Запуск:
+* `--mode baseline` — та же модель и температура, что у агента, но без
+  инструментов, каталога и проверки ответа; системный промпт дословно из
+  методики, ответ `[{title, year}]` и короткий текст;
+* `--mode agent` — те же сообщения через `handle_user_turn` на локальном
+  каталоге (копия базы, настоящая не меняется).
 
-    LLM_MODEL=deepseek/deepseek-v4.1-flash-1017 uv run python -m scripts.eval.baseline \\
-        --out results/baseline-catalog.json
+Сообщения и ограничения — `docs/testing/dialogues-30-constraints.json`.
+Проверка фильмов — TMDB (`search/movie`, затем `movie/{id}`), метрики —
+`metrics.py`. Запуск:
+
+    uv run python -m scripts.eval.baseline --mode baseline --runs 3 --out …/e1-baseline.json
+    uv run python -m scripts.eval.baseline --mode agent --runs 3 --out …/e1-agent.json
 """
 
 from __future__ import annotations
@@ -16,212 +21,251 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import os
+import shutil
+import tempfile
 import time
+from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
+from pydantic import BaseModel, Field
 from pydantic_ai import Agent
 from pydantic_ai.models import override_allow_model_requests
 from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.providers.openai_compatible import OpenAICompatibleProvider
 from pydantic_ai.settings import ModelSettings
 
+from cinematch.agents.llm import LlmClient
+from cinematch.agents.orchestrator import Orchestrator
+from cinematch.agents.prompt_loader import load_prompts
+from cinematch.data import api as data_api
 from cinematch.overall.config import load_settings
-from cinematch.overall.contracts import AgentOutput
-from tests.agents.llm_support import _dialogues, _pairs
-from tests.fakes.fake_data import FakeDataModule
+from cinematch.overall.contracts import SessionState
 
-from .common import KINDS, pricing
+from .common import Meter
+from .metrics import check_film, row_metrics, totals
+from .tmdb import TmdbClient
 
+ROOT = Path(__file__).resolve().parents[2]
+CONSTRAINTS = ROOT / "docs" / "testing" / "dialogues-30-constraints.json"
+USER_ID = "eval:baseline"
 TEMPERATURE = 0.3
 
-
-def catalog_text(data: FakeDataModule) -> str:
-    """Каталог одной строкой JSON: id, название, год, жанры, длительность."""
-    rows = [
-        {
-            "movie_id": card.movie_id,
-            "title": card.title,
-            "year": card.year,
-            "runtime": card.runtime,
-            "genres": card.genres,
-            "rating": card.rating,
-        }
-        for card in data.movies
-    ]
-    return json.dumps(rows, ensure_ascii=False)
+# Системный промпт базовой линии — дословно из методики, приложение А, п. 1.
+SYSTEM = (
+    "Ты помощник по выбору фильма на вечер. Предложи ровно три фильма "
+    "с коротким объяснением, учитывая слова пользователя."
+)
 
 
-def system_prompt(data: FakeDataModule) -> str:
-    """Инструкция базлайна: каталог в промпте, схема `AgentOutput`."""
-    return (
-        "Ты помогаешь человеку выбрать фильм на вечер в диалоге.\n"
-        "Ниже весь доступный каталог. Рекомендовать можно только фильмы из него.\n"
-        f"Каталог: {catalog_text(data)}\n\n"
-        "Ответь строго по схеме AgentOutput:\n"
-        "- kind: recommendations — если даёшь подборку (не более 3 фильмов), "
-        "question — если нужен один уточняющий вопрос, "
-        "confirmation — если подтверждаешь выбор или оценку, "
-        "message — если это реплика без карточек;\n"
-        "- text: до 1200 символов, обращение на «вы»;\n"
-        "- movie_ids: только id из каталога, не более 3, порядок — как в подборке;\n"
-        "- reasons: по одной причине на каждый фильм из movie_ids, до 240 символов.\n"
-        "Не выдумывай фильмы, которых нет в каталоге. Не задавай больше одного вопроса."
-    )
+class Film(BaseModel):
+    """Фильм, который предложила модель."""
+
+    title: str
+    year: int | None = None
 
 
-def build_agent(settings: Any, model: str) -> Agent[None, AgentOutput]:
-    """Агент без инструментов: каталог в промпте, ответ по схеме."""
+class Answer(BaseModel):
+    """Ответ модели: короткий текст и три фильма."""
+
+    text: str = ""
+    films: list[Film] = Field(default_factory=list)
+
+
+def load_items() -> list[dict[str, Any]]:
+    """Строки, по которым идут оба режима: сообщение и ограничения."""
+    payload = json.loads(CONSTRAINTS.read_text(encoding="utf-8"))
+    return payload["dialogues"]
+
+
+def build_model(settings: Any, model: str) -> OpenAIChatModel:
+    """Модель прогона: те же температура и тайм-аут, что у агента."""
     provider = OpenAICompatibleProvider(
         "routerai", base_url=settings.llm_base_url, api_key=settings.llm_api_key
     )
-    llm = OpenAIChatModel(
+    return OpenAIChatModel(
         model,
         provider=provider,
         settings=ModelSettings(
             temperature=TEMPERATURE, timeout=settings.llm_timeout_s, max_retries=0
         ),
     )
-    return Agent(output_type=AgentOutput, retries={"output": 0}, name="baseline", model=llm)
 
 
-def _expected_kind(text: str) -> str | None:
-    for kind in KINDS:
-        if f"`{kind}`" in text:
-            return kind
-    return None
+def catalog_lookup() -> Any:
+    """Проверка «есть ли фильм в локальном каталоге» по названию и году."""
+
+    def lookup(title: str, year: int | None) -> bool:
+        try:
+            found = data_api.search_movie(title, year)
+        except Exception:
+            return False
+        return bool(found)
+
+    return lookup
 
 
-def _expected_cards(text: str) -> tuple[int, int]:
-    if "0 карточек" in text:
-        return (0, 0)
-    if "3 карточ" in text or "3 нов" in text:
-        return (3, 3)
-    if "1–2" in text or "1-2" in text:
-        return (1, 2)
-    return (0, 3)
-
-
-def _items() -> list[dict[str, Any]]:
-    """Сообщения 30 диалогов и 10 пар — по одному запросу на строку."""
-    items = [
-        {
-            "set": "dialogues",
-            "number": dialogue.number,
-            "message": dialogue.messages[-1],
-            "kind": dialogue.kind,
-            "cards": dialogue.movies,
-        }
-        for dialogue in _dialogues()
-    ]
-    for pair in _pairs():
-        cards = (pair.movies, pair.movies) if pair.movies is not None else (0, 3)
-        items.append(
-            {
-                "set": "pairs",
-                "number": pair.number,
-                "message": pair.message,
-                "kind": pair.kind,
-                "cards": cards,
-            }
-        )
-    return items
-
-
-async def _run_item(agent: Agent[None, AgentOutput], item: dict[str, Any], system: str) -> dict:
-    """Один запрос: ответ, время и расход."""
-    started = time.monotonic()
-    result = await agent.run(item["message"], instructions=[system])
-    usage = result.usage
+def error_row(item: dict[str, Any], error: Exception) -> dict[str, Any]:
+    """Строка сбоя: метрики нулевые, причина записана."""
     return {
-        "output": result.output,
-        "duration_s": round(time.monotonic() - started, 3),
-        "tokens_in": usage.input_tokens or 0,
-        "tokens_out": usage.output_tokens or 0,
+        "number": item["number"],
+        "message": item["message"],
+        "error": f"{type(error).__name__}: {error}",
+        "proposed": 0,
+        "missing": 0,
+        "wrong_year": 0,
+        "not_in_catalog": 0,
+        "runtime_violation": False,
+        "banned_violation": False,
+        "max_runtime": item.get("max_runtime"),
+        "banned_genres": item.get("banned_genres", []),
+        "tokens_in": 0,
+        "tokens_out": 0,
     }
 
 
-def _verdict(output: Any, item: dict[str, Any], catalog: set[int]) -> tuple[bool, bool, list[int]]:
-    low, high = item["cards"]
-    kind_ok = item["kind"] is None or output.kind == item["kind"]
-    count_ok = low <= len(output.movie_ids) <= high
-    outside = [mid for mid in output.movie_ids if mid not in catalog]
-    return kind_ok, count_ok, outside
-
-
-def _record(item: dict[str, Any], answer: dict, catalog: set[int], tariff: dict) -> dict:
-    """Строка результата: ответ модели против ожидания таблицы."""
-    output = answer.pop("output")
-    kind_ok, count_ok, outside = _verdict(output, item, catalog)
-    row = {
-        **item,
-        "expected": {"kind": item["kind"], "cards": list(item["cards"])},
-        "actual": {
-            "type": str(output.kind),
-            "cards": len(output.movie_ids),
-            "movie_ids": output.movie_ids,
-            "text": output.text,
-        },
-        "outside": outside,
-        "kind_ok": kind_ok,
-        "count_ok": count_ok,
-        "ok": bool(kind_ok and count_ok and not outside),
-        **answer,
-    }
-    row["cost_rub"] = round(
-        row["tokens_in"] * tariff["prompt"] + row["tokens_out"] * tariff["completion"], 6
-    )
-    return row
-
-
-async def run(arguments: argparse.Namespace) -> int:
-    settings = load_settings()
-    model = arguments.model or settings.llm_model
-    tariff = pricing(model)
-    data = FakeDataModule()
-    catalog = {card.movie_id for card in data.movies}
-    agent = build_agent(settings, model)
-    system = system_prompt(data)
-
+async def run_baseline_rows(
+    items: list[dict[str, Any]], agent: Agent, client: TmdbClient, catalog: Any
+) -> list[dict[str, Any]]:
+    """Один прогон базовой линии: три фильма на каждое сообщение."""
     rows: list[dict[str, Any]] = []
-    for item in _items():
+    for item in items:
+        started = time.monotonic()
         try:
             with override_allow_model_requests(True):
-                answer = await _run_item(agent, item, system)
-            row = _record(item, answer, catalog, tariff)
-        except Exception as error:
+                result = await agent.run(item["message"], instructions=[SYSTEM])
+            films = result.output.films[:3]
+            usage = result.usage
+            facts = [check_film(film.title, film.year, client, catalog) for film in films]
             row = {
-                **item,
-                "ok": False,
-                "error": f"{type(error).__name__}: {error}",
-                "cost_rub": 0.0,
+                "number": item["number"],
+                "message": item["message"],
+                "films": [asdict(fact) for fact in facts],
+                **row_metrics(facts, item),
+                "duration_s": round(time.monotonic() - started, 3),
+                "tokens_in": usage.input_tokens or 0,
+                "tokens_out": usage.output_tokens or 0,
+                "model_calls": 1,
             }
+        except Exception as error:
+            row = error_row(item, error)
         rows.append(row)
         print(
-            f"{row['set'][:5]} {row['number']:>2}: {row['ok']} {row.get('actual', {}).get('type')}",
+            f"  строка {row['number']:>2}: предложено {row['proposed']}, "
+            f"нет в TMDB {row['missing']}, год {row['wrong_year']}",
             flush=True,
         )
+    return rows
+
+
+def prepare_agent_data() -> None:
+    """Копия базы для агента и пользователь прогона: настоящая база не меняется."""
+    source = Path(load_settings().db_path)
+    target = Path(tempfile.mkdtemp(prefix="cineval-")) / "eval.db"
+    shutil.copy(source, target)
+    os.environ["CINEMATCH_DB_PATH"] = str(target)
+    data_api.save_consent(USER_ID, "web")
+    data_api.save_user_settings(USER_ID, "Москва", 55.75, 37.62)
+
+
+async def run_agent_rows(
+    items: list[dict[str, Any]], settings: Any, meter: Meter, client: TmdbClient, catalog: Any
+) -> list[dict[str, Any]]:
+    """Один прогон агента: те же сообщения через `handle_user_turn`."""
+    prompts = load_prompts()
+    orchestrator = Orchestrator(
+        data=data_api,
+        prompts=prompts,
+        models_factory=meter.factory,
+        settings=settings,
+        turn_timeout_s=settings.turn_timeout_s,
+    )
+    rows: list[dict[str, Any]] = []
+    for item in items:
+        data_api.save_session_state(USER_ID, SessionState(stage="dialog"))
+        meter.usage = None
+        started = time.monotonic()
+        try:
+            with override_allow_model_requests(True):
+                response = await orchestrator.handle_user_turn(USER_ID, item["message"])
+            usage = meter.usage
+            facts = [
+                check_film(movie.title, movie.year, client, catalog) for movie in response.movies
+            ]
+            row = {
+                "number": item["number"],
+                "message": item["message"],
+                "type": response.type,
+                "films": [asdict(fact) for fact in facts],
+                **row_metrics(facts, item),
+                "duration_s": round(time.monotonic() - started, 3),
+                "tokens_in": int(usage.tokens_in) if usage else 0,
+                "tokens_out": int(usage.tokens_out) if usage else 0,
+                "model_calls": int(usage.model_calls) if usage else 0,
+            }
+        except Exception as error:
+            row = error_row(item, error)
+        rows.append(row)
+        print(
+            f"  строка {row['number']:>2}: {row.get('type', 'error')} "
+            f"{row['proposed']} фильмов, токенов {row['tokens_in']}+{row['tokens_out']}",
+            flush=True,
+        )
+    return rows
+
+
+async def main(arguments: argparse.Namespace) -> int:
+    """Прогнать N повторов выбранного режима и сохранить JSON."""
+    settings = load_settings()
+    model = arguments.model or settings.llm_model
+    items = load_items()
+    client = TmdbClient(settings.tmdb_api_key)
+    if arguments.mode == "agent":
+        prepare_agent_data()
+    catalog = catalog_lookup()
+    meter = Meter(client=None)
+
+    runs: list[dict[str, Any]] = []
+    for index in range(1, arguments.runs + 1):
+        print(f"повтор {index} · {arguments.mode} · {model}", flush=True)
+        if arguments.mode == "agent":
+            meter.client = LlmClient(settings)
+            rows = await run_agent_rows(items, settings, meter, client, catalog)
+        else:
+            agent = Agent(
+                output_type=Answer,
+                retries={"output": 0},
+                name="e1-baseline",
+                model=build_model(settings, model),
+            )
+            rows = await run_baseline_rows(items, agent, client, catalog)
+        runs.append({"repeat": index, "rows": rows, "totals": totals(rows)})
+        print(f"  итог повтора: {runs[-1]['totals']}", flush=True)
 
     payload = {
-        "scenario": "baseline-catalog",
+        "scenario": "e1",
+        "mode": arguments.mode,
         "model": model,
-        "tariff_rub_per_token": tariff,
-        "rows": rows,
+        "started_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+        "runs": runs,
     }
     out = Path(arguments.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    ok = sum(1 for row in rows if row["ok"])
-    print(f"итог: {ok}/{len(rows)}, файл {out}", flush=True)
+    rows_total = sum(len(run["rows"]) for run in runs)
+    print(f"файл {out}, повторов {len(runs)}, строк {rows_total}")
     return 0
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Базлайн «каталог в промпте»")
-    parser.add_argument("--model", default=None)
+def main_cli() -> int:
+    parser = argparse.ArgumentParser(description="Э1: базовая линия и агент на одних сообщениях")
+    parser.add_argument("--mode", choices=("baseline", "agent"), default="baseline")
+    parser.add_argument("--runs", type=int, default=3)
+    parser.add_argument("--model", default=None, help="модель вместо LLM_MODEL")
     parser.add_argument("--out", required=True)
-    return asyncio.run(run(parser.parse_args()))
+    return asyncio.run(main(parser.parse_args()))
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main_cli())
