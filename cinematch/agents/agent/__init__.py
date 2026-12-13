@@ -5,9 +5,10 @@
 (125, ADR-037), строк промпта в коде нет.
 
 Пакет разбит по ответственности: `prompt.py` — плейсхолдеры и слияние
-контекста, `result.py` — результат хода и служебные обёртки, `core.py` — сам
-агент и один повтор при невалидном ответе. Имя `CineMatchAgent` и сигнатуры
-прежнего модуля `agents/agent` сохранены.
+контекста, `prompt_parts.py` — сборка частей инструкций хода, `turn_state.py` —
+подсказки хода одним объектом, `result.py` — результат хода и служебные
+обёртки, `core.py` — сам агент и один повтор при невалидном ответе. Имя
+`CineMatchAgent` и сигнатуры прежнего модуля `agents/agent` сохранены.
 
 Что делает агент: собирает `system_agent.md` (125 §2), отдаёт инструменты
 реестра (`tools/`) и `extract_context`, сливает контекст вечера по правилам
@@ -33,6 +34,7 @@ from .prompt import (
     merge_context,
 )
 from .result import SCHEMA_REASON, AgentTurn, InvalidOutput
+from .turn_state import TurnHints
 
 __all__ = [
     "CITY_UNKNOWN",
@@ -47,6 +49,7 @@ __all__ = [
     "AgentTurn",
     "CineMatchAgent",
     "InvalidOutput",
+    "TurnHints",
     "format_profile",
     "format_today",
     "merge_context",

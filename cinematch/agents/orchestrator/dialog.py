@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
-from cinematch.agents.agent import CineMatchAgent, format_today
+from cinematch.agents.agent import CineMatchAgent, TurnHints, format_today
 from cinematch.agents.classifier import Classifier, DialogState
 from cinematch.data.schemas import PendingFeedback
 from cinematch.overall.contracts import (
@@ -148,10 +148,7 @@ class DialogStage(OrchestratorBase):
             history=history,
             today=format_today(date.today()),
             city=city,
-            pending_feedback=pending_placeholder(feedback),
-            movie_id=movie_id,
-            movie_title=movie_title,
-            last_shown=last_shown,
+            hints=self._hints(feedback, movie_id, movie_title, last_shown),
             on_progress=self._progress_sink(on_progress, user_id=user_id, started=started),
         )
 
@@ -166,6 +163,21 @@ class DialogStage(OrchestratorBase):
             movies=movies,
             trace=[PROFILE_STEP, *turn.trace],
             stage="dialog",
+        )
+
+    @staticmethod
+    def _hints(
+        feedback: PendingFeedback | None,
+        movie_id: int | None,
+        movie_title: str | None,
+        last_shown: str | None,
+    ) -> TurnHints:
+        """Подсказки хода одним объектом — 146 §6, п. 1."""
+        return TurnHints(
+            pending_feedback=pending_placeholder(feedback),
+            movie_id=movie_id,
+            movie_title=movie_title,
+            last_shown=last_shown,
         )
 
     async def _movie_title(self, movie_id: int) -> str | None:

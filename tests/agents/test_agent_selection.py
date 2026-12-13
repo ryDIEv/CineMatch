@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from cinematch.agents.agent import (
     AgentTurn,
+    TurnHints,
 )
 from cinematch.agents.llm import TurnUsage
 from cinematch.agents.prompt_loader import PromptLibrary
@@ -297,7 +298,7 @@ async def test_pending_choice_is_returned_to_orchestrator(prompts: PromptLibrary
         user_id=DEFAULT_USER_ID,
         message="Беру второй",
         state=state,
-        movie_id=2,
+        hints=TurnHints(movie_id=2),
     )
 
     assert turn.pending == PendingChoice(choice_id=1, movie_id=2)
