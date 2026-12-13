@@ -150,9 +150,22 @@ def _make_progress(marks: list[float]):
 # --- TS-AG-09: 30 диалогов и 10 эталонных пар -------------------------------
 
 
+# Виды ответа `AgentResponse`, которые встречаются в ожиданиях таблицы:
+# `consent` и `feedback_question` — не `kind` AgentOutput, но проверяемый тип
+# ответа (`contracts §2.3`). Порядок — от длинного к короткому.
+RESPONSE_KINDS = (
+    "feedback_question",
+    "recommendations",
+    "confirmation",
+    "question",
+    "message",
+    "consent",
+)
+
+
 def _expected_kind(expected: str) -> str | None:
-    """Ожидаемый `kind` — первое упоминание в колонке результата."""
-    for kind in KINDS:
+    """Ожидаемый тип ответа — первое упоминание в колонке результата."""
+    for kind in RESPONSE_KINDS:
         if f"`{kind}`" in expected:
             return kind
     return None
@@ -162,6 +175,8 @@ def _expected_movies(expected: str) -> tuple[int, int]:
     """Допустимое число карточек из колонки результата."""
     if "0 карточек" in expected:
         return (0, 0)
+    if "1–3" in expected or "1-3" in expected:
+        return (1, 3)
     if "3 карточ" in expected or "3 нов" in expected:
         return (3, 3)
     if "1–2" in expected or "1-2" in expected:
