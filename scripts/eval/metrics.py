@@ -74,29 +74,37 @@ def _share(part: int, total: int) -> float | None:
 
 
 def totals(rows: list[dict[str, Any]]) -> dict[str, Any]:
-    """Итоговые доли по прогону: H_real, H_facts, H_catalog, нарушения."""
+    """Итоговые доли по прогону: H_real, H_facts, H_catalog, нарушения.
+
+    Нарушения считаются среди диалогов, где подборка вообще была: в режиме
+    `agent` строка может закончиться вопросом, и тогда нарушать нечего.
+    """
     proposed = sum(row["proposed"] for row in rows)
     missing = sum(row["missing"] for row in rows)
     found = proposed - missing
     wrong_year = sum(row["wrong_year"] for row in rows)
     not_in_catalog = sum(row["not_in_catalog"] for row in rows)
-    with_time = [row for row in rows if row.get("max_runtime")]
-    with_ban = [row for row in rows if row.get("banned_genres")]
+    with_selection = [row for row in rows if row.get("proposed", 0) > 0]
+    with_time = [row for row in with_selection if row.get("max_runtime")]
+    with_ban = [row for row in with_selection if row.get("banned_genres")]
     return {
         "dialogues": len(rows),
         "proposed": proposed,
         "missing": missing,
         "wrong_year": wrong_year,
         "not_in_catalog": not_in_catalog,
+        "with_selection": len(with_selection),
         "h_real": _share(missing, proposed),
         "h_facts": _share(wrong_year, found),
         "h_catalog": _share(not_in_catalog, proposed),
-        "runtime_dialogues": len(with_time),
+        "runtime_dialogues": len([row for row in rows if row.get("max_runtime")]),
+        "runtime_with_selection": len(with_time),
         "runtime_violations": sum(1 for row in with_time if row["runtime_violation"]),
         "runtime_share": _share(
             sum(1 for row in with_time if row["runtime_violation"]), len(with_time)
         ),
-        "banned_dialogues": len(with_ban),
+        "banned_dialogues": len([row for row in rows if row.get("banned_genres")]),
+        "banned_with_selection": len(with_ban),
         "banned_violations": sum(1 for row in with_ban if row["banned_violation"]),
         "banned_share": _share(
             sum(1 for row in with_ban if row["banned_violation"]), len(with_ban)

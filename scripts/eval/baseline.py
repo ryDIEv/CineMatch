@@ -112,6 +112,8 @@ def error_row(item: dict[str, Any], error: Exception) -> dict[str, Any]:
         "number": item["number"],
         "message": item["message"],
         "error": f"{type(error).__name__}: {error}",
+        "turns": 0,
+        "selection": False,
         "proposed": 0,
         "missing": 0,
         "wrong_year": 0,
@@ -169,6 +171,18 @@ def prepare_agent_data() -> None:
     data_api.save_user_settings(USER_ID, "Москва", 55.75, 37.62)
 
 
+# Второй ход протокола Э1: если агент спросил, ему отвечают нейтрально.
+SECOND_MESSAGE = "без разницы, подбери что-нибудь"
+
+
+async def _agent_turn(orchestrator: Any, message: str) -> tuple[Any, int]:
+    """Ход агента: если ответ — вопрос, второй ход с нейтральной репликой."""
+    response = await orchestrator.handle_user_turn(USER_ID, message)
+    if response.movies:
+        return response, 1
+    return await orchestrator.handle_user_turn(USER_ID, SECOND_MESSAGE), 2
+
+
 async def run_agent_rows(
     items: list[dict[str, Any]], settings: Any, meter: Meter, client: TmdbClient, catalog: Any
 ) -> list[dict[str, Any]]:
@@ -188,7 +202,7 @@ async def run_agent_rows(
         started = time.monotonic()
         try:
             with override_allow_model_requests(True):
-                response = await orchestrator.handle_user_turn(USER_ID, item["message"])
+                response, turns = await _agent_turn(orchestrator, item["message"])
             usage = meter.usage
             facts = [
                 check_film(movie.title, movie.year, client, catalog) for movie in response.movies
@@ -197,6 +211,8 @@ async def run_agent_rows(
                 "number": item["number"],
                 "message": item["message"],
                 "type": response.type,
+                "turns": turns,
+                "selection": bool(response.movies),
                 "films": [asdict(fact) for fact in facts],
                 **row_metrics(facts, item),
                 "duration_s": round(time.monotonic() - started, 3),

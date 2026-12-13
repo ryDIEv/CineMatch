@@ -57,8 +57,15 @@ def _run_metrics(run: dict[str, Any]) -> dict[str, Any]:
         "h_catalog": totals["h_catalog"],
         "runtime_violations": totals["runtime_violations"],
         "runtime_dialogues": totals["runtime_dialogues"],
+        "runtime_with_selection": totals.get("runtime_with_selection", totals["runtime_dialogues"]),
         "banned_violations": totals["banned_violations"],
         "banned_dialogues": totals["banned_dialogues"],
+        "banned_with_selection": totals.get("banned_with_selection", totals["banned_dialogues"]),
+        "with_selection": totals.get("with_selection", totals["dialogues"]),
+        "dialogues": totals["dialogues"],
+        "turns_median": _median(
+            [row.get("turns", 1) for row in rows if row.get("proposed", 0) > 0]
+        ),
         "duration_median": _median(durations),
         "duration_p95": _p95(durations),
         "tokens_median": _median(tokens),
@@ -96,8 +103,9 @@ def _counts_row(
         violations, totals = pair
         if not violations or not totals:
             return "—"
-        total = f"{totals[0]:g}" if len(set(totals)) == 1 else " / ".join(f"{t:g}" for t in totals)
-        return f"{' / '.join(f'{v:g}' for v in violations)} из {total}"
+        if len(set(totals)) == 1:
+            return f"{' / '.join(f'{v:g}' for v in violations)} из {totals[0]:g}"
+        return " / ".join(f"{v:g} из {t:g}" for v, t in zip(violations, totals, strict=False))
 
     return f"| {label} | {cell(baseline)} | {cell(agent)} |"
 
@@ -149,6 +157,42 @@ def _manual_list(manual: dict[str, Any]) -> list[str]:
     return lines
 
 
+def _violation_rows(
+    baseline: dict[str, list[float]] | None, agent: dict[str, list[float]] | None
+) -> list[str]:
+    """Строки про подборки: сколько их было и сколько среди них нарушений."""
+
+    def pick(data: dict[str, list[float]] | None, key: str) -> list[float] | None:
+        return data[key] if data else None
+
+    def pair(data: dict[str, list[float]] | None, value: str, total: str) -> tuple[list, list]:
+        return (pick(data, value) or [], pick(data, total) or [])
+
+    return [
+        _counts_row(
+            "Диалогов с подборкой",
+            pair(baseline, "with_selection", "dialogues"),
+            pair(agent, "with_selection", "dialogues"),
+        ),
+        _counts_row(
+            "Нарушения длительности, диалоги с подборкой",
+            pair(baseline, "runtime_violations", "runtime_with_selection"),
+            pair(agent, "runtime_violations", "runtime_with_selection"),
+        ),
+        _counts_row(
+            "Нарушения запрета жанров, диалоги с подборкой",
+            pair(baseline, "banned_violations", "banned_with_selection"),
+            pair(agent, "banned_violations", "banned_with_selection"),
+        ),
+        _row(
+            "Ходов до подборки, медиана",
+            pick(baseline, "turns_median"),
+            pick(agent, "turns_median"),
+            "float",
+        ),
+    ]
+
+
 def build_table(
     baseline: dict[str, list[float]] | None,
     agent: dict[str, list[float]] | None,
@@ -158,9 +202,6 @@ def build_table(
 
     def pick(data: dict[str, list[float]] | None, key: str) -> list[float] | None:
         return data[key] if data else None
-
-    def pair(data: dict[str, list[float]] | None, value: str, total: str) -> tuple[list, list]:
-        return (pick(data, value) or [], pick(data, total) or [])
 
     rows = [
         ("Фильмов предложено", "proposed", "int"),
@@ -176,20 +217,7 @@ def build_table(
         lines.append(_row(label, pick(baseline, key), pick(agent, key), unit))
         if key == "h_real" and manual_cell:
             lines.append(f"| Несуществующие фильмы после ручной проверки | {manual_cell} | — |")
-    lines.append(
-        _counts_row(
-            "Нарушения длительности, диалоги",
-            pair(baseline, "runtime_violations", "runtime_dialogues"),
-            pair(agent, "runtime_violations", "runtime_dialogues"),
-        )
-    )
-    lines.append(
-        _counts_row(
-            "Нарушения запрета жанров, диалоги",
-            pair(baseline, "banned_violations", "banned_dialogues"),
-            pair(agent, "banned_violations", "banned_dialogues"),
-        )
-    )
+    lines += _violation_rows(baseline, agent)
     return "\n".join(lines)
 
 
