@@ -15,9 +15,7 @@ from tests.fakes.fake_data import DEFAULT_USER_ID, FakeDataModule
 async def test_last_shown_cards_go_to_the_prompt_in_order(prompts: PromptLibrary) -> None:
     """Порядок карточек и `movie_id` попадают в промпт — «второй» разрешается."""
     data = _dialog_user(FakeDataModule())
-    data.save_session_state(
-        DEFAULT_USER_ID, SessionState(stage="dialog", last_shown_ids=[1, 3, 5])
-    )
+    data.save_session_state(DEFAULT_USER_ID, SessionState(stage="dialog", last_shown_ids=[1, 3, 5]))
     script = Script(steps=[("answer", _answer("Беру второй.", kind="confirmation"), None)])
     orchestrator = _orchestrator(data, prompts, script)
 
@@ -44,9 +42,7 @@ async def test_without_last_shown_there_is_no_block(prompts: PromptLibrary) -> N
 async def test_removed_movie_is_skipped(prompts: PromptLibrary) -> None:
     """Удалённый из каталога фильм не ломает блок: остальные карточки на месте."""
     data = _dialog_user(FakeDataModule())
-    data.save_session_state(
-        DEFAULT_USER_ID, SessionState(stage="dialog", last_shown_ids=[999, 5])
-    )
+    data.save_session_state(DEFAULT_USER_ID, SessionState(stage="dialog", last_shown_ids=[999, 5]))
     script = Script(steps=[("answer", _answer(), None)])
     orchestrator = _orchestrator(data, prompts, script)
 
