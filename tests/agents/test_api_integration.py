@@ -13,6 +13,7 @@ stubs.py`): API-слой вызывает именно `handle_user_turn` и `se
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterator
 from pathlib import Path
 from types import SimpleNamespace
@@ -45,7 +46,8 @@ MESSAGE_URL = "/api/v1/messages"
 # Подсказка о нажатии на карточку — отдельная часть системного сообщения
 # (agents/130 §1). При наличии истории Pydantic AI переносит все системные
 # тексты в `ModelRequest.instructions`, поэтому ищем в двух местах.
-CARD_HINT = "Человек нажал карточку фильма с movie_id="
+CARD_HINT = "Человек нажал карточку фильма"
+CARD_ID = re.compile(r"movie_id=(\d+)")
 
 
 def _fields(info: AgentInfo) -> dict:
@@ -83,10 +85,10 @@ def _card_hint(messages: list[ModelMessage]) -> int | None:
                 chunks.append(content)
     for text in chunks:
         if CARD_HINT in text:
-            tail = text.split(CARD_HINT)[-1]
-            digits = "".join(char for char in tail if char.isdigit())
-            if digits:
-                return int(digits)
+            # Название фильма в подсказке может содержать цифры — берём именно `movie_id`.
+            found = CARD_ID.search(text)
+            if found:
+                return int(found.group(1))
     return None
 
 

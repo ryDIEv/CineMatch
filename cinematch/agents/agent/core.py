@@ -186,6 +186,8 @@ class CineMatchAgent:
         questions_left: int | None = None,
         pending_feedback: str = PENDING_NONE,
         movie_id: int | None = None,
+        movie_title: str | None = None,
+        last_shown: str | None = None,
     ) -> Agent[ToolRegistry, AgentOutput]:
         """Собрать агента хода: промпт, инструменты и тип ответа."""
         context = state.context or EveningContext()
@@ -206,9 +208,14 @@ class CineMatchAgent:
         ]
         if state.context is not None:
             parts.append(self.context_block(context))
+        if last_shown:
+            # Прошлая подборка: без неё «второй» и «этот фильм» не разрешаются.
+            parts.append(last_shown)
         if movie_id is not None:
             # Подсказка при нажатии на карточку: реакцию выбирает модель (130 §1).
-            parts.append(f"Человек нажал карточку фильма с movie_id={movie_id}.")
+            # Название снимает вопрос «какой именно фильм», когда в подборке их три.
+            label = f" «{movie_title}»" if movie_title else ""
+            parts.append(f"Человек нажал карточку фильма{label} с movie_id={movie_id}.")
 
         return Agent(
             output_type=AgentOutput,
@@ -238,6 +245,8 @@ class CineMatchAgent:
         questions_left: int | None = None,
         pending_feedback: str = PENDING_NONE,
         movie_id: int | None = None,
+        movie_title: str | None = None,
+        last_shown: str | None = None,
         on_progress: Callable[[str, str], None] | None = None,
     ) -> AgentTurn:
         """Провести один ход диалога и вернуть ответ, трассу и контекст."""
@@ -251,6 +260,8 @@ class CineMatchAgent:
             questions_left=questions_left,
             pending_feedback=pending_feedback,
             movie_id=movie_id,
+            movie_title=movie_title,
+            last_shown=last_shown,
         )
 
         output, messages, reason = await self._first_attempt(agent, registry, message, history)
@@ -285,6 +296,8 @@ class CineMatchAgent:
         questions_left: int | None,
         pending_feedback: str,
         movie_id: int | None,
+        movie_title: str | None = None,
+        last_shown: str | None = None,
     ) -> tuple[ToolRegistry, Agent[ToolRegistry, AgentOutput]]:
         """Реестр инструментов и агент одного хода."""
         registry = ToolRegistry(
@@ -303,6 +316,8 @@ class CineMatchAgent:
             questions_left=questions_left,
             pending_feedback=pending_feedback,
             movie_id=movie_id,
+            movie_title=movie_title,
+            last_shown=last_shown,
         )
         return registry, agent
 
