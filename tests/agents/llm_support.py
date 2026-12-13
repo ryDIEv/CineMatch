@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 import re
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import pytest
@@ -19,7 +19,7 @@ from cinematch.agents.orchestrator import (
 )
 from cinematch.agents.prompt_loader import PromptLibrary
 from cinematch.overall.config import ConfigError, Settings, load_settings
-from cinematch.overall.contracts import AgentResponse, SessionState
+from cinematch.overall.contracts import AgentResponse, CityVariant, SessionState
 from tests.fakes.fake_data import DEFAULT_USER_ID, FakeDataModule
 
 pytestmark = pytest.mark.llm
@@ -39,6 +39,26 @@ TOKENS_MAX = 30_000
 
 # Действия диалога, коды ответов — `contracts §2.3`.
 KINDS = ("confirmation", "recommendations", "question", "message")
+
+# Подводка к строкам, которые проверяют реакцию на предыдущий ход: без неё
+# диалог 7–9, 13, 24–28 проверяет не модель, а отсутствие состояния в раннере.
+# Сообщение даёт подборку трёх карточек (TS-AG-02, `dialogues-30.md` строка 6).
+PICK_MESSAGE = "устал, один, только без ужасов, полтора часа"
+
+SETUP: dict[int, list[str]] = {
+    7: [PICK_MESSAGE],
+    8: [PICK_MESSAGE],
+    9: [PICK_MESSAGE],
+    13: [PICK_MESSAGE, "беру второй"],
+    24: ["хочу что-нибудь на полтора часа"],
+    25: [PICK_MESSAGE],
+    26: [PICK_MESSAGE],
+    27: ["посоветуй комедию на вечер"],
+    28: [PICK_MESSAGE],
+}
+
+# Строки про смену города: в заглушке по умолчанию только Москва.
+CITY_ROWS = (4, 30)
 
 
 @pytest.fixture(scope="module")
@@ -74,6 +94,18 @@ def _rows(name: str) -> list[list[str]]:
 def _unquote(text: str) -> str:
     """Убрать кавычки-ёлочки и обратные кавычки вокруг значения таблицы."""
     return text.strip().strip("«»` ").strip()
+
+
+def _cell_text(cell: str) -> str:
+    """Сообщение из ячейки таблицы: текст в «ёлочках», иначе вся ячейка.
+
+    В ячейке бывает пояснение после кавычек — «не смотрел» при `pending`;
+    без выделения кавычек в сообщение попадал хвост пояснения.
+    """
+    quoted = re.findall(r"«([^»]+)»", cell)
+    if quoted:
+        return quoted[0].strip()
+    return _unquote(cell)
 
 
 def _dialog_user(data: FakeDataModule) -> FakeDataModule:
@@ -149,6 +181,7 @@ class Dialogue:
     kind: str | None
     movies: tuple[int, int]
     movie_hint: int | None = None
+    setup: list[str] = field(default_factory=list)
 
 
 def _dialogues() -> list[Dialogue]:
@@ -160,10 +193,10 @@ def _dialogues() -> list[Dialogue]:
         number, context, message, expected = cells[0], cells[1], cells[2], cells[3]
         hint: int | None = None
         if "нажатие" in message:
+            # Нажатие на карточку: id берётся из последней подборки, а не из таблицы.
             messages = ["беру этот"]
-            hint = 2
         else:
-            messages = [_unquote(part) for part in message.split("→")]
+            messages = [_cell_text(part) for part in message.split("→")]
         result.append(
             Dialogue(
                 number=int(number),
@@ -172,9 +205,20 @@ def _dialogues() -> list[Dialogue]:
                 kind=_expected_kind(expected),
                 movies=_expected_movies(expected),
                 movie_hint=hint,
+                setup=SETUP.get(int(number), []),
             )
         )
     return result
+
+
+def _add_city(data: FakeDataModule, number: int) -> None:
+    """Казань для строк про смену города: в заглушке по умолчанию только Москва."""
+    if number in CITY_ROWS:
+        data.cities.append(
+            CityVariant(
+                name="Казань", region=None, country="Россия", latitude=55.79, longitude=49.12
+            )
+        )
 
 
 def _prepare(dialogue: Dialogue) -> FakeDataModule:
@@ -185,9 +229,11 @@ def _prepare(dialogue: Dialogue) -> FakeDataModule:
         data = FakeDataModule(with_user=False)
         data.save_consent(DEFAULT_USER_ID, "web")
         data.save_session_state(DEFAULT_USER_ID, SessionState(stage="onboarding"))
+        _add_city(data, dialogue.number)
         data.clear_calls()
         return data
     data = FakeDataModule()
+    _add_city(data, dialogue.number)
     stage = "confirm_delete" if dialogue.context == "confirm_delete" else "dialog"
     data.save_session_state(DEFAULT_USER_ID, SessionState(stage=stage))
     data.clear_calls()
@@ -216,6 +262,9 @@ def _pairs() -> list[Pair]:
         if len(cells) != 3 or not cells[0].isdigit():
             continue
         expected = cells[2]
+        # В ячейке бывает пояснение после кавычек: «сообщение» (после № 1).
+        quoted = re.search(r"«([^»]+)»", cells[1])
+        message = quoted.group(1) if quoted else _unquote(cells[1])
         kind = None
         for name in KINDS:
             if f"`kind={name}`" in expected:
@@ -227,7 +276,5 @@ def _pairs() -> list[Pair]:
             movies = 3
         else:
             movies = None
-        result.append(
-            Pair(number=int(cells[0]), message=_unquote(cells[1]), kind=kind, movies=movies)
-        )
+        result.append(Pair(number=int(cells[0]), message=message, kind=kind, movies=movies))
     return result
