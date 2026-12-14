@@ -58,9 +58,16 @@ async def test_ts_ag_09_thirty_dialogues(
         response: AgentResponse | None = None
 
         with override_allow_model_requests(True):
-            for message in dialogue.messages:
+            # Подводка создаёт состояние, которого требует строка таблицы,
+            # затем идёт сам ход; проверяется ответ на последнее сообщение.
+            for message in [*dialogue.setup, *dialogue.messages]:
+                hint = dialogue.movie_hint
+                if dialogue.number == 9:
+                    # Нажатие на карточку: второй фильм последней подборки.
+                    shown = data.last_shown.get(DEFAULT_USER_ID, [])
+                    hint = shown[1] if len(shown) > 1 else None
                 response = await orchestrator.handle_user_turn(
-                    DEFAULT_USER_ID, message, movie_id=dialogue.movie_hint
+                    DEFAULT_USER_ID, message, movie_id=hint
                 )
         assert response is not None
 
@@ -98,8 +105,14 @@ async def test_ts_ag_09_reference_pairs(
 
     with override_allow_model_requests(True):
         for pair in pairs:
-            message = "хочу что-нибудь на полтора часа" if pair.number == 1 else pair.message
-            response = await orchestrator.handle_user_turn(DEFAULT_USER_ID, message)
+            hint = None
+            if pair.number == 5:
+                # Пара 5 — нажатие на карточку: id из последней подборки.
+                shown = data.last_shown.get(DEFAULT_USER_ID, [])
+                hint = shown[0] if shown else None
+            response = await orchestrator.handle_user_turn(
+                DEFAULT_USER_ID, pair.message, movie_id=hint
+            )
             same_kind = pair.kind is None or response.type == pair.kind
             same_count = pair.movies is None or len(response.movies) == pair.movies
             kind_ok += int(same_kind)
