@@ -10,6 +10,7 @@ from cinematch.agents.agent import (
     MINUTES_UNKNOWN,
     PENDING_NONE,
     PROFILE_EMPTY,
+    TurnHints,
     format_profile,
     format_today,
     merge_context,
@@ -89,7 +90,7 @@ async def test_second_turn_with_history_keeps_system_prompt(prompts: PromptLibra
         city="Москва",
         today="28 ноября 2026",
         history=history,
-        movie_id=2,
+        hints=TurnHints(movie_id=2),
     )
 
     prompt = "\n".join(_prompt_texts(script.seen[-1]))

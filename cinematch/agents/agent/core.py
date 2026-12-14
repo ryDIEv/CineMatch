@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from datetime import date
 from typing import Any
 
 from pydantic_ai import Agent
@@ -25,15 +24,8 @@ from cinematch.overall.contracts import (
 from cinematch.overall.errors import ErrorCode, ServiceError, ToolError
 
 from .checks import checked
-from .prompt import (
-    CITY_UNKNOWN,
-    MINUTES_UNKNOWN,
-    PENDING_NONE,
-    QUESTIONS_BEFORE_PICK,
-    format_profile,
-    format_today,
-    merge_context,
-)
+from .prompt import merge_context
+from .prompt_parts import PromptPartsMixin
 from .result import (
     SCHEMA_REASON,
     AgentTurn,
@@ -41,62 +33,16 @@ from .result import (
     empty_output,
     safe_progress,
 )
+from .turn_state import TurnHints
 
 
-class CineMatchAgent:
+class CineMatchAgent(PromptPartsMixin):
     """Агент CineMatch: промпт из файла, инструменты реестра, один повтор."""
 
     def __init__(self, models: LlmModels, prompts: PromptLibrary, data: Any) -> None:
         self.models = models
         self.prompts = prompts
         self.data = data
-
-    # --- Промпт -----------------------------------------------------------
-
-    def system_prompt(
-        self,
-        *,
-        today: str,
-        city: str,
-        questions_left: int,
-        context: EveningContext,
-        profile: PreferenceProfile | None,
-        pending_feedback: str = PENDING_NONE,
-    ) -> str:
-        """Собрать `system_agent.md` по таблице плейсхолдеров 125 §2."""
-        minutes = (
-            str(context.available_minutes)
-            if context.available_minutes is not None
-            else MINUTES_UNKNOWN
-        )
-        return self.prompts.render(
-            "system_agent.md",
-            today=today,
-            city=city or CITY_UNKNOWN,
-            genres=", ".join(self.data.get_genres()),
-            questions_left=questions_left,
-            available_minutes=minutes,
-            pending_feedback=pending_feedback,
-            profile=format_profile(profile),
-        )
-
-    @staticmethod
-    def context_block(context: EveningContext) -> str:
-        """Накопленный контекст вечера отдельной частью системного сообщения.
-
-        Плейсхолдера для контекста в таблице 125 нет, а 146 §6, п. 1 требует
-        передать агенту накопленный `context`; блок повторяет данные сессии и
-        не содержит собственных указаний. Настроение из этого блока пришло из
-        прошлых сообщений: автоматические ограничения по нему не действуют,
-        пока оно не названо в текущем (ADR-051).
-        """
-        summary = f"Что уже известно о вечере: {context_summary(context)}."
-        if context.mood is not None:
-            summary += (
-                " Настроение здесь из прошлых сообщений: таблицу настроений"
-                " по нему не применяй, пока оно не названо в текущем."
-            )
-        return summary
 
     # --- extract_context --------------------------------------------------
 
@@ -183,32 +129,16 @@ class CineMatchAgent:
         profile: PreferenceProfile | None,
         today: str | None = None,
         city: str | None = None,
-        questions_left: int | None = None,
-        pending_feedback: str = PENDING_NONE,
-        movie_id: int | None = None,
+        hints: TurnHints | None = None,
     ) -> Agent[ToolRegistry, AgentOutput]:
         """Собрать агента хода: промпт, инструменты и тип ответа."""
-        context = state.context or EveningContext()
-        left = (
-            questions_left
-            if questions_left is not None
-            else max(QUESTIONS_BEFORE_PICK - state.clarifications_asked, 0)
+        parts = self.prompt_parts(
+            state=state,
+            profile=profile,
+            today=today,
+            city=city,
+            hints=hints or TurnHints(),
         )
-        parts = [
-            self.system_prompt(
-                today=today or format_today(date.today()),
-                city=city or CITY_UNKNOWN,
-                questions_left=left,
-                context=context,
-                profile=profile,
-                pending_feedback=pending_feedback,
-            )
-        ]
-        if state.context is not None:
-            parts.append(self.context_block(context))
-        if movie_id is not None:
-            # Подсказка при нажатии на карточку: реакцию выбирает модель (130 §1).
-            parts.append(f"Человек нажал карточку фильма с movie_id={movie_id}.")
 
         return Agent(
             output_type=AgentOutput,
@@ -235,9 +165,7 @@ class CineMatchAgent:
         history: list[ModelMessage] | None = None,
         today: str | None = None,
         city: str | None = None,
-        questions_left: int | None = None,
-        pending_feedback: str = PENDING_NONE,
-        movie_id: int | None = None,
+        hints: TurnHints | None = None,
         on_progress: Callable[[str, str], None] | None = None,
     ) -> AgentTurn:
         """Провести один ход диалога и вернуть ответ, трассу и контекст."""
@@ -248,9 +176,7 @@ class CineMatchAgent:
             on_progress=on_progress,
             today=today,
             city=city,
-            questions_left=questions_left,
-            pending_feedback=pending_feedback,
-            movie_id=movie_id,
+            hints=hints,
         )
 
         output, messages, reason = await self._first_attempt(agent, registry, message, history)
@@ -282,9 +208,7 @@ class CineMatchAgent:
         on_progress: Callable[[str, str], None] | None,
         today: str | None,
         city: str | None,
-        questions_left: int | None,
-        pending_feedback: str,
-        movie_id: int | None,
+        hints: TurnHints | None = None,
     ) -> tuple[ToolRegistry, Agent[ToolRegistry, AgentOutput]]:
         """Реестр инструментов и агент одного хода."""
         registry = ToolRegistry(
@@ -300,9 +224,7 @@ class CineMatchAgent:
             profile=profile,
             today=today,
             city=city,
-            questions_left=questions_left,
-            pending_feedback=pending_feedback,
-            movie_id=movie_id,
+            hints=hints,
         )
         return registry, agent
 

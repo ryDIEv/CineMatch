@@ -108,6 +108,20 @@ def glue_movies(
     return movies
 
 
+def last_shown_block(cards: list[MovieCard]) -> str:
+    """Последняя подборка для промпта: порядок карточек, название, год, `movie_id` — 146 §6, п. 1.
+
+    Без этого блока модель не знает, что было на экране: в истории сессии лежат
+    только тексты, а `movie_ids` прошлой подборки не сохраняются. Из-за этого
+    «второй», «этот фильм» и нажатие на карточку не разрешались.
+    """
+    items = "; ".join(
+        f"{index}) {card.title} ({card.year}), movie_id={card.movie_id}"
+        for index, card in enumerate(cards, start=1)
+    )
+    return f"Последняя подборка, порядок карточек как на экране: {items}."
+
+
 def append_shown(shown: list[int], movie_ids: list[int]) -> list[int]:
     """Дописать показанные фильмы без повторов; старые вытесняются — 120 §3, п. 4."""
     result = list(shown)

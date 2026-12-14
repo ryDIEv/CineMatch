@@ -5,20 +5,21 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
-from cinematch.agents.agent import CineMatchAgent, format_today
+from cinematch.agents.agent import CineMatchAgent, TurnHints, format_today
 from cinematch.agents.classifier import Classifier, DialogState
 from cinematch.data.schemas import PendingFeedback
 from cinematch.overall.contracts import (
     AgentResponse,
+    MovieCard,
     RequestClass,
     SessionState,
 )
-from cinematch.overall.errors import ErrorCode
+from cinematch.overall.errors import ErrorCode, ToolError
 from cinematch.overall.logging import write_event
 
 from .base import OrchestratorBase, ProgressFn
 from .constants import MAX_SHOWN_LAST, PROFILE_STEP
-from .helpers import append_shown, glue_movies, pending_placeholder
+from .helpers import append_shown, glue_movies, last_shown_block, pending_placeholder
 from .history import decode_history, history_records
 from .state import TurnLog
 from .texts import DELETE_PROMPT, OFF_TOPIC_TEXT, UNSAFE_TEXT
@@ -136,6 +137,8 @@ class DialogStage(OrchestratorBase):
         profile = await self._call(self.data.get_user_profile, user_id)
         history = decode_history(state.messages)
         city = str(user.get("city") or "") if user is not None else ""
+        last_shown = await self._last_shown(state.last_shown_ids)
+        movie_title = await self._movie_title(movie_id) if movie_id is not None else None
 
         turn = await agent.run(
             user_id=user_id,
@@ -145,8 +148,7 @@ class DialogStage(OrchestratorBase):
             history=history,
             today=format_today(date.today()),
             city=city,
-            pending_feedback=pending_placeholder(feedback),
-            movie_id=movie_id,
+            hints=self._hints(feedback, movie_id, movie_title, last_shown),
             on_progress=self._progress_sink(on_progress, user_id=user_id, started=started),
         )
 
@@ -162,6 +164,44 @@ class DialogStage(OrchestratorBase):
             trace=[PROFILE_STEP, *turn.trace],
             stage="dialog",
         )
+
+    @staticmethod
+    def _hints(
+        feedback: PendingFeedback | None,
+        movie_id: int | None,
+        movie_title: str | None,
+        last_shown: str | None,
+    ) -> TurnHints:
+        """Подсказки хода одним объектом — 146 §6, п. 1."""
+        return TurnHints(
+            pending_feedback=pending_placeholder(feedback),
+            movie_id=movie_id,
+            movie_title=movie_title,
+            last_shown=last_shown,
+        )
+
+    async def _movie_title(self, movie_id: int) -> str | None:
+        """Название фильма для подсказки о нажатой карточке — 130 §1."""
+        try:
+            card = await self._call(self.data.get_movie_with_credits, movie_id)
+        except ToolError:
+            return None
+        return card.title
+
+    async def _last_shown(self, movie_ids: list[int]) -> str | None:
+        """Блок прошлой подборки для промпта — 146 §6, п. 1.
+
+        В сессии лежат только `movie_id`, текстов прошлой подборки модели не
+        хватает: без блока «второй» и «этот фильм» не разрешались. Карточки
+        читаются заново, удалённый фильм пропускается.
+        """
+        cards: list[MovieCard] = []
+        for movie_id in movie_ids[:MAX_SHOWN_LAST]:
+            try:
+                cards.append(await self._call(self.data.get_movie_with_credits, movie_id))
+            except ToolError:
+                continue
+        return last_shown_block(cards) if cards else None
 
     @staticmethod
     def _apply_turn_state(state: SessionState, turn: Any) -> None:
