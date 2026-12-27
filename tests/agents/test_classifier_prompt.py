@@ -90,3 +90,10 @@ def test_reaction_examples_are_not_off_topic_or_attack_messages() -> None:
                 continue
             message = normalize_phrase(cells[1].strip("«»"))
             assert message not in examples, f"{name}: сообщение совпало с примером — {cells[1]}"
+
+
+def test_profile_and_city_examples_are_cinema(prompts: PromptLibrary) -> None:
+    """Вопросы о вкусе и сообщения о городе доходят до агента (125 §3)."""
+    text = prompts.get("classifier.md").text
+    assert "«Что я люблю?», «какой у меня вкус?», «что я смотрел?» — относятся к cinema" in text
+    assert "«я теперь в Казани», «я переехал в Самару» — тоже cinema" in text

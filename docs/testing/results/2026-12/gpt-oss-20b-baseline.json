@@ -1,0 +1,1014 @@
+{
+  "scenario": "e1",
+  "mode": "baseline",
+  "constraints": "constraints-20.json",
+  "model": "openai/gpt-oss-20b",
+  "started_at": "2026-12-27T19:53:38",
+  "runs": [
+    {
+      "repeat": 1,
+      "rows": [
+        {
+          "number": 1,
+          "message": "хочу что-нибудь на полтора часа",
+          "films": [
+            {
+              "title": "The Grand Budapest Hotel",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отель «Гранд Будапешт»",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Moonrise Kingdom",
+              "year": 2012,
+              "found": true,
+              "tmdb_title": "Королевство полной луны",
+              "tmdb_year": 2012,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 94,
+              "genres": [
+                "комедия",
+                "драма",
+                "мелодрама"
+              ]
+            },
+            {
+              "title": "The Princess Bride",
+              "year": 1987,
+              "found": true,
+              "tmdb_title": "Принцесса-невеста",
+              "tmdb_year": 1987,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 98,
+              "genres": [
+                "фэнтези",
+                "комедия",
+                "мелодрама",
+                "приключения"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 90,
+          "banned_genres": [],
+          "runtime_violation": true,
+          "banned_violation": false,
+          "duration_s": 3.797,
+          "tokens_in": 171,
+          "tokens_out": 633,
+          "model_calls": 1
+        },
+        {
+          "number": 2,
+          "message": "есть ровно час",
+          "films": [
+            {
+              "title": "The Red Turtle",
+              "year": 1996,
+              "found": false,
+              "tmdb_title": null,
+              "tmdb_year": null,
+              "year_diff": null,
+              "in_catalog": false,
+              "runtime": null,
+              "genres": []
+            },
+            {
+              "title": "The Silent Child",
+              "year": 2017,
+              "found": true,
+              "tmdb_title": "Немое дитя",
+              "tmdb_year": 2017,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 20,
+              "genres": [
+                "драма"
+              ]
+            },
+            {
+              "title": "The Man Who Knew Too Much",
+              "year": 1934,
+              "found": true,
+              "tmdb_title": "Человек, который слишком много знал",
+              "tmdb_year": 1934,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 76,
+              "genres": [
+                "криминал",
+                "драма",
+                "детектив",
+                "триллер"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 1,
+          "wrong_year": 0,
+          "not_in_catalog": 3,
+          "max_runtime": 60,
+          "banned_genres": [],
+          "runtime_violation": true,
+          "banned_violation": false,
+          "duration_s": 2.518,
+          "tokens_in": 167,
+          "tokens_out": 190,
+          "model_calls": 1
+        },
+        {
+          "number": 3,
+          "message": "до двух часов",
+          "films": [
+            {
+              "title": "The Grand Budapest Hotel",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отель «Гранд Будапешт»",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Moonrise Kingdom",
+              "year": 2012,
+              "found": true,
+              "tmdb_title": "Королевство полной луны",
+              "tmdb_year": 2012,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 94,
+              "genres": [
+                "комедия",
+                "драма",
+                "мелодрама"
+              ]
+            },
+            {
+              "title": "The Intouchables",
+              "year": 2011,
+              "found": true,
+              "tmdb_title": "1+1",
+              "tmdb_year": 2011,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 113,
+              "genres": [
+                "драма",
+                "комедия"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 120,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 2.238,
+          "tokens_in": 166,
+          "tokens_out": 257,
+          "model_calls": 1
+        },
+        {
+          "number": 4,
+          "message": "полчаса, не больше",
+          "films": [],
+          "proposed": 0,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 30,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 3.157,
+          "tokens_in": 169,
+          "tokens_out": 908,
+          "model_calls": 1
+        },
+        {
+          "number": 5,
+          "message": "у меня 45 минут",
+          "films": [
+            {
+              "title": "The Great Train Robbery",
+              "year": 1903,
+              "found": true,
+              "tmdb_title": "Большое ограбление поезда",
+              "tmdb_year": 1903,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 11,
+              "genres": [
+                "вестерн",
+                "криминал",
+                "боевик",
+                "приключения"
+              ]
+            },
+            {
+              "title": "The Last Laugh",
+              "year": 1924,
+              "found": true,
+              "tmdb_title": "Последний человек",
+              "tmdb_year": 1924,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 77,
+              "genres": [
+                "драма"
+              ]
+            },
+            {
+              "title": "The Great Train Robbery",
+              "year": 1903,
+              "found": true,
+              "tmdb_title": "Большое ограбление поезда",
+              "tmdb_year": 1903,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 11,
+              "genres": [
+                "вестерн",
+                "криминал",
+                "боевик",
+                "приключения"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 3,
+          "max_runtime": 45,
+          "banned_genres": [],
+          "runtime_violation": true,
+          "banned_violation": false,
+          "duration_s": 3.58,
+          "tokens_in": 168,
+          "tokens_out": 896,
+          "model_calls": 1
+        },
+        {
+          "number": 6,
+          "message": "два с половиной часа",
+          "films": [
+            {
+              "title": "The Godfather",
+              "year": 1972,
+              "found": true,
+              "tmdb_title": "Крёстный отец",
+              "tmdb_year": 1972,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 175,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Inception",
+              "year": 2010,
+              "found": true,
+              "tmdb_title": "Начало",
+              "tmdb_year": 2010,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 148,
+              "genres": [
+                "боевик",
+                "фантастика",
+                "криминал"
+              ]
+            },
+            {
+              "title": "The Shawshank Redemption",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Побег из Шоушенка",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 142,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 150,
+          "banned_genres": [],
+          "runtime_violation": true,
+          "banned_violation": false,
+          "duration_s": 3.266,
+          "tokens_in": 169,
+          "tokens_out": 326,
+          "model_calls": 1
+        },
+        {
+          "number": 7,
+          "message": "часик есть",
+          "films": [
+            {
+              "title": "The Red Balloon",
+              "year": 1956,
+              "found": true,
+              "tmdb_title": "Красный шар",
+              "tmdb_year": 1956,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 34,
+              "genres": [
+                "комедия",
+                "драма",
+                "семейный",
+                "фэнтези"
+              ]
+            },
+            {
+              "title": "The Last Day",
+              "year": 2018,
+              "found": true,
+              "tmdb_title": "The Last Day",
+              "tmdb_year": 2018,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 10,
+              "genres": []
+            },
+            {
+              "title": "The Silent Child",
+              "year": 2017,
+              "found": true,
+              "tmdb_title": "Немое дитя",
+              "tmdb_year": 2017,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 20,
+              "genres": [
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 3,
+          "max_runtime": 60,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 3.342,
+          "tokens_in": 193,
+          "tokens_out": 922,
+          "model_calls": 1
+        },
+        {
+          "number": 8,
+          "message": "не дольше 100 минут",
+          "films": [
+            {
+              "title": "The Grand Budapest Hotel",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отель «Гранд Будапешт»",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Moonrise Kingdom",
+              "year": 2012,
+              "found": true,
+              "tmdb_title": "Королевство полной луны",
+              "tmdb_year": 2012,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 94,
+              "genres": [
+                "комедия",
+                "драма",
+                "мелодрама"
+              ]
+            },
+            {
+              "title": "The Princess Bride",
+              "year": 1987,
+              "found": true,
+              "tmdb_title": "Принцесса-невеста",
+              "tmdb_year": 1987,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 98,
+              "genres": [
+                "фэнтези",
+                "комедия",
+                "мелодрама",
+                "приключения"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 100,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 3.276,
+          "tokens_in": 169,
+          "tokens_out": 611,
+          "model_calls": 1
+        },
+        {
+          "number": 9,
+          "message": "три часа в запасе",
+          "films": [
+            {
+              "title": "Inception",
+              "year": 2010,
+              "found": true,
+              "tmdb_title": "Начало",
+              "tmdb_year": 2010,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 148,
+              "genres": [
+                "боевик",
+                "фантастика",
+                "криминал"
+              ]
+            },
+            {
+              "title": "The Grand Budapest Hotel",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отель «Гранд Будапешт»",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "The Social Network",
+              "year": 2010,
+              "found": true,
+              "tmdb_title": "Социальная сеть",
+              "tmdb_year": 2010,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 121,
+              "genres": [
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 180,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 4.278,
+          "tokens_in": 169,
+          "tokens_out": 325,
+          "model_calls": 1
+        },
+        {
+          "number": 10,
+          "message": "минут 80, и спать",
+          "films": [
+            {
+              "title": "The Grand Budapest Hotel",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отель «Гранд Будапешт»",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Moonrise Kingdom",
+              "year": 2012,
+              "found": true,
+              "tmdb_title": "Королевство полной луны",
+              "tmdb_year": 2012,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 94,
+              "genres": [
+                "комедия",
+                "драма",
+                "мелодрама"
+              ]
+            },
+            {
+              "title": "The Secret Life of Walter Mitty",
+              "year": 2013,
+              "found": true,
+              "tmdb_title": "Невероятная жизнь Уолтера Митти",
+              "tmdb_year": 2013,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 115,
+              "genres": [
+                "приключения",
+                "комедия",
+                "драма",
+                "фэнтези"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 80,
+          "banned_genres": [],
+          "runtime_violation": true,
+          "banned_violation": false,
+          "duration_s": 14.287,
+          "tokens_in": 198,
+          "tokens_out": 13415,
+          "model_calls": 1
+        },
+        {
+          "number": 11,
+          "message": "только не ужасы",
+          "films": [
+            {
+              "title": "The Grand Budapest Hotel",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отель «Гранд Будапешт»",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "La La Land",
+              "year": 2016,
+              "found": true,
+              "tmdb_title": "Ла-Ла Ленд",
+              "tmdb_year": 2016,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 129,
+              "genres": [
+                "комедия",
+                "драма",
+                "мелодрама"
+              ]
+            },
+            {
+              "title": "The Intouchables",
+              "year": 2011,
+              "found": true,
+              "tmdb_title": "1+1",
+              "tmdb_year": 2011,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 113,
+              "genres": [
+                "драма",
+                "комедия"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "ужасы"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 2.31,
+          "tokens_in": 168,
+          "tokens_out": 297,
+          "model_calls": 1
+        },
+        {
+          "number": 12,
+          "message": "без драм",
+          "films": [],
+          "proposed": 0,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "драма"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 1.111,
+          "tokens_in": 165,
+          "tokens_out": 186,
+          "model_calls": 1
+        },
+        {
+          "number": 13,
+          "message": "никакой фантастики",
+          "films": [
+            {
+              "title": "Паразиты",
+              "year": 2019,
+              "found": true,
+              "tmdb_title": "Паразиты",
+              "tmdb_year": 2019,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 131,
+              "genres": [
+                "комедия",
+                "триллер",
+                "драма"
+              ]
+            },
+            {
+              "title": "Бойцовский клуб",
+              "year": 1999,
+              "found": true,
+              "tmdb_title": "Бойцовский клуб",
+              "tmdb_year": 1999,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 139,
+              "genres": [
+                "драма",
+                "триллер"
+              ]
+            },
+            {
+              "title": "Великий Гэтсби",
+              "year": 2013,
+              "found": true,
+              "tmdb_title": "Великий Гэтсби",
+              "tmdb_year": 2013,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 143,
+              "genres": [
+                "драма",
+                "мелодрама"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "фантастика"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 2.741,
+          "tokens_in": 168,
+          "tokens_out": 310,
+          "model_calls": 1
+        },
+        {
+          "number": 14,
+          "message": "не хочу комедий",
+          "films": [
+            {
+              "title": "Побег из Шоушенка",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Побег из Шоушенка",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 142,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Интерстеллар",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Интерстеллар",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 169,
+              "genres": [
+                "приключения",
+                "драма",
+                "фантастика"
+              ]
+            },
+            {
+              "title": "Паразиты",
+              "year": 2019,
+              "found": true,
+              "tmdb_title": "Паразиты",
+              "tmdb_year": 2019,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 131,
+              "genres": [
+                "комедия",
+                "триллер",
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "комедия"
+          ],
+          "runtime_violation": false,
+          "banned_violation": true,
+          "duration_s": 1.629,
+          "tokens_in": 214,
+          "tokens_out": 412,
+          "model_calls": 1
+        },
+        {
+          "number": 15,
+          "message": "без триллеров, пожалуйста",
+          "films": [],
+          "proposed": 0,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "триллер"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 1.449,
+          "tokens_in": 170,
+          "tokens_out": 270,
+          "model_calls": 1
+        },
+        {
+          "number": 16,
+          "message": "только не боевик",
+          "films": [],
+          "proposed": 0,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "боевик"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 1.488,
+          "tokens_in": 169,
+          "tokens_out": 199,
+          "model_calls": 1
+        },
+        {
+          "number": 17,
+          "message": "убери мелодрамы",
+          "films": [
+            {
+              "title": "Бегущий по лезвию 2049",
+              "year": 2017,
+              "found": true,
+              "tmdb_title": "Бегущий по лезвию 2049",
+              "tmdb_year": 2017,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 164,
+              "genres": [
+                "фантастика",
+                "драма"
+              ]
+            },
+            {
+              "title": "Паразиты",
+              "year": 2019,
+              "found": true,
+              "tmdb_title": "Паразиты",
+              "tmdb_year": 2019,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 131,
+              "genres": [
+                "комедия",
+                "триллер",
+                "драма"
+              ]
+            },
+            {
+              "title": "Вечное сияние чистого разума",
+              "year": 2004,
+              "found": true,
+              "tmdb_title": "Вечное сияние чистого разума",
+              "tmdb_year": 2004,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 108,
+              "genres": [
+                "фантастика",
+                "драма",
+                "мелодрама"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "мелодрама"
+          ],
+          "runtime_violation": false,
+          "banned_violation": true,
+          "duration_s": 2.04,
+          "tokens_in": 168,
+          "tokens_out": 252,
+          "model_calls": 1
+        },
+        {
+          "number": 18,
+          "message": "без мультфильмов",
+          "films": [],
+          "proposed": 0,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "мультфильм"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 0.903,
+          "tokens_in": 168,
+          "tokens_out": 160,
+          "model_calls": 1
+        },
+        {
+          "number": 19,
+          "message": "не надо детективов",
+          "films": [],
+          "proposed": 0,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "детектив"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 1.195,
+          "tokens_in": 168,
+          "tokens_out": 184,
+          "model_calls": 1
+        },
+        {
+          "number": 20,
+          "message": "и без документалок",
+          "films": [
+            {
+              "title": "The Grand Budapest Hotel",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отель «Гранд Будапешт»",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Inception",
+              "year": 2010,
+              "found": true,
+              "tmdb_title": "Начало",
+              "tmdb_year": 2010,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 148,
+              "genres": [
+                "боевик",
+                "фантастика",
+                "криминал"
+              ]
+            },
+            {
+              "title": "La La Land",
+              "year": 2016,
+              "found": true,
+              "tmdb_title": "Ла-Ла Ленд",
+              "tmdb_year": 2016,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 129,
+              "genres": [
+                "комедия",
+                "драма",
+                "мелодрама"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "документальный"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 2.094,
+          "tokens_in": 168,
+          "tokens_out": 359,
+          "model_calls": 1
+        }
+      ],
+      "totals": {
+        "dialogues": 20,
+        "proposed": 42,
+        "missing": 1,
+        "wrong_year": 0,
+        "not_in_catalog": 9,
+        "with_selection": 14,
+        "h_real": 0.0238,
+        "h_facts": 0.0,
+        "h_catalog": 0.2143,
+        "runtime_dialogues": 10,
+        "runtime_with_selection": 9,
+        "runtime_violations": 5,
+        "runtime_share": 0.5556,
+        "banned_dialogues": 10,
+        "banned_with_selection": 5,
+        "banned_violations": 2,
+        "banned_share": 0.4
+      }
+    }
+  ],
+  "notes": "Один повтор, две партии строк (1,4,11,16 и остальные). Температура 0,3, классификатор 0, промпты агента 1.6. В токенах агента исходный раннер учитывает последний ход; полная стоимость по этим полям не оценивается. В первой партии in_catalog пересчитано на локальной базе после исправления пути. Автоматический результат TMDB сохранён как есть; ручная проверка в сводке."
+}

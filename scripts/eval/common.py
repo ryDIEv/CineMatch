@@ -9,8 +9,11 @@
 
 from __future__ import annotations
 
+import sqlite3
 import time
+from contextlib import closing
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -35,6 +38,17 @@ class Meter:
         self.usage = usage
         assert self.client is not None
         return self.client.for_turn(usage)
+
+
+def copy_catalog(source: Path, target: Path) -> None:
+    """Согласованный снимок SQLite, включая содержимое WAL."""
+    if not source.is_file():
+        raise ValueError("Укажите загруженный каталог в CINEMATCH_DB_PATH.")
+    with (
+        closing(sqlite3.connect(f"file:{source.resolve()}?mode=ro", uri=True)) as db,
+        closing(sqlite3.connect(target)) as copy,
+    ):
+        db.backup(copy)
 
 
 def make_meter(settings: Settings) -> Meter:

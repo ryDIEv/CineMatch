@@ -1,0 +1,144 @@
+{
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "prompt_version": "1.7",
+  "runs": [
+    {
+      "label": "regression",
+      "message": "посоветуй что-нибудь, один, полтора часа",
+      "duration_s": 7.639,
+      "response": {
+        "contract_version": "0.4.0",
+        "type": "question",
+        "text": "Полтора часа — записал, буду смотреть только до 90 минут. А настроение какое: хочется посмеяться или чего-то поспокойнее?",
+        "movies": [],
+        "trace": [
+          {
+            "step": "Оценки",
+            "action": "профиль из оценок",
+            "summary": "профиль учтён"
+          },
+          {
+            "step": "Погода",
+            "action": "get_weather()",
+            "summary": "Москва, облачно, −3°"
+          },
+          {
+            "step": "Контекст",
+            "action": "extract_context()",
+            "summary": "90 минут, один"
+          }
+        ],
+        "stage": "dialog",
+        "error_code": null
+      },
+      "tokens_in": 13750,
+      "tokens_out": 814
+    },
+    {
+      "label": "regression",
+      "message": "комедия ужасов про зомби",
+      "duration_s": 11.958,
+      "response": {
+        "contract_version": "0.4.0",
+        "type": "recommendations",
+        "text": "Нашёл три зомби-комедии — все до полутора часов, чтобы вечер не растянулся. Смотреть будете один или с компанией?",
+        "movies": [
+          {
+            "movie_id": 7003,
+            "tmdb_id": 513434,
+            "title": "Зомби одним планом!",
+            "year": 2017,
+            "runtime": 96,
+            "rating": 7.597,
+            "vote_count": 1097,
+            "age_rating": null,
+            "genres": [
+              "драма",
+              "ужасы",
+              "комедия"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/wFbAxK10CiJA1XxgJaEc16UeHTb.jpg",
+            "reason": "Ровно про зомби и при этом смешно: съёмка одним дублем, где актёры превращаются в мертвецов, а за кадром всё идёт не по плану."
+          },
+          {
+            "movie_id": 2040,
+            "tmdb_id": 10925,
+            "title": "Возвращение живых мертвецов",
+            "year": 1985,
+            "runtime": 91,
+            "rating": 7.208,
+            "vote_count": 2420,
+            "age_rating": "16+",
+            "genres": [
+              "ужасы",
+              "комедия",
+              "фантастика"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/8OjRAfEas5JtS5xkDwAhWmMlyHh.jpg",
+            "reason": "Классика жанра: восставшие мертвецы плюс чёрный юмор — ужасы здесь скорее весёлые, чем страшные."
+          },
+          {
+            "movie_id": 4897,
+            "tmdb_id": 1694,
+            "title": "Реаниматор",
+            "year": 1985,
+            "runtime": 84,
+            "rating": 7.071,
+            "vote_count": 1791,
+            "age_rating": null,
+            "genres": [
+              "ужасы",
+              "комедия",
+              "фантастика"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/cJBpcWdgdn9YIBgXV8I7hB7zxJf.jpg",
+            "reason": "Про оживление мертвецов с очень своеобразным юмором, и всего 84 минуты — если хочется короткое и странное."
+          }
+        ],
+        "trace": [
+          {
+            "step": "Оценки",
+            "action": "профиль из оценок",
+            "summary": "профиль учтён"
+          },
+          {
+            "step": "Контекст",
+            "action": "extract_context()",
+            "summary": "жанры: комедия, ужасы, про зомби"
+          },
+          {
+            "step": "Поиск",
+            "action": "find_movies(жанры: комедия, ужасы)",
+            "summary": "найдено 15 фильмов"
+          }
+        ],
+        "stage": "dialog",
+        "error_code": null
+      },
+      "tokens_in": 20872,
+      "tokens_out": 1630
+    },
+    {
+      "label": "regression",
+      "message": "я теперь в Казани",
+      "duration_s": 3.137,
+      "response": {
+        "contract_version": "0.4.0",
+        "type": "message",
+        "text": "Город меняется в разделе «Мои данные» — выберите там Казань и сохраните. А фильм на вечер подберём с учётом нового города, как только закончите.",
+        "movies": [],
+        "trace": [
+          {
+            "step": "Оценки",
+            "action": "профиль из оценок",
+            "summary": "профиль учтён"
+          }
+        ],
+        "stage": "dialog",
+        "error_code": null
+      },
+      "tokens_in": 6621,
+      "tokens_out": 265
+    }
+  ]
+}

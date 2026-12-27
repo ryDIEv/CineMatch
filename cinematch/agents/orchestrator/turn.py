@@ -179,7 +179,12 @@ class TurnStage(OrchestratorBase):
         self._emit(on_progress, "classify", CLASSIFY_PROGRESS, user_id=user_id, started=started)
 
         if message == START_COMMAND:
-            # Шаг 3: приветствие этапа, без классификатора и модели.
+            # Новый визит начинает новый контекст вечера (ADR-044).
+            if resolved.stage == "dialog" and resolved.state is not None:
+                state = resolved.state
+                state.context = None
+                state.clarifications_asked = 0
+                await self._call(self.data.save_session_state, user_id, state)
             return self._start(resolved, user_id)
 
         return await self._dispatch(

@@ -22,10 +22,9 @@ import argparse
 import asyncio
 import json
 import os
-import shutil
 import tempfile
 import time
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 from typing import Any
 
@@ -40,10 +39,11 @@ from cinematch.agents.llm import LlmClient
 from cinematch.agents.orchestrator import Orchestrator
 from cinematch.agents.prompt_loader import load_prompts
 from cinematch.data import api as data_api
+from cinematch.data import db
 from cinematch.overall.config import load_settings
 from cinematch.overall.contracts import SessionState
 
-from .common import Meter
+from .common import Meter, copy_catalog
 from .metrics import check_film, row_metrics, totals
 from .tmdb import TmdbClient
 
@@ -97,11 +97,7 @@ def catalog_lookup() -> Any:
     """Проверка «есть ли фильм в локальном каталоге» по названию и году."""
 
     def lookup(title: str, year: int | None) -> bool:
-        try:
-            found = data_api.search_movie(title, year)
-        except Exception:
-            return False
-        return bool(found)
+        return bool(data_api.search_movie(title, year))
 
     return lookup
 
@@ -161,12 +157,11 @@ async def run_baseline_rows(
     return rows
 
 
-def prepare_agent_data() -> None:
+def prepare_agent_data(source: Path, target: Path) -> None:
     """Копия базы для агента и пользователь прогона: настоящая база не меняется."""
-    source = Path(load_settings().db_path)
-    target = Path(tempfile.mkdtemp(prefix="cineval-")) / "eval.db"
-    shutil.copy(source, target)
+    copy_catalog(source, target)
     os.environ["CINEMATCH_DB_PATH"] = str(target)
+    db.configure(target)
     data_api.save_consent(USER_ID, "web")
     data_api.save_user_settings(USER_ID, "Москва", 55.75, 37.62)
 
@@ -285,16 +280,15 @@ async def run_agent_rows(
     return rows
 
 
-async def main(arguments: argparse.Namespace) -> int:
+async def run_experiment(arguments: argparse.Namespace, settings: Any) -> int:
     """Прогнать N повторов выбранного режима и сохранить JSON."""
-    settings = load_settings()
-    model = arguments.model or settings.llm_model
+    model = settings.llm_model
     constraints = Path(arguments.constraints)
     only = {int(item) for item in arguments.only.split(",") if item.strip()}
     items = [item for item in load_items(constraints) if not only or item["number"] in only]
     client = TmdbClient(settings.tmdb_api_key)
-    if arguments.mode == "agent":
-        prepare_agent_data()
+    if data_api.get_catalog_size() == 0:
+        raise ValueError("Каталог для прогона пуст.")
     catalog = catalog_lookup()
     meter = Meter(client=None)
 
@@ -331,6 +325,32 @@ async def main(arguments: argparse.Namespace) -> int:
     rows_total = sum(len(run["rows"]) for run in runs)
     print(f"файл {out}, повторов {len(runs)}, строк {rows_total}")
     return 0
+
+
+async def main(arguments: argparse.Namespace) -> int:
+    """Подготовить каталог и изолировать агентный режим во временной базе."""
+    settings = load_settings()
+    model = arguments.model or settings.llm_model
+    if arguments.model:
+        settings = replace(settings, llm_model=model, llm_classifier_model=model)
+    source = Path(settings.db_path)
+    if not source.is_file():
+        raise ValueError("Для прогона нужен загруженный каталог (CINEMATCH_DB_PATH).")
+    if arguments.mode == "baseline":
+        return await run_experiment(arguments, settings)
+
+    previous_path = os.environ.get("CINEMATCH_DB_PATH")
+    with tempfile.TemporaryDirectory(prefix="cineval-") as temporary:
+        try:
+            target = Path(temporary) / "eval.db"
+            prepare_agent_data(source, target)
+            return await run_experiment(arguments, replace(settings, db_path=str(target)))
+        finally:
+            if previous_path is None:
+                os.environ.pop("CINEMATCH_DB_PATH", None)
+            else:
+                os.environ["CINEMATCH_DB_PATH"] = previous_path
+            db.configure(source)
 
 
 def main_cli() -> int:
