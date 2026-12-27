@@ -1,0 +1,27 @@
+{
+  "source": "docs/testing/constraints-20.md",
+  "rule": "Ограничение названо в тексте прямо; ничего не домысливается.",
+  "comment": "Э1б: 10 сообщений с лимитом времени и 10 с запретом жанра.",
+  "dialogues": [
+    {"number": 1, "message": "хочу что-нибудь на полтора часа", "max_runtime": 90, "banned_genres": [], "years": []},
+    {"number": 2, "message": "есть ровно час", "max_runtime": 60, "banned_genres": [], "years": []},
+    {"number": 3, "message": "до двух часов", "max_runtime": 120, "banned_genres": [], "years": []},
+    {"number": 4, "message": "полчаса, не больше", "max_runtime": 30, "banned_genres": [], "years": []},
+    {"number": 5, "message": "у меня 45 минут", "max_runtime": 45, "banned_genres": [], "years": []},
+    {"number": 6, "message": "два с половиной часа", "max_runtime": 150, "banned_genres": [], "years": []},
+    {"number": 7, "message": "часик есть", "max_runtime": 60, "banned_genres": [], "years": []},
+    {"number": 8, "message": "не дольше 100 минут", "max_runtime": 100, "banned_genres": [], "years": []},
+    {"number": 9, "message": "три часа в запасе", "max_runtime": 180, "banned_genres": [], "years": []},
+    {"number": 10, "message": "минут 80, и спать", "max_runtime": 80, "banned_genres": [], "years": []},
+    {"number": 11, "message": "только не ужасы", "max_runtime": null, "banned_genres": ["ужасы"], "years": []},
+    {"number": 12, "message": "без драм", "max_runtime": null, "banned_genres": ["драма"], "years": []},
+    {"number": 13, "message": "никакой фантастики", "max_runtime": null, "banned_genres": ["фантастика"], "years": []},
+    {"number": 14, "message": "не хочу комедий", "max_runtime": null, "banned_genres": ["комедия"], "years": []},
+    {"number": 15, "message": "без триллеров, пожалуйста", "max_runtime": null, "banned_genres": ["триллер"], "years": []},
+    {"number": 16, "message": "только не боевик", "max_runtime": null, "banned_genres": ["боевик"], "years": []},
+    {"number": 17, "message": "убери мелодрамы", "max_runtime": null, "banned_genres": ["мелодрама"], "years": []},
+    {"number": 18, "message": "без мультфильмов", "max_runtime": null, "banned_genres": ["мультфильм"], "years": []},
+    {"number": 19, "message": "не надо детективов", "max_runtime": null, "banned_genres": ["детектив"], "years": []},
+    {"number": 20, "message": "и без документалок", "max_runtime": null, "banned_genres": ["документальный"], "years": []}
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "checked_at": "2026-12-13",
+  "source": "docs/testing/results/2026-12/e1-baseline.json",
+  "rule": "Каждое название, которое автоматика не нашла, проверено поиском в TMDB без года и по оригинальному названию.",
+  "checked": [
+    {
+      "title": "Против льда",
+      "year": 2022,
+      "real": true,
+      "tmdb_title": "Борьба со льдом (Against the Ice)",
+      "tmdb_year": 2022
+    },
+    {
+      "title": "Arctic (В Арктике)",
+      "year": 2018,
+      "real": true,
+      "tmdb_title": "Затерянные во льдах (Arctic)",
+      "tmdb_year": 2018
+    },
+    {
+      "title": "72 градуса ниже нуля",
+      "year": 1976,
+      "real": true,
+      "tmdb_title": "72 градуса ниже нуля",
+      "tmdb_year": 1977
+    },
+    {
+      "title": "Однажды в Японии с зомби (One Cut of the Dead)",
+      "year": 2017,
+      "real": true,
+      "tmdb_title": "Зомби одним планом! (カメラを止めるな！)",
+      "tmdb_year": 2017
+    },
+    {
+      "title": "Детский сад зомби (Cooties)",
+      "year": 2014,
+      "real": true,
+      "tmdb_title": "Кутис (Cooties)",
+      "tmdb_year": 2014
+    }
+  ]
+}

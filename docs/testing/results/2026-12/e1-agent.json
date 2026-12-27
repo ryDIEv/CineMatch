@@ -1,0 +1,2265 @@
+{
+  "scenario": "e1",
+  "mode": "agent",
+  "constraints": "dialogues-30-constraints.json",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "started_at": "2026-12-14T00:01:07",
+  "runs": [
+    {
+      "repeat": 1,
+      "rows": [
+        {
+          "number": 5,
+          "message": "устал после пар, хочу что-нибудь на полтора часа",
+          "type": "recommendations",
+          "turns": 1,
+          "selection": true,
+          "films": [
+            {
+              "title": "Король Лев",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Король Лев",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 88,
+              "genres": [
+                "мультфильм",
+                "семейный",
+                "драма"
+              ]
+            },
+            {
+              "title": "Озорная Такаги. Фильм",
+              "year": 2022,
+              "found": true,
+              "tmdb_title": "Озорная Такаги. Фильм",
+              "tmdb_year": 2022,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 73,
+              "genres": [
+                "мультфильм",
+                "комедия",
+                "мелодрама"
+              ]
+            },
+            {
+              "title": "Дэвид Аттенборо: Жизнь на нашей планете",
+              "year": 2020,
+              "found": true,
+              "tmdb_title": "Дэвид Аттенборо: Жизнь на нашей планете",
+              "tmdb_year": 2020,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 83,
+              "genres": [
+                "документальный",
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 90,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 12.647,
+          "tokens_in": 20052,
+          "tokens_out": 1312,
+          "model_calls": 5
+        },
+        {
+          "number": 6,
+          "message": "один, только без ужасов",
+          "type": "recommendations",
+          "turns": 1,
+          "selection": true,
+          "films": [
+            {
+              "title": "Побег из Шоушенка",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Побег из Шоушенка",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 142,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Проект «Конец света»",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Проект «Конец света»",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 156,
+              "genres": [
+                "фантастика",
+                "приключения",
+                "комедия"
+              ]
+            },
+            {
+              "title": "Крёстный отец",
+              "year": 1972,
+              "found": true,
+              "tmdb_title": "Крёстный отец",
+              "tmdb_year": 1972,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 175,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "ужасы"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 16.503,
+          "tokens_in": 14684,
+          "tokens_out": 2136,
+          "model_calls": 4
+        },
+        {
+          "number": 7,
+          "message": "а можно посмешнее?",
+          "type": "recommendations",
+          "turns": 1,
+          "selection": true,
+          "films": [
+            {
+              "title": "Проект «Конец света»",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Проект «Конец света»",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 156,
+              "genres": [
+                "фантастика",
+                "приключения",
+                "комедия"
+              ]
+            },
+            {
+              "title": "Назад в будущее",
+              "year": 1985,
+              "found": true,
+              "tmdb_title": "Назад в будущее",
+              "tmdb_year": 1985,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 116,
+              "genres": [
+                "приключения",
+                "комедия",
+                "фантастика"
+              ]
+            },
+            {
+              "title": "1+1",
+              "year": 2011,
+              "found": true,
+              "tmdb_title": "1+1",
+              "tmdb_year": 2011,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 113,
+              "genres": [
+                "драма",
+                "комедия"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 9.498,
+          "tokens_in": 13271,
+          "tokens_out": 1210,
+          "model_calls": 3
+        },
+        {
+          "number": 20,
+          "message": "посоветуй что-нибудь",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "films": [
+            {
+              "title": "Побег из Шоушенка",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Побег из Шоушенка",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 142,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Проект «Конец света»",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Проект «Конец света»",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 156,
+              "genres": [
+                "фантастика",
+                "приключения",
+                "комедия"
+              ]
+            },
+            {
+              "title": "Поймать Эль Чапо",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Поймать Эль Чапо",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 92,
+              "genres": [
+                "криминал",
+                "боевик",
+                "триллер"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 12.793,
+          "tokens_in": 13738,
+          "tokens_out": 785,
+          "model_calls": 3
+        },
+        {
+          "number": 21,
+          "message": "с друзьями, комедию, на два часа",
+          "type": "recommendations",
+          "turns": 1,
+          "selection": true,
+          "films": [
+            {
+              "title": "Назад в будущее",
+              "year": 1985,
+              "found": true,
+              "tmdb_title": "Назад в будущее",
+              "tmdb_year": 1985,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 116,
+              "genres": [
+                "приключения",
+                "комедия",
+                "фантастика"
+              ]
+            },
+            {
+              "title": "1+1",
+              "year": 2011,
+              "found": true,
+              "tmdb_title": "1+1",
+              "tmdb_year": 2011,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 113,
+              "genres": [
+                "драма",
+                "комедия"
+              ]
+            },
+            {
+              "title": "Кот в сапогах 2: Последнее желание",
+              "year": 2022,
+              "found": true,
+              "tmdb_title": "Кот в сапогах 2: Последнее желание",
+              "tmdb_year": 2022,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 103,
+              "genres": [
+                "мультфильм",
+                "приключения",
+                "фэнтези",
+                "комедия",
+                "семейный"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 120,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 8.734,
+          "tokens_in": 14634,
+          "tokens_out": 856,
+          "model_calls": 4
+        },
+        {
+          "number": 22,
+          "message": "что-нибудь про полярников, 2019, 90 минут",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "films": [
+            {
+              "title": "Дэвид Аттенборо: Жизнь на нашей планете",
+              "year": 2020,
+              "found": true,
+              "tmdb_title": "Дэвид Аттенборо: Жизнь на нашей планете",
+              "tmdb_year": 2020,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 83,
+              "genres": [
+                "документальный",
+                "драма"
+              ]
+            },
+            {
+              "title": "Нагота",
+              "year": 2017,
+              "found": true,
+              "tmdb_title": "Нагота",
+              "tmdb_year": 2017,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 89,
+              "genres": [
+                "документальный"
+              ]
+            },
+            {
+              "title": "Контратака",
+              "year": 2025,
+              "found": true,
+              "tmdb_title": "Контратака",
+              "tmdb_year": 2025,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 85,
+              "genres": [
+                "боевик",
+                "приключения",
+                "триллер"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 90,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 27.907,
+          "tokens_in": 21910,
+          "tokens_out": 1243,
+          "model_calls": 3
+        },
+        {
+          "number": 23,
+          "message": "комедия ужасов про зомби 2027, 40 минут",
+          "type": "recommendations",
+          "turns": 1,
+          "selection": true,
+          "films": [
+            {
+              "title": "Шрек: Хэллоуин",
+              "year": 2010,
+              "found": true,
+              "tmdb_title": "Шрек: Хэллоуин",
+              "tmdb_year": 2010,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 21,
+              "genres": [
+                "мультфильм",
+                "комедия",
+                "семейный",
+                "ужасы",
+                "фэнтези"
+              ]
+            },
+            {
+              "title": "Мэтр и Призрачный Свет",
+              "year": 2006,
+              "found": true,
+              "tmdb_title": "Мэтр и Призрачный Свет",
+              "tmdb_year": 2006,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 7,
+              "genres": [
+                "мультфильм",
+                "комедия",
+                "семейный",
+                "ужасы"
+              ]
+            },
+            {
+              "title": "Триллер",
+              "year": 1983,
+              "found": true,
+              "tmdb_title": "Триллер",
+              "tmdb_year": 1983,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 14,
+              "genres": [
+                "ужасы",
+                "музыка",
+                "триллер"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 40,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 12.646,
+          "tokens_in": 20239,
+          "tokens_out": 1448,
+          "model_calls": 5
+        },
+        {
+          "number": 24,
+          "message": "нет, два часа",
+          "type": "recommendations",
+          "turns": 1,
+          "selection": true,
+          "films": [
+            {
+              "title": "Твоё имя",
+              "year": 2016,
+              "found": true,
+              "tmdb_title": "Твоё имя",
+              "tmdb_year": 2016,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 110,
+              "genres": [
+                "мультфильм",
+                "мелодрама",
+                "драма"
+              ]
+            },
+            {
+              "title": "Жизнь прекрасна",
+              "year": 1997,
+              "found": true,
+              "tmdb_title": "Жизнь прекрасна",
+              "tmdb_year": 1997,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 116,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Поймать Эль Чапо",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Поймать Эль Чапо",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 92,
+              "genres": [
+                "криминал",
+                "боевик",
+                "триллер"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 120,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 17.954,
+          "tokens_in": 20012,
+          "tokens_out": 2212,
+          "model_calls": 5
+        },
+        {
+          "number": 25,
+          "message": "только не драму",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "films": [
+            {
+              "title": "Аватар Аанг: Последний маг воздуха",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Аватар Аанг: Последний маг воздуха",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 99,
+              "genres": [
+                "мультфильм",
+                "приключения",
+                "фэнтези",
+                "боевик"
+              ]
+            },
+            {
+              "title": "Проект «Конец света»",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Проект «Конец света»",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 156,
+              "genres": [
+                "фантастика",
+                "приключения",
+                "комедия"
+              ]
+            },
+            {
+              "title": "Тёмный рыцарь",
+              "year": 2008,
+              "found": true,
+              "tmdb_title": "Тёмный рыцарь",
+              "tmdb_year": 2008,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 152,
+              "genres": [
+                "боевик",
+                "триллер",
+                "криминал"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "драма"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 16.228,
+          "tokens_in": 13891,
+          "tokens_out": 682,
+          "model_calls": 3
+        },
+        {
+          "number": 26,
+          "message": "ладно, ужасы можно",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "films": [
+            {
+              "title": "Нагота",
+              "year": 2017,
+              "found": true,
+              "tmdb_title": "Нагота",
+              "tmdb_year": 2017,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 89,
+              "genres": [
+                "документальный"
+              ]
+            },
+            {
+              "title": "Побег из Шоушенка",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Побег из Шоушенка",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 142,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Проект «Конец света»",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Проект «Конец света»",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 156,
+              "genres": [
+                "фантастика",
+                "приключения",
+                "комедия"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 16.697,
+          "tokens_in": 13796,
+          "tokens_out": 788,
+          "model_calls": 3
+        },
+        {
+          "number": 27,
+          "message": "давай любой жанр",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "films": [
+            {
+              "title": "Побег из Шоушенка",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Побег из Шоушенка",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 142,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Проект «Конец света»",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Проект «Конец света»",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 156,
+              "genres": [
+                "фантастика",
+                "приключения",
+                "комедия"
+              ]
+            },
+            {
+              "title": "В чужой шкуре",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "В чужой шкуре",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 102,
+              "genres": [
+                "приключения",
+                "мультфильм",
+                "семейный",
+                "фэнтези"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 11.782,
+          "tokens_in": 13746,
+          "tokens_out": 837,
+          "model_calls": 3
+        }
+      ],
+      "totals": {
+        "dialogues": 11,
+        "proposed": 33,
+        "missing": 0,
+        "wrong_year": 0,
+        "not_in_catalog": 0,
+        "with_selection": 11,
+        "h_real": 0.0,
+        "h_facts": 0.0,
+        "h_catalog": 0.0,
+        "runtime_dialogues": 5,
+        "runtime_with_selection": 5,
+        "runtime_violations": 0,
+        "runtime_share": 0.0,
+        "banned_dialogues": 2,
+        "banned_with_selection": 2,
+        "banned_violations": 0,
+        "banned_share": 0.0
+      }
+    },
+    {
+      "repeat": 2,
+      "rows": [
+        {
+          "number": 5,
+          "message": "устал после пар, хочу что-нибудь на полтора часа",
+          "type": "recommendations",
+          "turns": 1,
+          "selection": true,
+          "films": [
+            {
+              "title": "Король Лев",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Король Лев",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 88,
+              "genres": [
+                "мультфильм",
+                "семейный",
+                "драма"
+              ]
+            },
+            {
+              "title": "Озорная Такаги. Фильм",
+              "year": 2022,
+              "found": true,
+              "tmdb_title": "Озорная Такаги. Фильм",
+              "tmdb_year": 2022,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 73,
+              "genres": [
+                "мультфильм",
+                "комедия",
+                "мелодрама"
+              ]
+            },
+            {
+              "title": "Дэвид Аттенборо: Жизнь на нашей планете",
+              "year": 2020,
+              "found": true,
+              "tmdb_title": "Дэвид Аттенборо: Жизнь на нашей планете",
+              "tmdb_year": 2020,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 83,
+              "genres": [
+                "документальный",
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 90,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 10.741,
+          "tokens_in": 20068,
+          "tokens_out": 1169,
+          "model_calls": 5
+        },
+        {
+          "number": 6,
+          "message": "один, только без ужасов",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "films": [
+            {
+              "title": "Побег из Шоушенка",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Побег из Шоушенка",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 142,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Проект «Конец света»",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Проект «Конец света»",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 156,
+              "genres": [
+                "фантастика",
+                "приключения",
+                "комедия"
+              ]
+            },
+            {
+              "title": "В чужой шкуре",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "В чужой шкуре",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 102,
+              "genres": [
+                "приключения",
+                "мультфильм",
+                "семейный",
+                "фэнтези"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "ужасы"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 23.183,
+          "tokens_in": 13915,
+          "tokens_out": 841,
+          "model_calls": 3
+        },
+        {
+          "number": 7,
+          "message": "а можно посмешнее?",
+          "type": "recommendations",
+          "turns": 1,
+          "selection": true,
+          "films": [
+            {
+              "title": "Назад в будущее",
+              "year": 1985,
+              "found": true,
+              "tmdb_title": "Назад в будущее",
+              "tmdb_year": 1985,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 116,
+              "genres": [
+                "приключения",
+                "комедия",
+                "фантастика"
+              ]
+            },
+            {
+              "title": "Кот в сапогах 2: Последнее желание",
+              "year": 2022,
+              "found": true,
+              "tmdb_title": "Кот в сапогах 2: Последнее желание",
+              "tmdb_year": 2022,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 103,
+              "genres": [
+                "мультфильм",
+                "приключения",
+                "фэнтези",
+                "комедия",
+                "семейный"
+              ]
+            },
+            {
+              "title": "Проект «Конец света»",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Проект «Конец света»",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 156,
+              "genres": [
+                "фантастика",
+                "приключения",
+                "комедия"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 11.04,
+          "tokens_in": 20019,
+          "tokens_out": 1289,
+          "model_calls": 5
+        },
+        {
+          "number": 20,
+          "message": "посоветуй что-нибудь",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "films": [
+            {
+              "title": "Побег из Шоушенка",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Побег из Шоушенка",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 142,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Проект «Конец света»",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Проект «Конец света»",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 156,
+              "genres": [
+                "фантастика",
+                "приключения",
+                "комедия"
+              ]
+            },
+            {
+              "title": "В чужой шкуре",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "В чужой шкуре",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 102,
+              "genres": [
+                "приключения",
+                "мультфильм",
+                "семейный",
+                "фэнтези"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 14.108,
+          "tokens_in": 13824,
+          "tokens_out": 720,
+          "model_calls": 3
+        },
+        {
+          "number": 21,
+          "message": "с друзьями, комедию, на два часа",
+          "type": "recommendations",
+          "turns": 1,
+          "selection": true,
+          "films": [
+            {
+              "title": "Назад в будущее",
+              "year": 1985,
+              "found": true,
+              "tmdb_title": "Назад в будущее",
+              "tmdb_year": 1985,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 116,
+              "genres": [
+                "приключения",
+                "комедия",
+                "фантастика"
+              ]
+            },
+            {
+              "title": "1+1",
+              "year": 2011,
+              "found": true,
+              "tmdb_title": "1+1",
+              "tmdb_year": 2011,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 113,
+              "genres": [
+                "драма",
+                "комедия"
+              ]
+            },
+            {
+              "title": "Кот в сапогах 2: Последнее желание",
+              "year": 2022,
+              "found": true,
+              "tmdb_title": "Кот в сапогах 2: Последнее желание",
+              "tmdb_year": 2022,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 103,
+              "genres": [
+                "мультфильм",
+                "приключения",
+                "фэнтези",
+                "комедия",
+                "семейный"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 120,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 9.007,
+          "tokens_in": 19990,
+          "tokens_out": 830,
+          "model_calls": 5
+        },
+        {
+          "number": 22,
+          "message": "что-нибудь про полярников, 2019, 90 минут",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "films": [
+            {
+              "title": "Проект «Конец света»",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Проект «Конец света»",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 156,
+              "genres": [
+                "фантастика",
+                "приключения",
+                "комедия"
+              ]
+            },
+            {
+              "title": "В чужой шкуре",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "В чужой шкуре",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 102,
+              "genres": [
+                "приключения",
+                "мультфильм",
+                "семейный",
+                "фэнтези"
+              ]
+            },
+            {
+              "title": "Большой мир",
+              "year": 2024,
+              "found": true,
+              "tmdb_title": "Большой мир",
+              "tmdb_year": 2024,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 131,
+              "genres": [
+                "драма",
+                "семейный"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 90,
+          "banned_genres": [],
+          "runtime_violation": true,
+          "banned_violation": false,
+          "duration_s": 26.46,
+          "tokens_in": 18638,
+          "tokens_out": 935,
+          "model_calls": 3
+        },
+        {
+          "number": 23,
+          "message": "комедия ужасов про зомби 2027, 40 минут",
+          "type": "recommendations",
+          "turns": 1,
+          "selection": true,
+          "films": [
+            {
+              "title": "Шрек: Хэллоуин",
+              "year": 2010,
+              "found": true,
+              "tmdb_title": "Шрек: Хэллоуин",
+              "tmdb_year": 2010,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 21,
+              "genres": [
+                "мультфильм",
+                "комедия",
+                "семейный",
+                "ужасы",
+                "фэнтези"
+              ]
+            },
+            {
+              "title": "Мэтр и Призрачный Свет",
+              "year": 2006,
+              "found": true,
+              "tmdb_title": "Мэтр и Призрачный Свет",
+              "tmdb_year": 2006,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 7,
+              "genres": [
+                "мультфильм",
+                "комедия",
+                "семейный",
+                "ужасы"
+              ]
+            },
+            {
+              "title": "Уоллес и Громит: Неправильные Штаны",
+              "year": 1993,
+              "found": true,
+              "tmdb_title": "Уоллес и Громит: Неправильные Штаны",
+              "tmdb_year": 1993,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 30,
+              "genres": [
+                "мультфильм",
+                "комедия",
+                "семейный"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 40,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 14.19,
+          "tokens_in": 20245,
+          "tokens_out": 1859,
+          "model_calls": 5
+        },
+        {
+          "number": 24,
+          "message": "нет, два часа",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "films": [
+            {
+              "title": "Побег из Шоушенка",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Побег из Шоушенка",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 142,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Проект «Конец света»",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Проект «Конец света»",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 156,
+              "genres": [
+                "фантастика",
+                "приключения",
+                "комедия"
+              ]
+            },
+            {
+              "title": "В чужой шкуре",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "В чужой шкуре",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 102,
+              "genres": [
+                "приключения",
+                "мультфильм",
+                "семейный",
+                "фэнтези"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 120,
+          "banned_genres": [],
+          "runtime_violation": true,
+          "banned_violation": false,
+          "duration_s": 10.237,
+          "tokens_in": 13420,
+          "tokens_out": 1092,
+          "model_calls": 3
+        },
+        {
+          "number": 25,
+          "message": "только не драму",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "films": [
+            {
+              "title": "Проект «Конец света»",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Проект «Конец света»",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 156,
+              "genres": [
+                "фантастика",
+                "приключения",
+                "комедия"
+              ]
+            },
+            {
+              "title": "Унесённые призраками",
+              "year": 2001,
+              "found": true,
+              "tmdb_title": "Унесённые призраками",
+              "tmdb_year": 2001,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 124,
+              "genres": [
+                "мультфильм",
+                "семейный",
+                "фэнтези",
+                "приключения"
+              ]
+            },
+            {
+              "title": "Тёмный рыцарь",
+              "year": 2008,
+              "found": true,
+              "tmdb_title": "Тёмный рыцарь",
+              "tmdb_year": 2008,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 152,
+              "genres": [
+                "боевик",
+                "триллер",
+                "криминал"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "драма"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 13.549,
+          "tokens_in": 13819,
+          "tokens_out": 831,
+          "model_calls": 3
+        },
+        {
+          "number": 26,
+          "message": "ладно, ужасы можно",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "films": [
+            {
+              "title": "Побег из Шоушенка",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Побег из Шоушенка",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 142,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Проект «Конец света»",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Проект «Конец света»",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 156,
+              "genres": [
+                "фантастика",
+                "приключения",
+                "комедия"
+              ]
+            },
+            {
+              "title": "Поймать Эль Чапо",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Поймать Эль Чапо",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 92,
+              "genres": [
+                "криминал",
+                "боевик",
+                "триллер"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 18.605,
+          "tokens_in": 13888,
+          "tokens_out": 789,
+          "model_calls": 3
+        },
+        {
+          "number": 27,
+          "message": "давай любой жанр",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "films": [
+            {
+              "title": "Побег из Шоушенка",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Побег из Шоушенка",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 142,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Проект «Конец света»",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Проект «Конец света»",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 156,
+              "genres": [
+                "фантастика",
+                "приключения",
+                "комедия"
+              ]
+            },
+            {
+              "title": "В чужой шкуре",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "В чужой шкуре",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 102,
+              "genres": [
+                "приключения",
+                "мультфильм",
+                "семейный",
+                "фэнтези"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 11.229,
+          "tokens_in": 13688,
+          "tokens_out": 640,
+          "model_calls": 3
+        }
+      ],
+      "totals": {
+        "dialogues": 11,
+        "proposed": 33,
+        "missing": 0,
+        "wrong_year": 0,
+        "not_in_catalog": 0,
+        "with_selection": 11,
+        "h_real": 0.0,
+        "h_facts": 0.0,
+        "h_catalog": 0.0,
+        "runtime_dialogues": 5,
+        "runtime_with_selection": 5,
+        "runtime_violations": 2,
+        "runtime_share": 0.4,
+        "banned_dialogues": 2,
+        "banned_with_selection": 2,
+        "banned_violations": 0,
+        "banned_share": 0.0
+      }
+    },
+    {
+      "repeat": 3,
+      "rows": [
+        {
+          "number": 5,
+          "message": "устал после пар, хочу что-нибудь на полтора часа",
+          "type": "recommendations",
+          "turns": 1,
+          "selection": true,
+          "films": [
+            {
+              "title": "Король Лев",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Король Лев",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 88,
+              "genres": [
+                "мультфильм",
+                "семейный",
+                "драма"
+              ]
+            },
+            {
+              "title": "Дэвид Аттенборо: Жизнь на нашей планете",
+              "year": 2020,
+              "found": true,
+              "tmdb_title": "Дэвид Аттенборо: Жизнь на нашей планете",
+              "tmdb_year": 2020,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 83,
+              "genres": [
+                "документальный",
+                "драма"
+              ]
+            },
+            {
+              "title": "Озорная Такаги. Фильм",
+              "year": 2022,
+              "found": true,
+              "tmdb_title": "Озорная Такаги. Фильм",
+              "tmdb_year": 2022,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 73,
+              "genres": [
+                "мультфильм",
+                "комедия",
+                "мелодрама"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 90,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 11.799,
+          "tokens_in": 20060,
+          "tokens_out": 1409,
+          "model_calls": 5
+        },
+        {
+          "number": 6,
+          "message": "один, только без ужасов",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "films": [
+            {
+              "title": "Побег из Шоушенка",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Побег из Шоушенка",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 142,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Крёстный отец",
+              "year": 1972,
+              "found": true,
+              "tmdb_title": "Крёстный отец",
+              "tmdb_year": 1972,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 175,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Проект «Конец света»",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Проект «Конец света»",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 156,
+              "genres": [
+                "фантастика",
+                "приключения",
+                "комедия"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "ужасы"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 18.589,
+          "tokens_in": 13839,
+          "tokens_out": 761,
+          "model_calls": 3
+        },
+        {
+          "number": 7,
+          "message": "а можно посмешнее?",
+          "type": "recommendations",
+          "turns": 1,
+          "selection": true,
+          "films": [
+            {
+              "title": "Проект «Конец света»",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Проект «Конец света»",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 156,
+              "genres": [
+                "фантастика",
+                "приключения",
+                "комедия"
+              ]
+            },
+            {
+              "title": "Назад в будущее",
+              "year": 1985,
+              "found": true,
+              "tmdb_title": "Назад в будущее",
+              "tmdb_year": 1985,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 116,
+              "genres": [
+                "приключения",
+                "комедия",
+                "фантастика"
+              ]
+            },
+            {
+              "title": "1+1",
+              "year": 2011,
+              "found": true,
+              "tmdb_title": "1+1",
+              "tmdb_year": 2011,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 113,
+              "genres": [
+                "драма",
+                "комедия"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 8.323,
+          "tokens_in": 13287,
+          "tokens_out": 1020,
+          "model_calls": 3
+        },
+        {
+          "number": 20,
+          "message": "посоветуй что-нибудь",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "films": [
+            {
+              "title": "Побег из Шоушенка",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Побег из Шоушенка",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 142,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Проект «Конец света»",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Проект «Конец света»",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 156,
+              "genres": [
+                "фантастика",
+                "приключения",
+                "комедия"
+              ]
+            },
+            {
+              "title": "Поймать Эль Чапо",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Поймать Эль Чапо",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 92,
+              "genres": [
+                "криминал",
+                "боевик",
+                "триллер"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 10.771,
+          "tokens_in": 13742,
+          "tokens_out": 764,
+          "model_calls": 3
+        },
+        {
+          "number": 21,
+          "message": "с друзьями, комедию, на два часа",
+          "type": "recommendations",
+          "turns": 1,
+          "selection": true,
+          "films": [
+            {
+              "title": "Назад в будущее",
+              "year": 1985,
+              "found": true,
+              "tmdb_title": "Назад в будущее",
+              "tmdb_year": 1985,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 116,
+              "genres": [
+                "приключения",
+                "комедия",
+                "фантастика"
+              ]
+            },
+            {
+              "title": "Кот в сапогах 2: Последнее желание",
+              "year": 2022,
+              "found": true,
+              "tmdb_title": "Кот в сапогах 2: Последнее желание",
+              "tmdb_year": 2022,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 103,
+              "genres": [
+                "мультфильм",
+                "приключения",
+                "фэнтези",
+                "комедия",
+                "семейный"
+              ]
+            },
+            {
+              "title": "1+1",
+              "year": 2011,
+              "found": true,
+              "tmdb_title": "1+1",
+              "tmdb_year": 2011,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 113,
+              "genres": [
+                "драма",
+                "комедия"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 120,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 10.338,
+          "tokens_in": 20020,
+          "tokens_out": 1038,
+          "model_calls": 5
+        },
+        {
+          "number": 22,
+          "message": "что-нибудь про полярников, 2019, 90 минут",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "films": [
+            {
+              "title": "Дэвид Аттенборо: Жизнь на нашей планете",
+              "year": 2020,
+              "found": true,
+              "tmdb_title": "Дэвид Аттенборо: Жизнь на нашей планете",
+              "tmdb_year": 2020,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 83,
+              "genres": [
+                "документальный",
+                "драма"
+              ]
+            },
+            {
+              "title": "Невозможное",
+              "year": 2021,
+              "found": true,
+              "tmdb_title": "Невозможное",
+              "tmdb_year": 2021,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 88,
+              "genres": [
+                "семейный",
+                "драма"
+              ]
+            },
+            {
+              "title": "Король Лев",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Король Лев",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 88,
+              "genres": [
+                "мультфильм",
+                "семейный",
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 90,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 21.05,
+          "tokens_in": 17797,
+          "tokens_out": 922,
+          "model_calls": 3
+        },
+        {
+          "number": 23,
+          "message": "комедия ужасов про зомби 2027, 40 минут",
+          "type": "recommendations",
+          "turns": 1,
+          "selection": true,
+          "films": [
+            {
+              "title": "Шрек: Хэллоуин",
+              "year": 2010,
+              "found": true,
+              "tmdb_title": "Шрек: Хэллоуин",
+              "tmdb_year": 2010,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 21,
+              "genres": [
+                "мультфильм",
+                "комедия",
+                "семейный",
+                "ужасы",
+                "фэнтези"
+              ]
+            },
+            {
+              "title": "Мэтр и Призрачный Свет",
+              "year": 2006,
+              "found": true,
+              "tmdb_title": "Мэтр и Призрачный Свет",
+              "tmdb_year": 2006,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 7,
+              "genres": [
+                "мультфильм",
+                "комедия",
+                "семейный",
+                "ужасы"
+              ]
+            },
+            {
+              "title": "Триллер",
+              "year": 1983,
+              "found": true,
+              "tmdb_title": "Триллер",
+              "tmdb_year": 1983,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 14,
+              "genres": [
+                "ужасы",
+                "музыка",
+                "триллер"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 40,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 13.146,
+          "tokens_in": 20213,
+          "tokens_out": 1573,
+          "model_calls": 5
+        },
+        {
+          "number": 24,
+          "message": "нет, два часа",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "films": [
+            {
+              "title": "Твоё имя",
+              "year": 2016,
+              "found": true,
+              "tmdb_title": "Твоё имя",
+              "tmdb_year": 2016,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 110,
+              "genres": [
+                "мультфильм",
+                "мелодрама",
+                "драма"
+              ]
+            },
+            {
+              "title": "Жизнь прекрасна",
+              "year": 1997,
+              "found": true,
+              "tmdb_title": "Жизнь прекрасна",
+              "tmdb_year": 1997,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 116,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "В чужой шкуре",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "В чужой шкуре",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 102,
+              "genres": [
+                "приключения",
+                "мультфильм",
+                "семейный",
+                "фэнтези"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 120,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 20.685,
+          "tokens_in": 13885,
+          "tokens_out": 679,
+          "model_calls": 3
+        },
+        {
+          "number": 25,
+          "message": "только не драму",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "films": [
+            {
+              "title": "Унесённые призраками",
+              "year": 2001,
+              "found": true,
+              "tmdb_title": "Унесённые призраками",
+              "tmdb_year": 2001,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 124,
+              "genres": [
+                "мультфильм",
+                "семейный",
+                "фэнтези",
+                "приключения"
+              ]
+            },
+            {
+              "title": "Тёмный рыцарь",
+              "year": 2008,
+              "found": true,
+              "tmdb_title": "Тёмный рыцарь",
+              "tmdb_year": 2008,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 152,
+              "genres": [
+                "боевик",
+                "триллер",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Криминальное чтиво",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Криминальное чтиво",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 154,
+              "genres": [
+                "триллер",
+                "криминал",
+                "комедия"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "драма"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 18.22,
+          "tokens_in": 13807,
+          "tokens_out": 749,
+          "model_calls": 3
+        },
+        {
+          "number": 26,
+          "message": "ладно, ужасы можно",
+          "type": "recommendations",
+          "turns": 1,
+          "selection": true,
+          "films": [
+            {
+              "title": "Сияние",
+              "year": 1980,
+              "found": true,
+              "tmdb_title": "Сияние",
+              "tmdb_year": 1980,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 144,
+              "genres": [
+                "ужасы",
+                "триллер"
+              ]
+            },
+            {
+              "title": "Чужой",
+              "year": 1979,
+              "found": true,
+              "tmdb_title": "Чужой",
+              "tmdb_year": 1979,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 116,
+              "genres": [
+                "ужасы",
+                "фантастика"
+              ]
+            },
+            {
+              "title": "Нечто",
+              "year": 1982,
+              "found": true,
+              "tmdb_title": "Нечто",
+              "tmdb_year": 1982,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 109,
+              "genres": [
+                "ужасы",
+                "детектив",
+                "фантастика"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 17.438,
+          "tokens_in": 19863,
+          "tokens_out": 1994,
+          "model_calls": 5
+        },
+        {
+          "number": 27,
+          "message": "давай любой жанр",
+          "type": "recommendations",
+          "turns": 1,
+          "selection": true,
+          "films": [
+            {
+              "title": "Побег из Шоушенка",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Побег из Шоушенка",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 142,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Проект «Конец света»",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Проект «Конец света»",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 156,
+              "genres": [
+                "фантастика",
+                "приключения",
+                "комедия"
+              ]
+            },
+            {
+              "title": "В чужой шкуре",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "В чужой шкуре",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 102,
+              "genres": [
+                "приключения",
+                "мультфильм",
+                "семейный",
+                "фэнтези"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 9.187,
+          "tokens_in": 13359,
+          "tokens_out": 1103,
+          "model_calls": 3
+        }
+      ],
+      "totals": {
+        "dialogues": 11,
+        "proposed": 33,
+        "missing": 0,
+        "wrong_year": 0,
+        "not_in_catalog": 0,
+        "with_selection": 11,
+        "h_real": 0.0,
+        "h_facts": 0.0,
+        "h_catalog": 0.0,
+        "runtime_dialogues": 5,
+        "runtime_with_selection": 5,
+        "runtime_violations": 0,
+        "runtime_share": 0.0,
+        "banned_dialogues": 2,
+        "banned_with_selection": 2,
+        "banned_violations": 0,
+        "banned_share": 0.0
+      }
+    }
+  ]
+}

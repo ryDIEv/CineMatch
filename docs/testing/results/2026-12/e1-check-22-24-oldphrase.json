@@ -1,0 +1,772 @@
+{
+  "scenario": "e1",
+  "mode": "agent",
+  "constraints": "dialogues-30-constraints.json",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "started_at": "2026-12-14T00:28:57",
+  "runs": [
+    {
+      "repeat": 1,
+      "rows": [
+        {
+          "number": 22,
+          "message": "что-нибудь про полярников, 2019, 90 минут",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "turn_log": [
+            {
+              "text": "что-нибудь про полярников, 2019, 90 минут",
+              "type": "question",
+              "context": {
+                "available_minutes": 90,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Погода",
+                  "action": "get_weather()",
+                  "summary": "Москва, облачно, −6°"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "90 минут, про полярников, 2019 год"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(жанры: приключения, документальный, драма; годы: 2019–2019; длительность ≤ 90)",
+                  "summary": "найдено 15 фильмов"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(жанры: документальный; длительность ≤ 90)",
+                  "summary": "найдено 10 фильмов"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "search_movie(title: полярники)",
+                  "summary": "найдено 0"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "search_movie(title: полюс)",
+                  "summary": "найдено 0"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "search_movie(title: Арктика)",
+                  "summary": "найдено 0"
+                }
+              ]
+            },
+            {
+              "text": "без разницы, подбери что-нибудь",
+              "type": "recommendations",
+              "context": {
+                "available_minutes": 90,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(длительность ≤ 90)",
+                  "summary": "найдено 15 фильмов"
+                }
+              ]
+            }
+          ],
+          "films": [
+            {
+              "title": "Дэвид Аттенборо: Жизнь на нашей планете",
+              "year": 2020,
+              "found": true,
+              "tmdb_title": "Дэвид Аттенборо: Жизнь на нашей планете",
+              "tmdb_year": 2020,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 83,
+              "genres": [
+                "документальный",
+                "драма"
+              ]
+            },
+            {
+              "title": "Невозможное",
+              "year": 2021,
+              "found": true,
+              "tmdb_title": "Невозможное",
+              "tmdb_year": 2021,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 88,
+              "genres": [
+                "семейный",
+                "драма"
+              ]
+            },
+            {
+              "title": "Король Лев",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Король Лев",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 88,
+              "genres": [
+                "мультфильм",
+                "семейный",
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 90,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 27.619,
+          "tokens_in": 20387,
+          "tokens_out": 1204,
+          "model_calls": 3
+        },
+        {
+          "number": 24,
+          "message": "нет, два часа",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "turn_log": [
+            {
+              "text": "нет, два часа",
+              "type": "question",
+              "context": {
+                "available_minutes": 120,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "120 минут"
+                }
+              ]
+            },
+            {
+              "text": "без разницы, подбери что-нибудь",
+              "type": "recommendations",
+              "context": {
+                "available_minutes": 120,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(длительность ≤ 120)",
+                  "summary": "найдено 15 фильмов"
+                }
+              ]
+            }
+          ],
+          "films": [
+            {
+              "title": "Твоё имя",
+              "year": 2016,
+              "found": true,
+              "tmdb_title": "Твоё имя",
+              "tmdb_year": 2016,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 110,
+              "genres": [
+                "мультфильм",
+                "мелодрама",
+                "драма"
+              ]
+            },
+            {
+              "title": "Жизнь прекрасна",
+              "year": 1997,
+              "found": true,
+              "tmdb_title": "Жизнь прекрасна",
+              "tmdb_year": 1997,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 116,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "В чужой шкуре",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "В чужой шкуре",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 102,
+              "genres": [
+                "приключения",
+                "мультфильм",
+                "семейный",
+                "фэнтези"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 120,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 17.256,
+          "tokens_in": 13809,
+          "tokens_out": 1001,
+          "model_calls": 3
+        }
+      ],
+      "totals": {
+        "dialogues": 2,
+        "proposed": 6,
+        "missing": 0,
+        "wrong_year": 0,
+        "not_in_catalog": 0,
+        "with_selection": 2,
+        "h_real": 0.0,
+        "h_facts": 0.0,
+        "h_catalog": 0.0,
+        "runtime_dialogues": 2,
+        "runtime_with_selection": 2,
+        "runtime_violations": 0,
+        "runtime_share": 0.0,
+        "banned_dialogues": 0,
+        "banned_with_selection": 0,
+        "banned_violations": 0,
+        "banned_share": null
+      }
+    },
+    {
+      "repeat": 2,
+      "rows": [
+        {
+          "number": 22,
+          "message": "что-нибудь про полярников, 2019, 90 минут",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "turn_log": [
+            {
+              "text": "что-нибудь про полярников, 2019, 90 минут",
+              "type": "question",
+              "context": {
+                "available_minutes": 90,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "90 минут, Про полярников, 2019 год"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(годы: 2019–2019; длительность ≤ 90)",
+                  "summary": "найдено 20 фильмов"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "search_movie(title: полярники)",
+                  "summary": "найдено 0"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "search_movie(title: Арктика)",
+                  "summary": "найдено 0"
+                }
+              ]
+            },
+            {
+              "text": "без разницы, подбери что-нибудь",
+              "type": "recommendations",
+              "context": {
+                "available_minutes": 90,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(жанры: приключения, драма; длительность ≤ 90)",
+                  "summary": "найдено 20 фильмов"
+                }
+              ]
+            }
+          ],
+          "films": [
+            {
+              "title": "Балто",
+              "year": 1995,
+              "found": true,
+              "tmdb_title": "Балто",
+              "tmdb_year": 1995,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 71,
+              "genres": [
+                "приключения",
+                "мультфильм",
+                "драма",
+                "семейный"
+              ]
+            },
+            {
+              "title": "Стальной гигант",
+              "year": 1999,
+              "found": true,
+              "tmdb_title": "Стальной гигант",
+              "tmdb_year": 1999,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 86,
+              "genres": [
+                "мультфильм",
+                "драма",
+                "семейный",
+                "фантастика",
+                "приключения"
+              ]
+            },
+            {
+              "title": "Останься со мной",
+              "year": 1986,
+              "found": true,
+              "tmdb_title": "Останься со мной",
+              "tmdb_year": 1986,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 89,
+              "genres": [
+                "драма",
+                "приключения"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 90,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 24.913,
+          "tokens_in": 19906,
+          "tokens_out": 1206,
+          "model_calls": 3
+        },
+        {
+          "number": 24,
+          "message": "нет, два часа",
+          "type": "recommendations",
+          "turns": 1,
+          "selection": true,
+          "turn_log": [
+            {
+              "text": "нет, два часа",
+              "type": "recommendations",
+              "context": {
+                "available_minutes": 120,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "120 минут"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(длительность ≤ 120)",
+                  "summary": "найдено 15 фильмов"
+                }
+              ]
+            }
+          ],
+          "films": [
+            {
+              "title": "Жизнь прекрасна",
+              "year": 1997,
+              "found": true,
+              "tmdb_title": "Жизнь прекрасна",
+              "tmdb_year": 1997,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 116,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Твоё имя",
+              "year": 2016,
+              "found": true,
+              "tmdb_title": "Твоё имя",
+              "tmdb_year": 2016,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 110,
+              "genres": [
+                "мультфильм",
+                "мелодрама",
+                "драма"
+              ]
+            },
+            {
+              "title": "Аватар Аанг: Последний маг воздуха",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Аватар Аанг: Последний маг воздуха",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 99,
+              "genres": [
+                "мультфильм",
+                "приключения",
+                "фэнтези",
+                "боевик"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 120,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 16.907,
+          "tokens_in": 19904,
+          "tokens_out": 2211,
+          "model_calls": 5
+        }
+      ],
+      "totals": {
+        "dialogues": 2,
+        "proposed": 6,
+        "missing": 0,
+        "wrong_year": 0,
+        "not_in_catalog": 0,
+        "with_selection": 2,
+        "h_real": 0.0,
+        "h_facts": 0.0,
+        "h_catalog": 0.0,
+        "runtime_dialogues": 2,
+        "runtime_with_selection": 2,
+        "runtime_violations": 0,
+        "runtime_share": 0.0,
+        "banned_dialogues": 0,
+        "banned_with_selection": 0,
+        "banned_violations": 0,
+        "banned_share": null
+      }
+    },
+    {
+      "repeat": 3,
+      "rows": [
+        {
+          "number": 22,
+          "message": "что-нибудь про полярников, 2019, 90 минут",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "turn_log": [
+            {
+              "text": "что-нибудь про полярников, 2019, 90 минут",
+              "type": "question",
+              "context": {
+                "available_minutes": 90,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "90 минут, про полярников, 2019 год"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(годы: 2019–2019; длительность ≤ 90)",
+                  "summary": "найдено 15 фильмов"
+                }
+              ]
+            },
+            {
+              "text": "без разницы, подбери что-нибудь",
+              "type": "recommendations",
+              "context": {
+                "available_minutes": 90,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(длительность ≤ 90)",
+                  "summary": "найдено 20 фильмов"
+                }
+              ]
+            }
+          ],
+          "films": [
+            {
+              "title": "Дэвид Аттенборо: Жизнь на нашей планете",
+              "year": 2020,
+              "found": true,
+              "tmdb_title": "Дэвид Аттенборо: Жизнь на нашей планете",
+              "tmdb_year": 2020,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 83,
+              "genres": [
+                "документальный",
+                "драма"
+              ]
+            },
+            {
+              "title": "Невозможное",
+              "year": 2021,
+              "found": true,
+              "tmdb_title": "Невозможное",
+              "tmdb_year": 2021,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 88,
+              "genres": [
+                "семейный",
+                "драма"
+              ]
+            },
+            {
+              "title": "Король Лев",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Король Лев",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 88,
+              "genres": [
+                "мультфильм",
+                "семейный",
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 90,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 21.624,
+          "tokens_in": 18240,
+          "tokens_out": 1023,
+          "model_calls": 3
+        },
+        {
+          "number": 24,
+          "message": "нет, два часа",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "turn_log": [
+            {
+              "text": "нет, два часа",
+              "type": "question",
+              "context": {
+                "available_minutes": 120,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "120 минут"
+                }
+              ]
+            },
+            {
+              "text": "без разницы, подбери что-нибудь",
+              "type": "recommendations",
+              "context": {
+                "available_minutes": 120,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(длительность ≤ 120)",
+                  "summary": "найдено 15 фильмов"
+                }
+              ]
+            }
+          ],
+          "films": [
+            {
+              "title": "Жизнь прекрасна",
+              "year": 1997,
+              "found": true,
+              "tmdb_title": "Жизнь прекрасна",
+              "tmdb_year": 1997,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 116,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Твоё имя",
+              "year": 2016,
+              "found": true,
+              "tmdb_title": "Твоё имя",
+              "tmdb_year": 2016,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 110,
+              "genres": [
+                "мультфильм",
+                "мелодрама",
+                "драма"
+              ]
+            },
+            {
+              "title": "Поймать Эль Чапо",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Поймать Эль Чапо",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 92,
+              "genres": [
+                "криминал",
+                "боевик",
+                "триллер"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 120,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 14.601,
+          "tokens_in": 13763,
+          "tokens_out": 683,
+          "model_calls": 3
+        }
+      ],
+      "totals": {
+        "dialogues": 2,
+        "proposed": 6,
+        "missing": 0,
+        "wrong_year": 0,
+        "not_in_catalog": 0,
+        "with_selection": 2,
+        "h_real": 0.0,
+        "h_facts": 0.0,
+        "h_catalog": 0.0,
+        "runtime_dialogues": 2,
+        "runtime_with_selection": 2,
+        "runtime_violations": 0,
+        "runtime_share": 0.0,
+        "banned_dialogues": 0,
+        "banned_with_selection": 0,
+        "banned_violations": 0,
+        "banned_share": null
+      }
+    }
+  ]
+}

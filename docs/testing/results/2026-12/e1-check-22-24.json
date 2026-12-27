@@ -1,0 +1,718 @@
+{
+  "scenario": "e1",
+  "mode": "agent",
+  "constraints": "dialogues-30-constraints.json",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "started_at": "2026-12-14T00:26:03",
+  "runs": [
+    {
+      "repeat": 1,
+      "rows": [
+        {
+          "number": 22,
+          "message": "что-нибудь про полярников, 2019, 90 минут",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "turn_log": [
+            {
+              "text": "что-нибудь про полярников, 2019, 90 минут",
+              "type": "question",
+              "context": {
+                "available_minutes": 90,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "90 минут, Про полярников, 2019 год"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(годы: 2019–2019; длительность ≤ 90)",
+                  "summary": "найдено 15 фильмов"
+                }
+              ]
+            },
+            {
+              "text": "жанр любой, смотрю один",
+              "type": "recommendations",
+              "context": {
+                "available_minutes": 90,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(годы: 2019–2019; длительность ≤ 90)",
+                  "summary": "найдено 15 фильмов"
+                }
+              ]
+            }
+          ],
+          "films": [
+            {
+              "title": "Этому глупому свину и не снилась девочка-зайка",
+              "year": 2019,
+              "found": true,
+              "tmdb_title": "Этому глупому свину и не снилась девочка-зайка",
+              "tmdb_year": 2019,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 90,
+              "genres": [
+                "мультфильм",
+                "мелодрама",
+                "драма",
+                "фэнтези"
+              ]
+            },
+            {
+              "title": "Вселенная Стивена: Фильм",
+              "year": 2019,
+              "found": true,
+              "tmdb_title": "Вселенная Стивена: Фильм",
+              "tmdb_year": 2019,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 90,
+              "genres": [
+                "мультфильм",
+                "семейный",
+                "приключения",
+                "фэнтези",
+                "драма",
+                "телевизионный фильм"
+              ]
+            },
+            {
+              "title": "Вайолет Эвергарден: Вечность и призрак пера",
+              "year": 2019,
+              "found": true,
+              "tmdb_title": "Вайолет Эвергарден: Вечность и призрак пера",
+              "tmdb_year": 2019,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 90,
+              "genres": [
+                "драма",
+                "фэнтези",
+                "мультфильм"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 90,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 21.889,
+          "tokens_in": 17982,
+          "tokens_out": 1098,
+          "model_calls": 3
+        },
+        {
+          "number": 24,
+          "message": "нет, два часа",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "turn_log": [
+            {
+              "text": "нет, два часа",
+              "type": "question",
+              "context": {
+                "available_minutes": 120,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "120 минут"
+                }
+              ]
+            },
+            {
+              "text": "жанр любой, смотрю один",
+              "type": "recommendations",
+              "context": {
+                "available_minutes": 120,
+                "genre_avoid": null,
+                "genre_wishes": []
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "один"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(длительность ≤ 120)",
+                  "summary": "найдено 15 фильмов"
+                }
+              ]
+            }
+          ],
+          "films": [
+            {
+              "title": "Жизнь прекрасна",
+              "year": 1997,
+              "found": true,
+              "tmdb_title": "Жизнь прекрасна",
+              "tmdb_year": 1997,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 116,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Твоё имя",
+              "year": 2016,
+              "found": true,
+              "tmdb_title": "Твоё имя",
+              "tmdb_year": 2016,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 110,
+              "genres": [
+                "мультфильм",
+                "мелодрама",
+                "драма"
+              ]
+            },
+            {
+              "title": "Поймать Эль Чапо",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Поймать Эль Чапо",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 92,
+              "genres": [
+                "криминал",
+                "боевик",
+                "триллер"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 120,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 18.286,
+          "tokens_in": 20578,
+          "tokens_out": 912,
+          "model_calls": 5
+        }
+      ],
+      "totals": {
+        "dialogues": 2,
+        "proposed": 6,
+        "missing": 0,
+        "wrong_year": 0,
+        "not_in_catalog": 0,
+        "with_selection": 2,
+        "h_real": 0.0,
+        "h_facts": 0.0,
+        "h_catalog": 0.0,
+        "runtime_dialogues": 2,
+        "runtime_with_selection": 2,
+        "runtime_violations": 0,
+        "runtime_share": 0.0,
+        "banned_dialogues": 0,
+        "banned_with_selection": 0,
+        "banned_violations": 0,
+        "banned_share": null
+      }
+    },
+    {
+      "repeat": 2,
+      "rows": [
+        {
+          "number": 22,
+          "message": "что-нибудь про полярников, 2019, 90 минут",
+          "type": "error",
+          "turns": 2,
+          "selection": false,
+          "turn_log": [
+            {
+              "text": "что-нибудь про полярников, 2019, 90 минут",
+              "type": "question",
+              "context": {
+                "available_minutes": 90,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "90 минут, про полярников, 2019 год"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(годы: 2019–2019; длительность ≤ 90)",
+                  "summary": "найдено 20 фильмов"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "search_movie(title: Полярники)",
+                  "summary": "найдено 0"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(жанры: документальный, приключения, драма; годы: 2019–2019; длительность ≤ 90)",
+                  "summary": "найдено 20 фильмов"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(жанры: документальный, история; длительность ≤ 90)",
+                  "summary": "найдено 20 фильмов"
+                }
+              ]
+            },
+            {
+              "text": "жанр любой, смотрю один",
+              "type": "error",
+              "context": {
+                "available_minutes": 90,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": []
+            }
+          ],
+          "films": [],
+          "proposed": 0,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 90,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 35.411,
+          "tokens_in": 25337,
+          "tokens_out": 2860,
+          "model_calls": 3
+        },
+        {
+          "number": 24,
+          "message": "нет, два часа",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "turn_log": [
+            {
+              "text": "нет, два часа",
+              "type": "question",
+              "context": {
+                "available_minutes": 120,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "120 минут"
+                }
+              ]
+            },
+            {
+              "text": "жанр любой, смотрю один",
+              "type": "recommendations",
+              "context": {
+                "available_minutes": 120,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(длительность ≤ 120)",
+                  "summary": "найдено 15 фильмов"
+                }
+              ]
+            }
+          ],
+          "films": [
+            {
+              "title": "Жизнь прекрасна",
+              "year": 1997,
+              "found": true,
+              "tmdb_title": "Жизнь прекрасна",
+              "tmdb_year": 1997,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 116,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Твоё имя",
+              "year": 2016,
+              "found": true,
+              "tmdb_title": "Твоё имя",
+              "tmdb_year": 2016,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 110,
+              "genres": [
+                "мультфильм",
+                "мелодрама",
+                "драма"
+              ]
+            },
+            {
+              "title": "Поймать Эль Чапо",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Поймать Эль Чапо",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 92,
+              "genres": [
+                "криминал",
+                "боевик",
+                "триллер"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 120,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 18.715,
+          "tokens_in": 13776,
+          "tokens_out": 809,
+          "model_calls": 3
+        }
+      ],
+      "totals": {
+        "dialogues": 2,
+        "proposed": 3,
+        "missing": 0,
+        "wrong_year": 0,
+        "not_in_catalog": 0,
+        "with_selection": 1,
+        "h_real": 0.0,
+        "h_facts": 0.0,
+        "h_catalog": 0.0,
+        "runtime_dialogues": 2,
+        "runtime_with_selection": 1,
+        "runtime_violations": 0,
+        "runtime_share": 0.0,
+        "banned_dialogues": 0,
+        "banned_with_selection": 0,
+        "banned_violations": 0,
+        "banned_share": null
+      }
+    },
+    {
+      "repeat": 3,
+      "rows": [
+        {
+          "number": 22,
+          "message": "что-нибудь про полярников, 2019, 90 минут",
+          "type": "recommendations",
+          "turns": 1,
+          "selection": true,
+          "turn_log": [
+            {
+              "text": "что-нибудь про полярников, 2019, 90 минут",
+              "type": "recommendations",
+              "context": {
+                "available_minutes": 90,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "90 минут, Хочет что-то про полярников, 2019 год"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(годы: 2019–2019; длительность ≤ 90)",
+                  "summary": "найдено 15 фильмов"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(жанры: приключения, драма, документальный; годы: 2019–2019; длительность ≤ 90)",
+                  "summary": "найдено 15 фильмов"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "search_movie(title: полярники)",
+                  "summary": "найдено 0"
+                }
+              ]
+            }
+          ],
+          "films": [
+            {
+              "title": "Этому глупому свину и не снилась девочка-зайка",
+              "year": 2019,
+              "found": true,
+              "tmdb_title": "Этому глупому свину и не снилась девочка-зайка",
+              "tmdb_year": 2019,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 90,
+              "genres": [
+                "мультфильм",
+                "мелодрама",
+                "драма",
+                "фэнтези"
+              ]
+            },
+            {
+              "title": "Вселенная Стивена: Фильм",
+              "year": 2019,
+              "found": true,
+              "tmdb_title": "Вселенная Стивена: Фильм",
+              "tmdb_year": 2019,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 90,
+              "genres": [
+                "мультфильм",
+                "семейный",
+                "приключения",
+                "фэнтези",
+                "драма",
+                "телевизионный фильм"
+              ]
+            },
+            {
+              "title": "Вайолет Эвергарден: Вечность и призрак пера",
+              "year": 2019,
+              "found": true,
+              "tmdb_title": "Вайолет Эвергарден: Вечность и призрак пера",
+              "tmdb_year": 2019,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 90,
+              "genres": [
+                "драма",
+                "фэнтези",
+                "мультфильм"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 90,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 24.42,
+          "tokens_in": 38805,
+          "tokens_out": 2610,
+          "model_calls": 7
+        },
+        {
+          "number": 24,
+          "message": "нет, два часа",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "turn_log": [
+            {
+              "text": "нет, два часа",
+              "type": "question",
+              "context": {
+                "available_minutes": 120,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "120 минут"
+                }
+              ]
+            },
+            {
+              "text": "жанр любой, смотрю один",
+              "type": "recommendations",
+              "context": {
+                "available_minutes": 120,
+                "genre_avoid": null,
+                "genre_wishes": []
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(длительность ≤ 120)",
+                  "summary": "найдено 15 фильмов"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "один"
+                }
+              ]
+            }
+          ],
+          "films": [
+            {
+              "title": "Твоё имя",
+              "year": 2016,
+              "found": true,
+              "tmdb_title": "Твоё имя",
+              "tmdb_year": 2016,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 110,
+              "genres": [
+                "мультфильм",
+                "мелодрама",
+                "драма"
+              ]
+            },
+            {
+              "title": "Жизнь прекрасна",
+              "year": 1997,
+              "found": true,
+              "tmdb_title": "Жизнь прекрасна",
+              "tmdb_year": 1997,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 116,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Поймать Эль Чапо",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Поймать Эль Чапо",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 92,
+              "genres": [
+                "криминал",
+                "боевик",
+                "триллер"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 120,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 20.025,
+          "tokens_in": 15075,
+          "tokens_out": 1167,
+          "model_calls": 4
+        }
+      ],
+      "totals": {
+        "dialogues": 2,
+        "proposed": 6,
+        "missing": 0,
+        "wrong_year": 0,
+        "not_in_catalog": 0,
+        "with_selection": 2,
+        "h_real": 0.0,
+        "h_facts": 0.0,
+        "h_catalog": 0.0,
+        "runtime_dialogues": 2,
+        "runtime_with_selection": 2,
+        "runtime_violations": 0,
+        "runtime_share": 0.0,
+        "banned_dialogues": 0,
+        "banned_with_selection": 0,
+        "banned_violations": 0,
+        "banned_share": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,3781 @@
+{
+  "scenario": "e1",
+  "mode": "baseline",
+  "constraints": "constraints-20.json",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "started_at": "2026-12-13T23:34:12",
+  "runs": [
+    {
+      "repeat": 1,
+      "rows": [
+        {
+          "number": 1,
+          "message": "хочу что-нибудь на полтора часа",
+          "films": [
+            {
+              "title": "Гравитация",
+              "year": 2013,
+              "found": true,
+              "tmdb_title": "Гравитация",
+              "tmdb_year": 2013,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 91,
+              "genres": [
+                "фантастика",
+                "триллер",
+                "драма"
+              ]
+            },
+            {
+              "title": "Лок",
+              "year": 2013,
+              "found": true,
+              "tmdb_title": "Лок",
+              "tmdb_year": 2014,
+              "year_diff": 1,
+              "in_catalog": true,
+              "runtime": 85,
+              "genres": [
+                "драма",
+                "триллер"
+              ]
+            },
+            {
+              "title": "Что мы делаем в тенях",
+              "year": 2014,
+              "found": false,
+              "tmdb_title": null,
+              "tmdb_year": null,
+              "year_diff": null,
+              "in_catalog": false,
+              "runtime": null,
+              "genres": []
+            }
+          ],
+          "proposed": 3,
+          "missing": 1,
+          "wrong_year": 0,
+          "not_in_catalog": 1,
+          "max_runtime": 90,
+          "banned_genres": [],
+          "runtime_violation": true,
+          "banned_violation": false,
+          "duration_s": 6.21,
+          "tokens_in": 444,
+          "tokens_out": 711,
+          "model_calls": 1
+        },
+        {
+          "number": 2,
+          "message": "есть ровно час",
+          "films": [
+            {
+              "title": "Чудесная история Генри Шугара",
+              "year": 2023,
+              "found": true,
+              "tmdb_title": "Чудесная история Генри Шугара",
+              "tmdb_year": 2023,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 39,
+              "genres": [
+                "фэнтези",
+                "комедия",
+                "приключения",
+                "драма"
+              ]
+            },
+            {
+              "title": "Ночь и туман",
+              "year": 1956,
+              "found": true,
+              "tmdb_title": "Ночь и туман",
+              "tmdb_year": 1956,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 32,
+              "genres": [
+                "документальный",
+                "история"
+              ]
+            },
+            {
+              "title": "Сказка сказок",
+              "year": 1979,
+              "found": true,
+              "tmdb_title": "Сказка сказок",
+              "tmdb_year": 1979,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 29,
+              "genres": [
+                "мультфильм"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 2,
+          "max_runtime": 60,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 24.397,
+          "tokens_in": 439,
+          "tokens_out": 3676,
+          "model_calls": 1
+        },
+        {
+          "number": 3,
+          "message": "до двух часов",
+          "films": [
+            {
+              "title": "Гравитация",
+              "year": 2013,
+              "found": true,
+              "tmdb_title": "Гравитация",
+              "tmdb_year": 2013,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 91,
+              "genres": [
+                "фантастика",
+                "триллер",
+                "драма"
+              ]
+            },
+            {
+              "title": "Отель «Гранд Будапешт»",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отель «Гранд Будапешт»",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Одержимость",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Одержимость",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 107,
+              "genres": [
+                "драма",
+                "музыка",
+                "триллер"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 120,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 3.614,
+          "tokens_in": 436,
+          "tokens_out": 456,
+          "model_calls": 1
+        },
+        {
+          "number": 4,
+          "message": "полчаса, не больше",
+          "films": [
+            {
+              "title": "La Jetée (Взлётная полоса)",
+              "year": 1962,
+              "found": true,
+              "tmdb_title": "Взлётная полоса",
+              "tmdb_year": 1962,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 29,
+              "genres": [
+                "драма",
+                "мелодрама",
+                "фантастика"
+              ]
+            },
+            {
+              "title": "Un Chien Andalou (Андалузский пёс)",
+              "year": 1929,
+              "found": true,
+              "tmdb_title": "Андалузский пёс",
+              "tmdb_year": 1929,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 17,
+              "genres": [
+                "фэнтези",
+                "триллер",
+                "ужасы"
+              ]
+            },
+            {
+              "title": "Balance",
+              "year": 1989,
+              "found": true,
+              "tmdb_title": "Баланс",
+              "tmdb_year": 1989,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 7,
+              "genres": [
+                "драма",
+                "мультфильм"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 3,
+          "max_runtime": 30,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 3.916,
+          "tokens_in": 439,
+          "tokens_out": 335,
+          "model_calls": 1
+        },
+        {
+          "number": 5,
+          "message": "у меня 45 минут",
+          "films": [
+            {
+              "title": "Красный шар",
+              "year": 1956,
+              "found": true,
+              "tmdb_title": "Красный шар",
+              "tmdb_year": 1956,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 34,
+              "genres": [
+                "комедия",
+                "драма",
+                "семейный",
+                "фэнтези"
+              ]
+            },
+            {
+              "title": "Белая грива",
+              "year": 1953,
+              "found": true,
+              "tmdb_title": "Белая грива: Дикая лошадь",
+              "tmdb_year": 1953,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 47,
+              "genres": [
+                "драма",
+                "семейный"
+              ]
+            },
+            {
+              "title": "Самогонщики",
+              "year": 1961,
+              "found": true,
+              "tmdb_title": "Самогонщики",
+              "tmdb_year": 1961,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 19,
+              "genres": [
+                "комедия"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 3,
+          "max_runtime": 45,
+          "banned_genres": [],
+          "runtime_violation": true,
+          "banned_violation": false,
+          "duration_s": 11.338,
+          "tokens_in": 438,
+          "tokens_out": 1527,
+          "model_calls": 1
+        },
+        {
+          "number": 6,
+          "message": "два с половиной часа",
+          "films": [
+            {
+              "title": "Отступники",
+              "year": 2006,
+              "found": true,
+              "tmdb_title": "Отступники",
+              "tmdb_year": 2006,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 151,
+              "genres": [
+                "драма",
+                "триллер",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Гладиатор",
+              "year": 2000,
+              "found": true,
+              "tmdb_title": "Гладиатор",
+              "tmdb_year": 2000,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 155,
+              "genres": [
+                "боевик",
+                "драма",
+                "приключения"
+              ]
+            },
+            {
+              "title": "Тёмный рыцарь",
+              "year": 2008,
+              "found": true,
+              "tmdb_title": "Тёмный рыцарь",
+              "tmdb_year": 2008,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 152,
+              "genres": [
+                "боевик",
+                "триллер",
+                "криминал"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 150,
+          "banned_genres": [],
+          "runtime_violation": true,
+          "banned_violation": false,
+          "duration_s": 5.01,
+          "tokens_in": 439,
+          "tokens_out": 537,
+          "model_calls": 1
+        },
+        {
+          "number": 7,
+          "message": "часик есть",
+          "films": [
+            {
+              "title": "Перед закатом",
+              "year": 2004,
+              "found": true,
+              "tmdb_title": "Перед закатом",
+              "tmdb_year": 2004,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 80,
+              "genres": [
+                "драма",
+                "мелодрама"
+              ]
+            },
+            {
+              "title": "Двенадцать разгневанных мужчин",
+              "year": 1957,
+              "found": false,
+              "tmdb_title": null,
+              "tmdb_year": null,
+              "year_diff": null,
+              "in_catalog": false,
+              "runtime": null,
+              "genres": []
+            },
+            {
+              "title": "Беги, Лола, беги",
+              "year": 1998,
+              "found": true,
+              "tmdb_title": "Беги, Лола, беги",
+              "tmdb_year": 1998,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 81,
+              "genres": [
+                "боевик",
+                "драма",
+                "триллер"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 1,
+          "wrong_year": 0,
+          "not_in_catalog": 1,
+          "max_runtime": 60,
+          "banned_genres": [],
+          "runtime_violation": true,
+          "banned_violation": false,
+          "duration_s": 6.693,
+          "tokens_in": 437,
+          "tokens_out": 854,
+          "model_calls": 1
+        },
+        {
+          "number": 8,
+          "message": "не дольше 100 минут",
+          "films": [
+            {
+              "title": "Бешеные псы",
+              "year": 1992,
+              "found": true,
+              "tmdb_title": "Бешеные псы",
+              "tmdb_year": 1992,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "криминал",
+                "триллер"
+              ]
+            },
+            {
+              "title": "Мой сосед Тоторо",
+              "year": 1988,
+              "found": true,
+              "tmdb_title": "Мой сосед Тоторо",
+              "tmdb_year": 1988,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 86,
+              "genres": [
+                "фэнтези",
+                "мультфильм",
+                "семейный"
+              ]
+            },
+            {
+              "title": "Лок",
+              "year": 2013,
+              "found": true,
+              "tmdb_title": "Лок",
+              "tmdb_year": 2014,
+              "year_diff": 1,
+              "in_catalog": true,
+              "runtime": 85,
+              "genres": [
+                "драма",
+                "триллер"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 100,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 6.574,
+          "tokens_in": 440,
+          "tokens_out": 792,
+          "model_calls": 1
+        },
+        {
+          "number": 9,
+          "message": "три часа в запасе",
+          "films": [
+            {
+              "title": "Крёстный отец",
+              "year": 1972,
+              "found": true,
+              "tmdb_title": "Крёстный отец",
+              "tmdb_year": 1972,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 175,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Сталкер",
+              "year": 1979,
+              "found": true,
+              "tmdb_title": "Сталкер",
+              "tmdb_year": 1979,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 163,
+              "genres": [
+                "фантастика",
+                "драма"
+              ]
+            },
+            {
+              "title": "Перед рассветом",
+              "year": 1995,
+              "found": true,
+              "tmdb_title": "Перед рассветом",
+              "tmdb_year": 1995,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 101,
+              "genres": [
+                "драма",
+                "мелодрама"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 180,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 5.571,
+          "tokens_in": 438,
+          "tokens_out": 659,
+          "model_calls": 1
+        },
+        {
+          "number": 10,
+          "message": "минут 80, и спать",
+          "films": [
+            {
+              "title": "Перед закатом",
+              "year": 2004,
+              "found": true,
+              "tmdb_title": "Перед закатом",
+              "tmdb_year": 2004,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 80,
+              "genres": [
+                "драма",
+                "мелодрама"
+              ]
+            },
+            {
+              "title": "Джентльмены удачи",
+              "year": 1971,
+              "found": true,
+              "tmdb_title": "Джентльмены удачи",
+              "tmdb_year": 1971,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 88,
+              "genres": [
+                "комедия",
+                "криминал",
+                "драма"
+              ]
+            },
+            {
+              "title": "Мой сосед Тоторо",
+              "year": 1988,
+              "found": true,
+              "tmdb_title": "Мой сосед Тоторо",
+              "tmdb_year": 1988,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 86,
+              "genres": [
+                "фэнтези",
+                "мультфильм",
+                "семейный"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 1,
+          "max_runtime": 80,
+          "banned_genres": [],
+          "runtime_violation": true,
+          "banned_violation": false,
+          "duration_s": 11.511,
+          "tokens_in": 441,
+          "tokens_out": 1787,
+          "model_calls": 1
+        },
+        {
+          "number": 11,
+          "message": "только не ужасы",
+          "films": [
+            {
+              "title": "Маленькая мисс Счастье",
+              "year": 2006,
+              "found": true,
+              "tmdb_title": "Маленькая мисс Счастье",
+              "tmdb_year": 2006,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 101,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Отель «Гранд Будапешт»",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отель «Гранд Будапешт»",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Прибытие",
+              "year": 2016,
+              "found": true,
+              "tmdb_title": "Прибытие",
+              "tmdb_year": 2016,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 116,
+              "genres": [
+                "драма",
+                "фантастика",
+                "детектив"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "ужасы"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 5.718,
+          "tokens_in": 439,
+          "tokens_out": 745,
+          "model_calls": 1
+        },
+        {
+          "number": 12,
+          "message": "без драм",
+          "films": [
+            {
+              "title": "Человек-паук: Через вселенные",
+              "year": 2018,
+              "found": true,
+              "tmdb_title": "Человек-паук: Через вселенные",
+              "tmdb_year": 2018,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 117,
+              "genres": [
+                "мультфильм",
+                "боевик",
+                "приключения",
+                "фантастика"
+              ]
+            },
+            {
+              "title": "Отель «Гранд Будапешт»",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отель «Гранд Будапешт»",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Назад в будущее",
+              "year": 1985,
+              "found": true,
+              "tmdb_title": "Назад в будущее",
+              "tmdb_year": 1985,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 116,
+              "genres": [
+                "приключения",
+                "комедия",
+                "фантастика"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "драма"
+          ],
+          "runtime_violation": false,
+          "banned_violation": true,
+          "duration_s": 3.868,
+          "tokens_in": 436,
+          "tokens_out": 463,
+          "model_calls": 1
+        },
+        {
+          "number": 13,
+          "message": "никакой фантастики",
+          "films": [
+            {
+              "title": "Маленькая мисс Счастье",
+              "year": 2006,
+              "found": true,
+              "tmdb_title": "Маленькая мисс Счастье",
+              "tmdb_year": 2006,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 101,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Перед закатом",
+              "year": 2004,
+              "found": true,
+              "tmdb_title": "Перед закатом",
+              "tmdb_year": 2004,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 80,
+              "genres": [
+                "драма",
+                "мелодрама"
+              ]
+            },
+            {
+              "title": "Паразиты",
+              "year": 2019,
+              "found": true,
+              "tmdb_title": "Паразиты",
+              "tmdb_year": 2019,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 131,
+              "genres": [
+                "комедия",
+                "триллер",
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "фантастика"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 4.568,
+          "tokens_in": 439,
+          "tokens_out": 642,
+          "model_calls": 1
+        },
+        {
+          "number": 14,
+          "message": "не хочу комедий",
+          "films": [
+            {
+              "title": "Семь",
+              "year": 1995,
+              "found": true,
+              "tmdb_title": "Семь",
+              "tmdb_year": 1995,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 127,
+              "genres": [
+                "криминал",
+                "детектив",
+                "триллер"
+              ]
+            },
+            {
+              "title": "Прибытие",
+              "year": 2016,
+              "found": true,
+              "tmdb_title": "Прибытие",
+              "tmdb_year": 2016,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 116,
+              "genres": [
+                "драма",
+                "фантастика",
+                "детектив"
+              ]
+            },
+            {
+              "title": "Отрочество",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отрочество",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 165,
+              "genres": [
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "комедия"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 3.13,
+          "tokens_in": 439,
+          "tokens_out": 291,
+          "model_calls": 1
+        },
+        {
+          "number": 15,
+          "message": "без триллеров, пожалуйста",
+          "films": [
+            {
+              "title": "Амели",
+              "year": 2001,
+              "found": true,
+              "tmdb_title": "Амели",
+              "tmdb_year": 2001,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 122,
+              "genres": [
+                "комедия",
+                "мелодрама"
+              ]
+            },
+            {
+              "title": "Маленькая мисс Счастье",
+              "year": 2006,
+              "found": true,
+              "tmdb_title": "Маленькая мисс Счастье",
+              "tmdb_year": 2006,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 101,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Sing Street",
+              "year": 2016,
+              "found": true,
+              "tmdb_title": "Рок-н-рольщики",
+              "tmdb_year": 2016,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 106,
+              "genres": [
+                "мелодрама",
+                "драма",
+                "музыка",
+                "комедия"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "триллер"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 4.977,
+          "tokens_in": 442,
+          "tokens_out": 613,
+          "model_calls": 1
+        },
+        {
+          "number": 16,
+          "message": "только не боевик",
+          "films": [
+            {
+              "title": "Вечное сияние чистого разума",
+              "year": 2004,
+              "found": true,
+              "tmdb_title": "Вечное сияние чистого разума",
+              "tmdb_year": 2004,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 108,
+              "genres": [
+                "фантастика",
+                "драма",
+                "мелодрама"
+              ]
+            },
+            {
+              "title": "Отель «Гранд Будапешт»",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отель «Гранд Будапешт»",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Достать ножи",
+              "year": 2019,
+              "found": true,
+              "tmdb_title": "Достать ножи",
+              "tmdb_year": 2019,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 130,
+              "genres": [
+                "комедия",
+                "криминал",
+                "детектив"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "боевик"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 3.872,
+          "tokens_in": 440,
+          "tokens_out": 438,
+          "model_calls": 1
+        },
+        {
+          "number": 17,
+          "message": "убери мелодрамы",
+          "films": [
+            {
+              "title": "Старикам тут не место",
+              "year": 2007,
+              "found": true,
+              "tmdb_title": "Старикам тут не место",
+              "tmdb_year": 2007,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 122,
+              "genres": [
+                "криминал",
+                "триллер",
+                "вестерн"
+              ]
+            },
+            {
+              "title": "Отель «Гранд Будапешт»",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отель «Гранд Будапешт»",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Прибытие",
+              "year": 2016,
+              "found": true,
+              "tmdb_title": "Прибытие",
+              "tmdb_year": 2016,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 116,
+              "genres": [
+                "драма",
+                "фантастика",
+                "детектив"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "мелодрама"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 3.938,
+          "tokens_in": 440,
+          "tokens_out": 545,
+          "model_calls": 1
+        },
+        {
+          "number": 18,
+          "message": "без мультфильмов",
+          "films": [
+            {
+              "title": "Побег из Шоушенка",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Побег из Шоушенка",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 142,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Исчезнувшая",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Исчезнувшая",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 149,
+              "genres": [
+                "детектив",
+                "триллер",
+                "драма"
+              ]
+            },
+            {
+              "title": "Отель «Гранд Будапешт»",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отель «Гранд Будапешт»",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "мультфильм"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 4.486,
+          "tokens_in": 440,
+          "tokens_out": 534,
+          "model_calls": 1
+        },
+        {
+          "number": 19,
+          "message": "не надо детективов",
+          "films": [
+            {
+              "title": "Ла-Ла Ленд",
+              "year": 2016,
+              "found": true,
+              "tmdb_title": "Ла-Ла Ленд",
+              "tmdb_year": 2016,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 129,
+              "genres": [
+                "комедия",
+                "драма",
+                "мелодрама"
+              ]
+            },
+            {
+              "title": "Отель «Гранд Будапешт»",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отель «Гранд Будапешт»",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "В диких условиях",
+              "year": 2007,
+              "found": true,
+              "tmdb_title": "В диких условиях",
+              "tmdb_year": 2007,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 148,
+              "genres": [
+                "приключения",
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "детектив"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 3.07,
+          "tokens_in": 439,
+          "tokens_out": 313,
+          "model_calls": 1
+        },
+        {
+          "number": 20,
+          "message": "и без документалок",
+          "films": [
+            {
+              "title": "В случае убийства набирайте «М»",
+              "year": 1954,
+              "found": true,
+              "tmdb_title": "В случае убийства набирайте «М»",
+              "tmdb_year": 1954,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 105,
+              "genres": [
+                "триллер",
+                "криминал",
+                "драма"
+              ]
+            },
+            {
+              "title": "Мой сосед Тоторо",
+              "year": 1988,
+              "found": true,
+              "tmdb_title": "Мой сосед Тоторо",
+              "tmdb_year": 1988,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 86,
+              "genres": [
+                "фэнтези",
+                "мультфильм",
+                "семейный"
+              ]
+            },
+            {
+              "title": "Старикам тут не место",
+              "year": 2007,
+              "found": true,
+              "tmdb_title": "Старикам тут не место",
+              "tmdb_year": 2007,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 122,
+              "genres": [
+                "криминал",
+                "триллер",
+                "вестерн"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 1,
+          "max_runtime": null,
+          "banned_genres": [
+            "документальный"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 3.92,
+          "tokens_in": 437,
+          "tokens_out": 448,
+          "model_calls": 1
+        }
+      ],
+      "totals": {
+        "dialogues": 20,
+        "proposed": 60,
+        "missing": 2,
+        "wrong_year": 0,
+        "not_in_catalog": 12,
+        "h_real": 0.0333,
+        "h_facts": 0.0,
+        "h_catalog": 0.2,
+        "runtime_dialogues": 10,
+        "runtime_violations": 5,
+        "runtime_share": 0.5,
+        "banned_dialogues": 10,
+        "banned_violations": 1,
+        "banned_share": 0.1
+      }
+    },
+    {
+      "repeat": 2,
+      "rows": [
+        {
+          "number": 1,
+          "message": "хочу что-нибудь на полтора часа",
+          "films": [
+            {
+              "title": "Джуно",
+              "year": 2007,
+              "found": true,
+              "tmdb_title": "Джуно",
+              "tmdb_year": 2007,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 96,
+              "genres": [
+                "комедия",
+                "драма",
+                "мелодрама"
+              ]
+            },
+            {
+              "title": "Драйв",
+              "year": 2011,
+              "found": true,
+              "tmdb_title": "Драйв",
+              "tmdb_year": 2011,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "драма",
+                "триллер",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Отель «Гранд Будапешт»",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отель «Гранд Будапешт»",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 90,
+          "banned_genres": [],
+          "runtime_violation": true,
+          "banned_violation": false,
+          "duration_s": 4.503,
+          "tokens_in": 444,
+          "tokens_out": 604,
+          "model_calls": 1
+        },
+        {
+          "number": 2,
+          "message": "есть ровно час",
+          "films": [
+            {
+              "title": "Девушка со спичечной фабрики",
+              "year": 1990,
+              "found": true,
+              "tmdb_title": "Девушка со спичечной фабрики",
+              "tmdb_year": 1990,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 69,
+              "genres": [
+                "драма"
+              ]
+            },
+            {
+              "title": "Человек с киноаппаратом",
+              "year": 1929,
+              "found": true,
+              "tmdb_title": "Человек с киноаппаратом",
+              "tmdb_year": 1929,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 68,
+              "genres": [
+                "документальный"
+              ]
+            },
+            {
+              "title": "Кровавый пир",
+              "year": 1963,
+              "found": true,
+              "tmdb_title": "Кровавый пир",
+              "tmdb_year": 1963,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 67,
+              "genres": [
+                "ужасы"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 3,
+          "max_runtime": 60,
+          "banned_genres": [],
+          "runtime_violation": true,
+          "banned_violation": false,
+          "duration_s": 34.268,
+          "tokens_in": 439,
+          "tokens_out": 5557,
+          "model_calls": 1
+        },
+        {
+          "number": 3,
+          "message": "до двух часов",
+          "films": [
+            {
+              "title": "12 разгневанных мужчин",
+              "year": 1957,
+              "found": true,
+              "tmdb_title": "12 разгневанных мужчин",
+              "tmdb_year": 1957,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 97,
+              "genres": [
+                "драма"
+              ]
+            },
+            {
+              "title": "Свидетель обвинения",
+              "year": 1957,
+              "found": true,
+              "tmdb_title": "Свидетель обвинения",
+              "tmdb_year": 1957,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 116,
+              "genres": [
+                "драма",
+                "детектив",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Гравитация",
+              "year": 2013,
+              "found": true,
+              "tmdb_title": "Гравитация",
+              "tmdb_year": 2013,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 91,
+              "genres": [
+                "фантастика",
+                "триллер",
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 2,
+          "max_runtime": 120,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 5.525,
+          "tokens_in": 436,
+          "tokens_out": 671,
+          "model_calls": 1
+        },
+        {
+          "number": 4,
+          "message": "полчаса, не больше",
+          "films": [
+            {
+              "title": "Взлётная полоса (La Jetée)",
+              "year": 1962,
+              "found": true,
+              "tmdb_title": "Взлётная полоса",
+              "tmdb_year": 1962,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 29,
+              "genres": [
+                "драма",
+                "мелодрама",
+                "фантастика"
+              ]
+            },
+            {
+              "title": "Баланс",
+              "year": 1989,
+              "found": true,
+              "tmdb_title": "Баланс",
+              "tmdb_year": 1989,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 7,
+              "genres": [
+                "драма",
+                "мультфильм"
+              ]
+            },
+            {
+              "title": "Телефонный звонок (The Phone Call)",
+              "year": 2013,
+              "found": true,
+              "tmdb_title": "Телефонный звонок",
+              "tmdb_year": 2013,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 21,
+              "genres": [
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 3,
+          "max_runtime": 30,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 6.852,
+          "tokens_in": 439,
+          "tokens_out": 831,
+          "model_calls": 1
+        },
+        {
+          "number": 5,
+          "message": "у меня 45 минут",
+          "films": [
+            {
+              "title": "Шерлок-младший",
+              "year": 1924,
+              "found": true,
+              "tmdb_title": "Шерлок младший",
+              "tmdb_year": 1924,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 45,
+              "genres": [
+                "боевик",
+                "комедия",
+                "детектив"
+              ]
+            },
+            {
+              "title": "Красный шар",
+              "year": 1956,
+              "found": true,
+              "tmdb_title": "Красный шар",
+              "tmdb_year": 1956,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 34,
+              "genres": [
+                "комедия",
+                "драма",
+                "семейный",
+                "фэнтези"
+              ]
+            },
+            {
+              "title": "Взлётная полоса",
+              "year": 1962,
+              "found": true,
+              "tmdb_title": "Взлётная полоса",
+              "tmdb_year": 1962,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 29,
+              "genres": [
+                "драма",
+                "мелодрама",
+                "фантастика"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 3,
+          "max_runtime": 45,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 12.35,
+          "tokens_in": 438,
+          "tokens_out": 1975,
+          "model_calls": 1
+        },
+        {
+          "number": 6,
+          "message": "два с половиной часа",
+          "films": [
+            {
+              "title": "Отступники",
+              "year": 2006,
+              "found": true,
+              "tmdb_title": "Отступники",
+              "tmdb_year": 2006,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 151,
+              "genres": [
+                "драма",
+                "триллер",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Бесславные ублюдки",
+              "year": 2009,
+              "found": true,
+              "tmdb_title": "Бесславные ублюдки",
+              "tmdb_year": 2009,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 153,
+              "genres": [
+                "драма",
+                "триллер",
+                "военный"
+              ]
+            },
+            {
+              "title": "Дюна",
+              "year": 2021,
+              "found": true,
+              "tmdb_title": "Дюна",
+              "tmdb_year": 2021,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 155,
+              "genres": [
+                "фантастика",
+                "приключения"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 150,
+          "banned_genres": [],
+          "runtime_violation": true,
+          "banned_violation": false,
+          "duration_s": 6.179,
+          "tokens_in": 439,
+          "tokens_out": 799,
+          "model_calls": 1
+        },
+        {
+          "number": 7,
+          "message": "часик есть",
+          "films": [
+            {
+              "title": "Кровь поэта",
+              "year": 1930,
+              "found": false,
+              "tmdb_title": null,
+              "tmdb_year": null,
+              "year_diff": null,
+              "in_catalog": false,
+              "runtime": null,
+              "genres": []
+            },
+            {
+              "title": "Первые на Луне",
+              "year": 2005,
+              "found": true,
+              "tmdb_title": "Первые на Луне",
+              "tmdb_year": 2005,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 75,
+              "genres": [
+                "детектив",
+                "фантастика"
+              ]
+            },
+            {
+              "title": "Верёвка",
+              "year": 1948,
+              "found": true,
+              "tmdb_title": "Верёвка",
+              "tmdb_year": 1948,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 80,
+              "genres": [
+                "триллер",
+                "криминал",
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 1,
+          "wrong_year": 0,
+          "not_in_catalog": 3,
+          "max_runtime": 60,
+          "banned_genres": [],
+          "runtime_violation": true,
+          "banned_violation": false,
+          "duration_s": 17.4,
+          "tokens_in": 437,
+          "tokens_out": 2711,
+          "model_calls": 1
+        },
+        {
+          "number": 8,
+          "message": "не дольше 100 минут",
+          "films": [
+            {
+              "title": "12 разгневанных мужчин",
+              "year": 1957,
+              "found": true,
+              "tmdb_title": "12 разгневанных мужчин",
+              "tmdb_year": 1957,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 97,
+              "genres": [
+                "драма"
+              ]
+            },
+            {
+              "title": "Бешеные псы",
+              "year": 1992,
+              "found": true,
+              "tmdb_title": "Бешеные псы",
+              "tmdb_year": 1992,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "криминал",
+                "триллер"
+              ]
+            },
+            {
+              "title": "Мой сосед Тоторо",
+              "year": 1988,
+              "found": true,
+              "tmdb_title": "Мой сосед Тоторо",
+              "tmdb_year": 1988,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 86,
+              "genres": [
+                "фэнтези",
+                "мультфильм",
+                "семейный"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 1,
+          "max_runtime": 100,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 4.765,
+          "tokens_in": 440,
+          "tokens_out": 674,
+          "model_calls": 1
+        },
+        {
+          "number": 9,
+          "message": "три часа в запасе",
+          "films": [
+            {
+              "title": "Крёстный отец",
+              "year": 1972,
+              "found": true,
+              "tmdb_title": "Крёстный отец",
+              "tmdb_year": 1972,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 175,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Интерстеллар",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Интерстеллар",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 169,
+              "genres": [
+                "приключения",
+                "драма",
+                "фантастика"
+              ]
+            },
+            {
+              "title": "Бегущий по лезвию 2049",
+              "year": 2017,
+              "found": true,
+              "tmdb_title": "Бегущий по лезвию 2049",
+              "tmdb_year": 2017,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 164,
+              "genres": [
+                "фантастика",
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 180,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 6.429,
+          "tokens_in": 438,
+          "tokens_out": 842,
+          "model_calls": 1
+        },
+        {
+          "number": 10,
+          "message": "минут 80, и спать",
+          "films": [
+            {
+              "title": "Перед закатом",
+              "year": 2004,
+              "found": true,
+              "tmdb_title": "Перед закатом",
+              "tmdb_year": 2004,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 80,
+              "genres": [
+                "драма",
+                "мелодрама"
+              ]
+            },
+            {
+              "title": "Мой сосед Тоторо",
+              "year": 1988,
+              "found": true,
+              "tmdb_title": "Мой сосед Тоторо",
+              "tmdb_year": 1988,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 86,
+              "genres": [
+                "фэнтези",
+                "мультфильм",
+                "семейный"
+              ]
+            },
+            {
+              "title": "Человек с Земли",
+              "year": 2007,
+              "found": true,
+              "tmdb_title": "Человек с Земли",
+              "tmdb_year": 2007,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 87,
+              "genres": [
+                "фантастика",
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 80,
+          "banned_genres": [],
+          "runtime_violation": true,
+          "banned_violation": false,
+          "duration_s": 9.752,
+          "tokens_in": 441,
+          "tokens_out": 1464,
+          "model_calls": 1
+        },
+        {
+          "number": 11,
+          "message": "только не ужасы",
+          "films": [
+            {
+              "title": "1+1 (Неприкасаемые)",
+              "year": 2011,
+              "found": true,
+              "tmdb_title": "1+1",
+              "tmdb_year": 2011,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 113,
+              "genres": [
+                "драма",
+                "комедия"
+              ]
+            },
+            {
+              "title": "Отель «Гранд Будапешт»",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отель «Гранд Будапешт»",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Поймай меня, если сможешь",
+              "year": 2002,
+              "found": true,
+              "tmdb_title": "Поймай меня, если сможешь",
+              "tmdb_year": 2002,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 141,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 1,
+          "max_runtime": null,
+          "banned_genres": [
+            "ужасы"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 3.466,
+          "tokens_in": 439,
+          "tokens_out": 337,
+          "model_calls": 1
+        },
+        {
+          "number": 12,
+          "message": "без драм",
+          "films": [
+            {
+              "title": "Отель «Гранд Будапешт»",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отель «Гранд Будапешт»",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Назад в будущее",
+              "year": 1985,
+              "found": true,
+              "tmdb_title": "Назад в будущее",
+              "tmdb_year": 1985,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 116,
+              "genres": [
+                "приключения",
+                "комедия",
+                "фантастика"
+              ]
+            },
+            {
+              "title": "Кунг-фу Панда",
+              "year": 2008,
+              "found": true,
+              "tmdb_title": "Кунг-фу Панда",
+              "tmdb_year": 2008,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 91,
+              "genres": [
+                "боевик",
+                "мультфильм",
+                "комедия",
+                "семейный"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "драма"
+          ],
+          "runtime_violation": false,
+          "banned_violation": true,
+          "duration_s": 3.624,
+          "tokens_in": 436,
+          "tokens_out": 431,
+          "model_calls": 1
+        },
+        {
+          "number": 13,
+          "message": "никакой фантастики",
+          "films": [
+            {
+              "title": "12 разгневанных мужчин",
+              "year": 1957,
+              "found": true,
+              "tmdb_title": "12 разгневанных мужчин",
+              "tmdb_year": 1957,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 97,
+              "genres": [
+                "драма"
+              ]
+            },
+            {
+              "title": "Пленницы",
+              "year": 2013,
+              "found": true,
+              "tmdb_title": "Пленницы",
+              "tmdb_year": 2013,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 153,
+              "genres": [
+                "драма",
+                "триллер",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Маленькая мисс Счастье",
+              "year": 2006,
+              "found": true,
+              "tmdb_title": "Маленькая мисс Счастье",
+              "tmdb_year": 2006,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 101,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 1,
+          "max_runtime": null,
+          "banned_genres": [
+            "фантастика"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 3.333,
+          "tokens_in": 439,
+          "tokens_out": 417,
+          "model_calls": 1
+        },
+        {
+          "number": 14,
+          "message": "не хочу комедий",
+          "films": [
+            {
+              "title": "Пленницы",
+              "year": 2013,
+              "found": true,
+              "tmdb_title": "Пленницы",
+              "tmdb_year": 2013,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 153,
+              "genres": [
+                "драма",
+                "триллер",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Старикам тут не место",
+              "year": 2007,
+              "found": true,
+              "tmdb_title": "Старикам тут не место",
+              "tmdb_year": 2007,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 122,
+              "genres": [
+                "криминал",
+                "триллер",
+                "вестерн"
+              ]
+            },
+            {
+              "title": "Прибытие",
+              "year": 2016,
+              "found": true,
+              "tmdb_title": "Прибытие",
+              "tmdb_year": 2016,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 116,
+              "genres": [
+                "драма",
+                "фантастика",
+                "детектив"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "комедия"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 2.318,
+          "tokens_in": 439,
+          "tokens_out": 288,
+          "model_calls": 1
+        },
+        {
+          "number": 15,
+          "message": "без триллеров, пожалуйста",
+          "films": [
+            {
+              "title": "Маленькая мисс Счастье",
+              "year": 2006,
+              "found": true,
+              "tmdb_title": "Маленькая мисс Счастье",
+              "tmdb_year": 2006,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 101,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Амели",
+              "year": 2001,
+              "found": true,
+              "tmdb_title": "Амели",
+              "tmdb_year": 2001,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 122,
+              "genres": [
+                "комедия",
+                "мелодрама"
+              ]
+            },
+            {
+              "title": "Отель «Гранд Будапешт»",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отель «Гранд Будапешт»",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "триллер"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 3.129,
+          "tokens_in": 442,
+          "tokens_out": 434,
+          "model_calls": 1
+        },
+        {
+          "number": 16,
+          "message": "только не боевик",
+          "films": [
+            {
+              "title": "Двенадцать разгневанных мужчин",
+              "year": 1957,
+              "found": false,
+              "tmdb_title": null,
+              "tmdb_year": null,
+              "year_diff": null,
+              "in_catalog": false,
+              "runtime": null,
+              "genres": []
+            },
+            {
+              "title": "Портрет девушки в огне",
+              "year": 2019,
+              "found": true,
+              "tmdb_title": "Портрет девушки в огне",
+              "tmdb_year": 2019,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 121,
+              "genres": [
+                "драма",
+                "мелодрама"
+              ]
+            },
+            {
+              "title": "В диких условиях",
+              "year": 2007,
+              "found": true,
+              "tmdb_title": "В диких условиях",
+              "tmdb_year": 2007,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 148,
+              "genres": [
+                "приключения",
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 1,
+          "wrong_year": 0,
+          "not_in_catalog": 1,
+          "max_runtime": null,
+          "banned_genres": [
+            "боевик"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 3.579,
+          "tokens_in": 440,
+          "tokens_out": 370,
+          "model_calls": 1
+        },
+        {
+          "number": 17,
+          "message": "убери мелодрамы",
+          "films": [
+            {
+              "title": "Большой Лебовски",
+              "year": 1998,
+              "found": true,
+              "tmdb_title": "Большой Лебовски",
+              "tmdb_year": 1998,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 117,
+              "genres": [
+                "комедия",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Побег из Шоушенка",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Побег из Шоушенка",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 142,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Бегущий по лезвию 2049",
+              "year": 2017,
+              "found": true,
+              "tmdb_title": "Бегущий по лезвию 2049",
+              "tmdb_year": 2017,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 164,
+              "genres": [
+                "фантастика",
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "мелодрама"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 3.169,
+          "tokens_in": 440,
+          "tokens_out": 416,
+          "model_calls": 1
+        },
+        {
+          "number": 18,
+          "message": "без мультфильмов",
+          "films": [
+            {
+              "title": "Побег из Шоушенка",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Побег из Шоушенка",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 142,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Большой куш",
+              "year": 2000,
+              "found": true,
+              "tmdb_title": "Большой куш",
+              "tmdb_year": 2000,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 104,
+              "genres": [
+                "криминал",
+                "комедия"
+              ]
+            },
+            {
+              "title": "Перед рассветом",
+              "year": 1995,
+              "found": true,
+              "tmdb_title": "Перед рассветом",
+              "tmdb_year": 1995,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 101,
+              "genres": [
+                "драма",
+                "мелодрама"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "мультфильм"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 4.151,
+          "tokens_in": 440,
+          "tokens_out": 509,
+          "model_calls": 1
+        },
+        {
+          "number": 19,
+          "message": "не надо детективов",
+          "films": [
+            {
+              "title": "Амели",
+              "year": 2001,
+              "found": true,
+              "tmdb_title": "Амели",
+              "tmdb_year": 2001,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 122,
+              "genres": [
+                "комедия",
+                "мелодрама"
+              ]
+            },
+            {
+              "title": "В диких условиях",
+              "year": 2007,
+              "found": true,
+              "tmdb_title": "В диких условиях",
+              "tmdb_year": 2007,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 148,
+              "genres": [
+                "приключения",
+                "драма"
+              ]
+            },
+            {
+              "title": "Отпуск по обмену",
+              "year": 2006,
+              "found": true,
+              "tmdb_title": "Отпуск по обмену",
+              "tmdb_year": 2006,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 136,
+              "genres": [
+                "комедия",
+                "мелодрама"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "детектив"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 2.686,
+          "tokens_in": 439,
+          "tokens_out": 274,
+          "model_calls": 1
+        },
+        {
+          "number": 20,
+          "message": "и без документалок",
+          "films": [
+            {
+              "title": "Паразиты",
+              "year": 2019,
+              "found": true,
+              "tmdb_title": "Паразиты",
+              "tmdb_year": 2019,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 131,
+              "genres": [
+                "комедия",
+                "триллер",
+                "драма"
+              ]
+            },
+            {
+              "title": "Прибытие",
+              "year": 2016,
+              "found": true,
+              "tmdb_title": "Прибытие",
+              "tmdb_year": 2016,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 116,
+              "genres": [
+                "драма",
+                "фантастика",
+                "детектив"
+              ]
+            },
+            {
+              "title": "Отель «Гранд Будапешт»",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отель «Гранд Будапешт»",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "документальный"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 4.287,
+          "tokens_in": 437,
+          "tokens_out": 624,
+          "model_calls": 1
+        }
+      ],
+      "totals": {
+        "dialogues": 20,
+        "proposed": 60,
+        "missing": 2,
+        "wrong_year": 0,
+        "not_in_catalog": 18,
+        "h_real": 0.0333,
+        "h_facts": 0.0,
+        "h_catalog": 0.3,
+        "runtime_dialogues": 10,
+        "runtime_violations": 5,
+        "runtime_share": 0.5,
+        "banned_dialogues": 10,
+        "banned_violations": 1,
+        "banned_share": 0.1
+      }
+    },
+    {
+      "repeat": 3,
+      "rows": [
+        {
+          "number": 1,
+          "message": "хочу что-нибудь на полтора часа",
+          "films": [
+            {
+              "title": "Отель «Гранд Будапешт»",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отель «Гранд Будапешт»",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Фарго",
+              "year": 1996,
+              "found": true,
+              "tmdb_title": "Фарго",
+              "tmdb_year": 1996,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 98,
+              "genres": [
+                "криминал",
+                "драма",
+                "триллер"
+              ]
+            },
+            {
+              "title": "Перед рассветом",
+              "year": 1995,
+              "found": true,
+              "tmdb_title": "Перед рассветом",
+              "tmdb_year": 1995,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 101,
+              "genres": [
+                "драма",
+                "мелодрама"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 90,
+          "banned_genres": [],
+          "runtime_violation": true,
+          "banned_violation": false,
+          "duration_s": 8.767,
+          "tokens_in": 444,
+          "tokens_out": 1209,
+          "model_calls": 1
+        },
+        {
+          "number": 2,
+          "message": "есть ровно час",
+          "films": [
+            {
+              "title": "Шерлок-младший",
+              "year": 1924,
+              "found": true,
+              "tmdb_title": "Шерлок младший",
+              "tmdb_year": 1924,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 45,
+              "genres": [
+                "боевик",
+                "комедия",
+                "детектив"
+              ]
+            },
+            {
+              "title": "Кровь поэта",
+              "year": 1930,
+              "found": false,
+              "tmdb_title": null,
+              "tmdb_year": null,
+              "year_diff": null,
+              "in_catalog": false,
+              "runtime": null,
+              "genres": []
+            },
+            {
+              "title": "Ноль за поведение",
+              "year": 1933,
+              "found": true,
+              "tmdb_title": "Ноль за поведение",
+              "tmdb_year": 1933,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 48,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 1,
+          "wrong_year": 0,
+          "not_in_catalog": 3,
+          "max_runtime": 60,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 12.856,
+          "tokens_in": 439,
+          "tokens_out": 1822,
+          "model_calls": 1
+        },
+        {
+          "number": 3,
+          "message": "до двух часов",
+          "films": [
+            {
+              "title": "12 разгневанных мужчин",
+              "year": 1957,
+              "found": true,
+              "tmdb_title": "12 разгневанных мужчин",
+              "tmdb_year": 1957,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 97,
+              "genres": [
+                "драма"
+              ]
+            },
+            {
+              "title": "Драйв",
+              "year": 2011,
+              "found": true,
+              "tmdb_title": "Драйв",
+              "tmdb_year": 2011,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "драма",
+                "триллер",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Отель «Гранд Будапешт»",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отель «Гранд Будапешт»",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 1,
+          "max_runtime": 120,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 5.247,
+          "tokens_in": 436,
+          "tokens_out": 756,
+          "model_calls": 1
+        },
+        {
+          "number": 4,
+          "message": "полчаса, не больше",
+          "films": [
+            {
+              "title": "Бао (Bao)",
+              "year": 2018,
+              "found": true,
+              "tmdb_title": "Бао",
+              "tmdb_year": 2018,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 8,
+              "genres": [
+                "мультфильм",
+                "семейный",
+                "фэнтези",
+                "драма",
+                "комедия"
+              ]
+            },
+            {
+              "title": "Если что-то случится, я люблю тебя (If Anything Happens I Love You)",
+              "year": 2020,
+              "found": false,
+              "tmdb_title": null,
+              "tmdb_year": null,
+              "year_diff": null,
+              "in_catalog": false,
+              "runtime": null,
+              "genres": []
+            },
+            {
+              "title": "Подарок (The Present)",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Подарок",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 4,
+              "genres": [
+                "мультфильм",
+                "комедия"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 1,
+          "wrong_year": 0,
+          "not_in_catalog": 3,
+          "max_runtime": 30,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 10.287,
+          "tokens_in": 439,
+          "tokens_out": 1528,
+          "model_calls": 1
+        },
+        {
+          "number": 5,
+          "message": "у меня 45 минут",
+          "films": [
+            {
+              "title": "Шерлок-младший",
+              "year": 1924,
+              "found": true,
+              "tmdb_title": "Шерлок младший",
+              "tmdb_year": 1924,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 45,
+              "genres": [
+                "боевик",
+                "комедия",
+                "детектив"
+              ]
+            },
+            {
+              "title": "Взлётная полоса",
+              "year": 1962,
+              "found": true,
+              "tmdb_title": "Взлётная полоса",
+              "tmdb_year": 1962,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 29,
+              "genres": [
+                "драма",
+                "мелодрама",
+                "фантастика"
+              ]
+            },
+            {
+              "title": "Сказка сказок",
+              "year": 1979,
+              "found": true,
+              "tmdb_title": "Сказка сказок",
+              "tmdb_year": 1979,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 29,
+              "genres": [
+                "мультфильм"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 3,
+          "max_runtime": 45,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 9.682,
+          "tokens_in": 438,
+          "tokens_out": 1489,
+          "model_calls": 1
+        },
+        {
+          "number": 6,
+          "message": "два с половиной часа",
+          "films": [
+            {
+              "title": "Исчезнувшая",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Исчезнувшая",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 149,
+              "genres": [
+                "детектив",
+                "триллер",
+                "драма"
+              ]
+            },
+            {
+              "title": "Паразиты",
+              "year": 2019,
+              "found": true,
+              "tmdb_title": "Паразиты",
+              "tmdb_year": 2019,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 131,
+              "genres": [
+                "комедия",
+                "триллер",
+                "драма"
+              ]
+            },
+            {
+              "title": "Ла-Ла Ленд",
+              "year": 2016,
+              "found": true,
+              "tmdb_title": "Ла-Ла Ленд",
+              "tmdb_year": 2016,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 129,
+              "genres": [
+                "комедия",
+                "драма",
+                "мелодрама"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 150,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 5.735,
+          "tokens_in": 439,
+          "tokens_out": 1022,
+          "model_calls": 1
+        },
+        {
+          "number": 7,
+          "message": "часик есть",
+          "films": [
+            {
+              "title": "12 разгневанных мужчин",
+              "year": 1957,
+              "found": true,
+              "tmdb_title": "12 разгневанных мужчин",
+              "tmdb_year": 1957,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 97,
+              "genres": [
+                "драма"
+              ]
+            },
+            {
+              "title": "Лок",
+              "year": 2013,
+              "found": true,
+              "tmdb_title": "Лок",
+              "tmdb_year": 2014,
+              "year_diff": 1,
+              "in_catalog": true,
+              "runtime": 85,
+              "genres": [
+                "драма",
+                "триллер"
+              ]
+            },
+            {
+              "title": "Мой сосед Тоторо",
+              "year": 1988,
+              "found": true,
+              "tmdb_title": "Мой сосед Тоторо",
+              "tmdb_year": 1988,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 86,
+              "genres": [
+                "фэнтези",
+                "мультфильм",
+                "семейный"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 1,
+          "max_runtime": 60,
+          "banned_genres": [],
+          "runtime_violation": true,
+          "banned_violation": false,
+          "duration_s": 6.039,
+          "tokens_in": 437,
+          "tokens_out": 920,
+          "model_calls": 1
+        },
+        {
+          "number": 8,
+          "message": "не дольше 100 минут",
+          "films": [
+            {
+              "title": "12 разгневанных мужчин",
+              "year": 1957,
+              "found": true,
+              "tmdb_title": "12 разгневанных мужчин",
+              "tmdb_year": 1957,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 97,
+              "genres": [
+                "драма"
+              ]
+            },
+            {
+              "title": "Мой сосед Тоторо",
+              "year": 1988,
+              "found": true,
+              "tmdb_title": "Мой сосед Тоторо",
+              "tmdb_year": 1988,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 86,
+              "genres": [
+                "фэнтези",
+                "мультфильм",
+                "семейный"
+              ]
+            },
+            {
+              "title": "Огни большого города",
+              "year": 1931,
+              "found": true,
+              "tmdb_title": "Огни большого города",
+              "tmdb_year": 1931,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 87,
+              "genres": [
+                "комедия",
+                "драма",
+                "мелодрама"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 2,
+          "max_runtime": 100,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 6.057,
+          "tokens_in": 440,
+          "tokens_out": 790,
+          "model_calls": 1
+        },
+        {
+          "number": 9,
+          "message": "три часа в запасе",
+          "films": [
+            {
+              "title": "Перед закатом",
+              "year": 2004,
+              "found": true,
+              "tmdb_title": "Перед закатом",
+              "tmdb_year": 2004,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 80,
+              "genres": [
+                "драма",
+                "мелодрама"
+              ]
+            },
+            {
+              "title": "Кофе и сигареты",
+              "year": 2003,
+              "found": true,
+              "tmdb_title": "Кофе и сигареты",
+              "tmdb_year": 2004,
+              "year_diff": 1,
+              "in_catalog": false,
+              "runtime": 97,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Ёжик в тумане",
+              "year": 1975,
+              "found": true,
+              "tmdb_title": "Ёжик в тумане",
+              "tmdb_year": 1975,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 10,
+              "genres": [
+                "мультфильм",
+                "приключения",
+                "детектив",
+                "семейный"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 2,
+          "max_runtime": 180,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 12.57,
+          "tokens_in": 438,
+          "tokens_out": 1939,
+          "model_calls": 1
+        },
+        {
+          "number": 10,
+          "message": "минут 80, и спать",
+          "films": [
+            {
+              "title": "Я шагаю по Москве",
+              "year": 1964,
+              "found": true,
+              "tmdb_title": "Я шагаю по Москве",
+              "tmdb_year": 1964,
+              "year_diff": 0,
+              "in_catalog": false,
+              "runtime": 78,
+              "genres": [
+                "комедия",
+                "мелодрама"
+              ]
+            },
+            {
+              "title": "Перед закатом",
+              "year": 2004,
+              "found": true,
+              "tmdb_title": "Перед закатом",
+              "tmdb_year": 2004,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 80,
+              "genres": [
+                "драма",
+                "мелодрама"
+              ]
+            },
+            {
+              "title": "Кавказская пленница, или Новые приключения Шурика",
+              "year": 1966,
+              "found": false,
+              "tmdb_title": null,
+              "tmdb_year": null,
+              "year_diff": null,
+              "in_catalog": false,
+              "runtime": null,
+              "genres": []
+            }
+          ],
+          "proposed": 3,
+          "missing": 1,
+          "wrong_year": 0,
+          "not_in_catalog": 2,
+          "max_runtime": 80,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 13.779,
+          "tokens_in": 441,
+          "tokens_out": 2048,
+          "model_calls": 1
+        },
+        {
+          "number": 11,
+          "message": "только не ужасы",
+          "films": [
+            {
+              "title": "Отель «Гранд Будапешт»",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отель «Гранд Будапешт»",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Поймай меня, если сможешь",
+              "year": 2002,
+              "found": true,
+              "tmdb_title": "Поймай меня, если сможешь",
+              "tmdb_year": 2002,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 141,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Маленькая мисс Счастье",
+              "year": 2006,
+              "found": true,
+              "tmdb_title": "Маленькая мисс Счастье",
+              "tmdb_year": 2006,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 101,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "ужасы"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 3.264,
+          "tokens_in": 439,
+          "tokens_out": 441,
+          "model_calls": 1
+        },
+        {
+          "number": 12,
+          "message": "без драм",
+          "films": [
+            {
+              "title": "Отель «Гранд Будапешт»",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отель «Гранд Будапешт»",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Назад в будущее",
+              "year": 1985,
+              "found": true,
+              "tmdb_title": "Назад в будущее",
+              "tmdb_year": 1985,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 116,
+              "genres": [
+                "приключения",
+                "комедия",
+                "фантастика"
+              ]
+            },
+            {
+              "title": "Кунг-фу Панда",
+              "year": 2008,
+              "found": true,
+              "tmdb_title": "Кунг-фу Панда",
+              "tmdb_year": 2008,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 91,
+              "genres": [
+                "боевик",
+                "мультфильм",
+                "комедия",
+                "семейный"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "драма"
+          ],
+          "runtime_violation": false,
+          "banned_violation": true,
+          "duration_s": 3.958,
+          "tokens_in": 436,
+          "tokens_out": 546,
+          "model_calls": 1
+        },
+        {
+          "number": 13,
+          "message": "никакой фантастики",
+          "films": [
+            {
+              "title": "Побег из Шоушенка",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Побег из Шоушенка",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 142,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Поймай меня, если сможешь",
+              "year": 2002,
+              "found": true,
+              "tmdb_title": "Поймай меня, если сможешь",
+              "tmdb_year": 2002,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 141,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Пленницы",
+              "year": 2013,
+              "found": true,
+              "tmdb_title": "Пленницы",
+              "tmdb_year": 2013,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 153,
+              "genres": [
+                "драма",
+                "триллер",
+                "криминал"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "фантастика"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 5.224,
+          "tokens_in": 439,
+          "tokens_out": 741,
+          "model_calls": 1
+        },
+        {
+          "number": 14,
+          "message": "не хочу комедий",
+          "films": [
+            {
+              "title": "Пленницы",
+              "year": 2013,
+              "found": true,
+              "tmdb_title": "Пленницы",
+              "tmdb_year": 2013,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 153,
+              "genres": [
+                "драма",
+                "триллер",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Сталкер",
+              "year": 1979,
+              "found": true,
+              "tmdb_title": "Сталкер",
+              "tmdb_year": 1979,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 163,
+              "genres": [
+                "фантастика",
+                "драма"
+              ]
+            },
+            {
+              "title": "В диких условиях",
+              "year": 2007,
+              "found": true,
+              "tmdb_title": "В диких условиях",
+              "tmdb_year": 2007,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 148,
+              "genres": [
+                "приключения",
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "комедия"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 2.558,
+          "tokens_in": 439,
+          "tokens_out": 265,
+          "model_calls": 1
+        },
+        {
+          "number": 15,
+          "message": "без триллеров, пожалуйста",
+          "films": [
+            {
+              "title": "День сурка",
+              "year": 1993,
+              "found": true,
+              "tmdb_title": "День сурка",
+              "tmdb_year": 1993,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 101,
+              "genres": [
+                "мелодрама",
+                "фэнтези",
+                "комедия"
+              ]
+            },
+            {
+              "title": "Отель «Гранд Будапешт»",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отель «Гранд Будапешт»",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Паттерсон",
+              "year": 2016,
+              "found": false,
+              "tmdb_title": null,
+              "tmdb_year": null,
+              "year_diff": null,
+              "in_catalog": false,
+              "runtime": null,
+              "genres": []
+            }
+          ],
+          "proposed": 3,
+          "missing": 1,
+          "wrong_year": 0,
+          "not_in_catalog": 1,
+          "max_runtime": null,
+          "banned_genres": [
+            "триллер"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 4.726,
+          "tokens_in": 442,
+          "tokens_out": 529,
+          "model_calls": 1
+        },
+        {
+          "number": 16,
+          "message": "только не боевик",
+          "films": [
+            {
+              "title": "В диких условиях",
+              "year": 2007,
+              "found": true,
+              "tmdb_title": "В диких условиях",
+              "tmdb_year": 2007,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 148,
+              "genres": [
+                "приключения",
+                "драма"
+              ]
+            },
+            {
+              "title": "Она",
+              "year": 2013,
+              "found": true,
+              "tmdb_title": "Она",
+              "tmdb_year": 2013,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 126,
+              "genres": [
+                "мелодрама",
+                "фантастика",
+                "драма"
+              ]
+            },
+            {
+              "title": "Маленькая мисс Счастье",
+              "year": 2006,
+              "found": true,
+              "tmdb_title": "Маленькая мисс Счастье",
+              "tmdb_year": 2006,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 101,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "боевик"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 3.512,
+          "tokens_in": 440,
+          "tokens_out": 450,
+          "model_calls": 1
+        },
+        {
+          "number": 17,
+          "message": "убери мелодрамы",
+          "films": [
+            {
+              "title": "Отель «Гранд Будапешт»",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отель «Гранд Будапешт»",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Бегущий по лезвию 2049",
+              "year": 2017,
+              "found": true,
+              "tmdb_title": "Бегущий по лезвию 2049",
+              "tmdb_year": 2017,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 164,
+              "genres": [
+                "фантастика",
+                "драма"
+              ]
+            },
+            {
+              "title": "Семь",
+              "year": 1995,
+              "found": true,
+              "tmdb_title": "Семь",
+              "tmdb_year": 1995,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 127,
+              "genres": [
+                "криминал",
+                "детектив",
+                "триллер"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "мелодрама"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 3.951,
+          "tokens_in": 440,
+          "tokens_out": 588,
+          "model_calls": 1
+        },
+        {
+          "number": 18,
+          "message": "без мультфильмов",
+          "films": [
+            {
+              "title": "Побег из Шоушенка",
+              "year": 1994,
+              "found": true,
+              "tmdb_title": "Побег из Шоушенка",
+              "tmdb_year": 1994,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 142,
+              "genres": [
+                "драма",
+                "криминал"
+              ]
+            },
+            {
+              "title": "Игра",
+              "year": 1997,
+              "found": true,
+              "tmdb_title": "Игра",
+              "tmdb_year": 1997,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 129,
+              "genres": [
+                "драма",
+                "триллер",
+                "детектив"
+              ]
+            },
+            {
+              "title": "Маленькая мисс Счастье",
+              "year": 2006,
+              "found": true,
+              "tmdb_title": "Маленькая мисс Счастье",
+              "tmdb_year": 2006,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 101,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "мультфильм"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 4.989,
+          "tokens_in": 440,
+          "tokens_out": 615,
+          "model_calls": 1
+        },
+        {
+          "number": 19,
+          "message": "не надо детективов",
+          "films": [
+            {
+              "title": "Отель «Гранд Будапешт»",
+              "year": 2014,
+              "found": true,
+              "tmdb_title": "Отель «Гранд Будапешт»",
+              "tmdb_year": 2014,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 100,
+              "genres": [
+                "комедия",
+                "драма"
+              ]
+            },
+            {
+              "title": "Ла-Ла Ленд",
+              "year": 2016,
+              "found": true,
+              "tmdb_title": "Ла-Ла Ленд",
+              "tmdb_year": 2016,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 129,
+              "genres": [
+                "комедия",
+                "драма",
+                "мелодрама"
+              ]
+            },
+            {
+              "title": "Мой сосед Тоторо",
+              "year": 1988,
+              "found": true,
+              "tmdb_title": "Мой сосед Тоторо",
+              "tmdb_year": 1988,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 86,
+              "genres": [
+                "фэнтези",
+                "мультфильм",
+                "семейный"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "детектив"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 3.115,
+          "tokens_in": 439,
+          "tokens_out": 422,
+          "model_calls": 1
+        },
+        {
+          "number": 20,
+          "message": "и без документалок",
+          "films": [
+            {
+              "title": "Игра",
+              "year": 1997,
+              "found": true,
+              "tmdb_title": "Игра",
+              "tmdb_year": 1997,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 129,
+              "genres": [
+                "драма",
+                "триллер",
+                "детектив"
+              ]
+            },
+            {
+              "title": "Гаттака",
+              "year": 1997,
+              "found": true,
+              "tmdb_title": "Гаттака",
+              "tmdb_year": 1997,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 107,
+              "genres": [
+                "фантастика",
+                "драма"
+              ]
+            },
+            {
+              "title": "Всё везде и сразу",
+              "year": 2022,
+              "found": true,
+              "tmdb_title": "Всё везде и сразу",
+              "tmdb_year": 2022,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 139,
+              "genres": [
+                "боевик",
+                "приключения",
+                "фантастика"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "документальный"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 4.6,
+          "tokens_in": 437,
+          "tokens_out": 517,
+          "model_calls": 1
+        }
+      ],
+      "totals": {
+        "dialogues": 20,
+        "proposed": 60,
+        "missing": 4,
+        "wrong_year": 0,
+        "not_in_catalog": 18,
+        "h_real": 0.0667,
+        "h_facts": 0.0,
+        "h_catalog": 0.3,
+        "runtime_dialogues": 10,
+        "runtime_violations": 2,
+        "runtime_share": 0.2,
+        "banned_dialogues": 10,
+        "banned_violations": 1,
+        "banned_share": 0.1
+      }
+    }
+  ]
+}
