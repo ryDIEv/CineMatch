@@ -1,0 +1,848 @@
+{
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "prompt_version": "1.7",
+  "catalog_size": 10000,
+  "scope": "isolated synthetic user; ratings inserted via public data API; fresh session each run",
+  "runs": [
+    {
+      "label": "before",
+      "message": "устал, один, полтора часа",
+      "duration_s": 11.212,
+      "response": {
+        "contract_version": "0.4.0",
+        "type": "recommendations",
+        "text": "Раз вы устали, обошёлся без триллеров и ужасов и уложился в ваши полтора часа — скажите, если такие рамки не нужны. Что-нибудь из этого зашло?",
+        "movies": [
+          {
+            "movie_id": 7016,
+            "tmdb_id": 938567,
+            "title": "Озорная Такаги. Фильм",
+            "year": 2022,
+            "runtime": 73,
+            "rating": 8.4,
+            "vote_count": 150,
+            "age_rating": null,
+            "genres": [
+              "мультфильм",
+              "комедия",
+              "мелодрама"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/69Mmd2GTnkADlzvY7C2miA4WvQY.jpg",
+            "reason": "Всего 73 минуты и лёгкая комедийная история — самое то, когда сил уже нет, а посмеяться хочется."
+          },
+          {
+            "movie_id": 131,
+            "tmdb_id": 8587,
+            "title": "Король Лев",
+            "year": 1994,
+            "runtime": 88,
+            "rating": 8.25,
+            "vote_count": 20554,
+            "age_rating": "0+",
+            "genres": [
+              "мультфильм",
+              "драма",
+              "семейный"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/4pnTGyQqccNYmjmr8aAS8lvDvBy.jpg",
+            "reason": "Знакомый мультфильм на 88 минут: спокойный вечер в одиночку без напряжения и лишних размышлений."
+          },
+          {
+            "movie_id": 3231,
+            "tmdb_id": 664280,
+            "title": "Дэвид Аттенборо: Жизнь на нашей планете",
+            "year": 2020,
+            "runtime": 83,
+            "rating": 8.421,
+            "vote_count": 489,
+            "age_rating": "6+",
+            "genres": [
+              "драма",
+              "документальный"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/6vZDVpXSAit1iQDakZWHbt5K26n.jpg",
+            "reason": "Размеренный документальный фильм на 83 минуты — можно просто смотреть и отдыхать, ни о чём не думая."
+          }
+        ],
+        "trace": [
+          {
+            "step": "Оценки",
+            "action": "профиль из оценок",
+            "summary": "профиль учтён"
+          },
+          {
+            "step": "Контекст",
+            "action": "extract_context()",
+            "summary": "устал, 90 минут, один"
+          },
+          {
+            "step": "Поиск",
+            "action": "find_movies(без триллер, ужасы; длительность ≤ 90)",
+            "summary": "найдено 15 фильмов"
+          }
+        ],
+        "stage": "dialog",
+        "error_code": null
+      },
+      "tokens_in": 20666,
+      "tokens_out": 1217
+    },
+    {
+      "label": "before",
+      "message": "устал, один, полтора часа",
+      "duration_s": 12.342,
+      "response": {
+        "contract_version": "0.4.0",
+        "type": "recommendations",
+        "text": "Раз вы устали, взял вариант до полутора часов и без триллеров с ужасами — скажите, если так не нужно. Подборка спокойная, под одного: можно просто досмотреть и лечь. Хотите совсем лёгкое или всё-таки с историей?",
+        "movies": [
+          {
+            "movie_id": 7016,
+            "tmdb_id": 938567,
+            "title": "Озорная Такаги. Фильм",
+            "year": 2022,
+            "runtime": 73,
+            "rating": 8.4,
+            "vote_count": 150,
+            "age_rating": null,
+            "genres": [
+              "мультфильм",
+              "комедия",
+              "мелодрама"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/69Mmd2GTnkADlzvY7C2miA4WvQY.jpg",
+            "reason": "Самый короткий вариант — 73 минуты: комедия и мелодрама, смотреть легко и не напрягает после долгого дня."
+          },
+          {
+            "movie_id": 131,
+            "tmdb_id": 8587,
+            "title": "Король Лев",
+            "year": 1994,
+            "runtime": 88,
+            "rating": 8.25,
+            "vote_count": 20554,
+            "age_rating": "0+",
+            "genres": [
+              "мультфильм",
+              "драма",
+              "семейный"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/4pnTGyQqccNYmjmr8aAS8lvDvBy.jpg",
+            "reason": "88 минут знакомой истории про мультфильм и семью — спокойный и предсказуемый вечер, если хочется чего-то родного."
+          },
+          {
+            "movie_id": 3231,
+            "tmdb_id": 664280,
+            "title": "Дэвид Аттенборо: Жизнь на нашей планете",
+            "year": 2020,
+            "runtime": 83,
+            "rating": 8.421,
+            "vote_count": 489,
+            "age_rating": "6+",
+            "genres": [
+              "драма",
+              "документальный"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/6vZDVpXSAit1iQDakZWHbt5K26n.jpg",
+            "reason": "83 минуты документального кино про природу: размеренно и красиво, без резких поворотов — как раз для уставшего."
+          }
+        ],
+        "trace": [
+          {
+            "step": "Оценки",
+            "action": "профиль из оценок",
+            "summary": "профиль учтён"
+          },
+          {
+            "step": "Погода",
+            "action": "get_weather()",
+            "summary": "Москва, облачно, −3°"
+          },
+          {
+            "step": "Контекст",
+            "action": "extract_context()",
+            "summary": "устал, 90 минут, один"
+          },
+          {
+            "step": "Поиск",
+            "action": "find_movies(без триллер, ужасы; длительность ≤ 90)",
+            "summary": "найдено 15 фильмов"
+          }
+        ],
+        "stage": "dialog",
+        "error_code": null
+      },
+      "tokens_in": 26328,
+      "tokens_out": 1306
+    },
+    {
+      "label": "before",
+      "message": "устал, один, полтора часа",
+      "duration_s": 12.394,
+      "response": {
+        "contract_version": "0.4.0",
+        "type": "recommendations",
+        "text": "Раз вы устали, взял без триллеров и ужасов и уложил всё в полтора часа — ничего напряжённого. Что-то из этого ближе к тому, чего хочется сейчас?",
+        "movies": [
+          {
+            "movie_id": 7016,
+            "tmdb_id": 938567,
+            "title": "Озорная Такаги. Фильм",
+            "year": 2022,
+            "runtime": 73,
+            "rating": 8.4,
+            "vote_count": 150,
+            "age_rating": null,
+            "genres": [
+              "мультфильм",
+              "комедия",
+              "мелодрама"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/69Mmd2GTnkADlzvY7C2miA4WvQY.jpg",
+            "reason": "Всего 73 минуты и лёгкая комедийная мелодрама — самое необременительное для уставшего вечера в одиночку."
+          },
+          {
+            "movie_id": 3231,
+            "tmdb_id": 664280,
+            "title": "Дэвид Аттенборо: Жизнь на нашей планете",
+            "year": 2020,
+            "runtime": 83,
+            "rating": 8.421,
+            "vote_count": 489,
+            "age_rating": "6+",
+            "genres": [
+              "драма",
+              "документальный"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/6vZDVpXSAit1iQDakZWHbt5K26n.jpg",
+            "reason": "Спокойный документальный фильм на 83 минуты: смотреть можно почти расслабленно, без сюжетного напряжения."
+          },
+          {
+            "movie_id": 131,
+            "tmdb_id": 8587,
+            "title": "Король Лев",
+            "year": 1994,
+            "runtime": 88,
+            "rating": 8.25,
+            "vote_count": 20554,
+            "age_rating": "0+",
+            "genres": [
+              "мультфильм",
+              "драма",
+              "семейный"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/4pnTGyQqccNYmjmr8aAS8lvDvBy.jpg",
+            "reason": "Знакомая классика на 88 минут — душевная история, которую не нужно держать в голове после рабочего дня."
+          }
+        ],
+        "trace": [
+          {
+            "step": "Оценки",
+            "action": "профиль из оценок",
+            "summary": "профиль учтён"
+          },
+          {
+            "step": "Контекст",
+            "action": "extract_context()",
+            "summary": "устал, 90 минут, один"
+          },
+          {
+            "step": "Поиск",
+            "action": "find_movies(без триллер, ужасы; длительность ≤ 90)",
+            "summary": "найдено 15 фильмов"
+          }
+        ],
+        "stage": "dialog",
+        "error_code": null
+      },
+      "tokens_in": 20515,
+      "tokens_out": 1476
+    },
+    {
+      "label": "after",
+      "message": "устал, один, полтора часа",
+      "duration_s": 13.754,
+      "response": {
+        "contract_version": "0.4.0",
+        "type": "recommendations",
+        "text": "Раз вы устали, взял без триллеров и ужасов и уложил всё в полтора часа. Если хочется совсем без напряжения, начните с самого короткого — что скажете?",
+        "movies": [
+          {
+            "movie_id": 943,
+            "tmdb_id": 10386,
+            "title": "Стальной гигант",
+            "year": 1999,
+            "runtime": 86,
+            "rating": 7.966,
+            "vote_count": 6518,
+            "age_rating": "6+",
+            "genres": [
+              "приключения",
+              "мультфильм",
+              "драма",
+              "фантастика",
+              "семейный"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/yI24OCqqpXi6WsjfJkZmGepVnCD.jpg",
+            "reason": "Тёплая фантастика с драмой — оба жанра у вас в любимых, а к усталому вечеру смотрится мягко. И всего 86 минут."
+          },
+          {
+            "movie_id": 795,
+            "tmdb_id": 1244492,
+            "title": "Оглянись",
+            "year": 2024,
+            "runtime": 62,
+            "rating": 8.226,
+            "vote_count": 763,
+            "age_rating": "16+",
+            "genres": [
+              "мультфильм",
+              "драма"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/kFb41VTJQhIKU0JXCCyMF8nyq8e.jpg",
+            "reason": "Короткая аниме-драма на 62 минуты: успеете целиком и без перегруза после тяжёлого дня."
+          },
+          {
+            "movie_id": 5323,
+            "tmdb_id": 632632,
+            "title": "Дарованный. Фильм",
+            "year": 2020,
+            "runtime": 60,
+            "rating": 8.223,
+            "vote_count": 430,
+            "age_rating": null,
+            "genres": [
+              "мультфильм",
+              "драма",
+              "музыка",
+              "мелодрама"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/x53z2oKgpz1twX1FuhSL0tyIc4w.jpg",
+            "reason": "Ровно час, и музыка внутри — один из ваших любимых жанров. Спокойный вариант, когда смотрите один."
+          }
+        ],
+        "trace": [
+          {
+            "step": "Оценки",
+            "action": "профиль из оценок",
+            "summary": "профиль учтён"
+          },
+          {
+            "step": "Контекст",
+            "action": "extract_context()",
+            "summary": "устал, 90 минут, один"
+          },
+          {
+            "step": "Поиск",
+            "action": "find_movies(без триллер, ужасы; длительность ≤ 90)",
+            "summary": "найдено 15 фильмов"
+          }
+        ],
+        "stage": "dialog",
+        "error_code": null
+      },
+      "tokens_in": 20866,
+      "tokens_out": 1676
+    },
+    {
+      "label": "after",
+      "message": "устал, один, полтора часа",
+      "duration_s": 11.151,
+      "response": {
+        "contract_version": "0.4.0",
+        "type": "recommendations",
+        "text": "Раз вы устали, взял покороче и без триллеров с ужасами — всё укладывается в полтора часа, смотреть одному спокойно. Хотите что-то совсем тихое или наоборот чуть поживее?",
+        "movies": [
+          {
+            "movie_id": 943,
+            "tmdb_id": 10386,
+            "title": "Стальной гигант",
+            "year": 1999,
+            "runtime": 86,
+            "rating": 7.966,
+            "vote_count": 6518,
+            "age_rating": "6+",
+            "genres": [
+              "приключения",
+              "мультфильм",
+              "драма",
+              "фантастика",
+              "семейный"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/yI24OCqqpXi6WsjfJkZmGepVnCD.jpg",
+            "reason": "Анимационная драма на 86 минут: неспешная история, после которой не нужно держаться за подлокотники — как раз под уставший вечер."
+          },
+          {
+            "movie_id": 795,
+            "tmdb_id": 1244492,
+            "title": "Оглянись",
+            "year": 2024,
+            "runtime": 62,
+            "rating": 8.226,
+            "vote_count": 763,
+            "age_rating": "16+",
+            "genres": [
+              "мультфильм",
+              "драма"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/kFb41VTJQhIKU0JXCCyMF8nyq8e.jpg",
+            "reason": "62 минуты, мягкая анимация и тихая драма — короткий и спокойный вариант, если хочется просто выдохнуть."
+          },
+          {
+            "movie_id": 3231,
+            "tmdb_id": 664280,
+            "title": "Дэвид Аттенборо: Жизнь на нашей планете",
+            "year": 2020,
+            "runtime": 83,
+            "rating": 8.421,
+            "vote_count": 489,
+            "age_rating": "6+",
+            "genres": [
+              "драма",
+              "документальный"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/6vZDVpXSAit1iQDakZWHbt5K26n.jpg",
+            "reason": "Документальный фильм на 83 минуты: ровный ритм и никакого напряжения — самое расслабленное из подборки."
+          }
+        ],
+        "trace": [
+          {
+            "step": "Оценки",
+            "action": "профиль из оценок",
+            "summary": "профиль учтён"
+          },
+          {
+            "step": "Контекст",
+            "action": "extract_context()",
+            "summary": "устал, 90 минут, один"
+          },
+          {
+            "step": "Поиск",
+            "action": "find_movies(без триллер, ужасы; длительность ≤ 90)",
+            "summary": "найдено 15 фильмов"
+          }
+        ],
+        "stage": "dialog",
+        "error_code": null
+      },
+      "tokens_in": 20771,
+      "tokens_out": 1264
+    },
+    {
+      "label": "after",
+      "message": "устал, один, полтора часа",
+      "duration_s": 13.133,
+      "response": {
+        "contract_version": "0.4.0",
+        "type": "recommendations",
+        "text": "Собрал на спокойный вечер в одиночку — всё укладывается в полтора часа. Раз вы устали, обошёлся без триллеров и ужасов, скажите, если это лишнее. Хочется чего-то тёплого и знакомого или лучше посмешнее?",
+        "movies": [
+          {
+            "movie_id": 943,
+            "tmdb_id": 10386,
+            "title": "Стальной гигант",
+            "year": 1999,
+            "runtime": 86,
+            "rating": 7.966,
+            "vote_count": 6518,
+            "age_rating": "6+",
+            "genres": [
+              "приключения",
+              "мультфильм",
+              "драма",
+              "фантастика",
+              "семейный"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/yI24OCqqpXi6WsjfJkZmGepVnCD.jpg",
+            "reason": "Тёплая фантастика с драмой — как раз ваши любимые жанры, и всего 86 минут на уставший вечер."
+          },
+          {
+            "movie_id": 5323,
+            "tmdb_id": 632632,
+            "title": "Дарованный. Фильм",
+            "year": 2020,
+            "runtime": 60,
+            "rating": 8.223,
+            "vote_count": 430,
+            "age_rating": null,
+            "genres": [
+              "мультфильм",
+              "драма",
+              "музыка",
+              "мелодрама"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/x53z2oKgpz1twX1FuhSL0tyIc4w.jpg",
+            "reason": "Мультфильм на час с музыкой и мелодрамой: успеете посмотреть и лечь пораньше."
+          },
+          {
+            "movie_id": 131,
+            "tmdb_id": 8587,
+            "title": "Король Лев",
+            "year": 1994,
+            "runtime": 88,
+            "rating": 8.25,
+            "vote_count": 20554,
+            "age_rating": "0+",
+            "genres": [
+              "мультфильм",
+              "драма",
+              "семейный"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/4pnTGyQqccNYmjmr8aAS8lvDvBy.jpg",
+            "reason": "Знакомая история на 88 минут — ничего не нужно держать в голове, можно просто смотреть."
+          }
+        ],
+        "trace": [
+          {
+            "step": "Оценки",
+            "action": "профиль из оценок",
+            "summary": "профиль учтён"
+          },
+          {
+            "step": "Погода",
+            "action": "get_weather()",
+            "summary": "Москва, облачно, −3°"
+          },
+          {
+            "step": "Контекст",
+            "action": "extract_context()",
+            "summary": "устал, 90 минут, один"
+          },
+          {
+            "step": "Поиск",
+            "action": "find_movies(без триллер, ужасы; длительность ≤ 90)",
+            "summary": "найдено 15 фильмов"
+          }
+        ],
+        "stage": "dialog",
+        "error_code": null
+      },
+      "tokens_in": 21289,
+      "tokens_out": 1694
+    },
+    {
+      "label": "calm",
+      "message": "весь день на нервах, хочу спокойное",
+      "duration_s": 14.977,
+      "response": {
+        "contract_version": "0.4.0",
+        "type": "recommendations",
+        "text": "Раз день был на нервах, взял спокойное, без триллеров и ужасов и до двух часов — скажите, если такие рамки лишние. Что-то из этого кажется вам на вечер?",
+        "movies": [
+          {
+            "movie_id": 111,
+            "tmdb_id": 372058,
+            "title": "Твоё имя",
+            "year": 2016,
+            "runtime": 110,
+            "rating": 8.491,
+            "vote_count": 13298,
+            "age_rating": "6+",
+            "genres": [
+              "мультфильм",
+              "драма",
+              "мелодрама"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/iH2WDCYLIUjc7oPWRT7Kxgxza6k.jpg",
+            "reason": "Мультфильм с драмой и мелодрамой, 110 минут: тихая история, в которой ничего не дёргает — как раз чтобы отпустило после нервного дня."
+          },
+          {
+            "movie_id": 3231,
+            "tmdb_id": 664280,
+            "title": "Дэвид Аттенборо: Жизнь на нашей планете",
+            "year": 2020,
+            "runtime": 83,
+            "rating": 8.421,
+            "vote_count": 489,
+            "age_rating": "6+",
+            "genres": [
+              "драма",
+              "документальный"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/6vZDVpXSAit1iQDakZWHbt5K26n.jpg",
+            "reason": "Документальный фильм на 83 минуты — самое размеренное и предсказуемое из всего, что нашлось, под спокойный вечер под облаками."
+          },
+          {
+            "movie_id": 302,
+            "tmdb_id": 637,
+            "title": "Жизнь прекрасна",
+            "year": 1997,
+            "runtime": 116,
+            "rating": 8.433,
+            "vote_count": 14495,
+            "age_rating": "12+",
+            "genres": [
+              "драма",
+              "комедия"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/seSip2zebLmHzDHfLstRF6yyqqq.jpg",
+            "reason": "Драма с комедией на 116 минут: тёплое и доброе кино, которое вы просили — спокойное, без напряжения."
+          }
+        ],
+        "trace": [
+          {
+            "step": "Оценки",
+            "action": "профиль из оценок",
+            "summary": "профиль учтён"
+          },
+          {
+            "step": "Погода",
+            "action": "get_weather()",
+            "summary": "Москва, облачно, −3°"
+          },
+          {
+            "step": "Контекст",
+            "action": "extract_context()",
+            "summary": "напряжённый день, Хочет спокойное — после напряжённого дня"
+          },
+          {
+            "step": "Поиск",
+            "action": "find_movies(без триллер, ужасы; длительность ≤ 120)",
+            "summary": "найдено 15 фильмов"
+          }
+        ],
+        "stage": "dialog",
+        "error_code": null
+      },
+      "tokens_in": 21156,
+      "tokens_out": 1981
+    },
+    {
+      "label": "calm",
+      "message": "весь день на нервах, хочу спокойное",
+      "duration_s": 18.609,
+      "response": {
+        "contract_version": "0.4.0",
+        "type": "recommendations",
+        "text": "Раз день был на нервах, взял спокойное, до двух часов и без триллеров с ужасами — если такие рамки лишние, скажите. Сколько примерно времени у вас на вечер?",
+        "movies": [
+          {
+            "movie_id": 3231,
+            "tmdb_id": 664280,
+            "title": "Дэвид Аттенборо: Жизнь на нашей планете",
+            "year": 2020,
+            "runtime": 83,
+            "rating": 8.421,
+            "vote_count": 489,
+            "age_rating": "6+",
+            "genres": [
+              "драма",
+              "документальный"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/6vZDVpXSAit1iQDakZWHbt5K26n.jpg",
+            "reason": "Самый безопасный вариант после нервного дня: 83 минуты, размеренный документальный фильм без резких поворотов."
+          },
+          {
+            "movie_id": 111,
+            "tmdb_id": 372058,
+            "title": "Твоё имя",
+            "year": 2016,
+            "runtime": 110,
+            "rating": 8.491,
+            "vote_count": 13298,
+            "age_rating": "6+",
+            "genres": [
+              "мультфильм",
+              "драма",
+              "мелодрама"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/iH2WDCYLIUjc7oPWRT7Kxgxza6k.jpg",
+            "reason": "Мягкая и красивая история на 110 минут: спокойный темп и никакого напряжения, только мелодрама."
+          },
+          {
+            "movie_id": 1344,
+            "tmdb_id": 1330021,
+            "title": "Необычайно умные создания",
+            "year": 2026,
+            "runtime": 114,
+            "rating": 8.301,
+            "vote_count": 1058,
+            "age_rating": "12+",
+            "genres": [
+              "драма",
+              "детектив"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/3odwuuWv6v7RQpI4GtJdxDVlice.jpg",
+            "reason": "Тихая тёплая драма на 114 минут — предсказуемо по настроению и без острых сцен, чтобы выдохнуть."
+          }
+        ],
+        "trace": [
+          {
+            "step": "Оценки",
+            "action": "профиль из оценок",
+            "summary": "профиль учтён"
+          },
+          {
+            "step": "Погода",
+            "action": "get_weather()",
+            "summary": "Москва, облачно, −3°"
+          },
+          {
+            "step": "Контекст",
+            "action": "extract_context()",
+            "summary": "напряжённый день"
+          },
+          {
+            "step": "Поиск",
+            "action": "find_movies(без триллер, ужасы; длительность ≤ 120)",
+            "summary": "найдено 15 фильмов"
+          }
+        ],
+        "stage": "dialog",
+        "error_code": null
+      },
+      "tokens_in": 20976,
+      "tokens_out": 2780
+    },
+    {
+      "label": "calm",
+      "message": "весь день на нервах, хочу спокойное",
+      "duration_s": 13.699,
+      "response": {
+        "contract_version": "0.4.0",
+        "type": "recommendations",
+        "text": "Раз день был на нервах, взял спокойное и предсказуемое: без триллеров и ужасов, не длиннее двух часов — скажите, если такие рамки не нужны. Собрал тёплые истории без резких поворотов, чтобы можно было просто выдохнуть. Сколько у вас есть времени?",
+        "movies": [
+          {
+            "movie_id": 3183,
+            "tmdb_id": 5528,
+            "title": "Хористы",
+            "year": 2004,
+            "runtime": 95,
+            "rating": 7.742,
+            "vote_count": 2725,
+            "age_rating": "12+",
+            "genres": [
+              "драма",
+              "комедия",
+              "музыка"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/jA0H54WJBuLdv35w6dI1DzhqMpt.jpg",
+            "reason": "Спокойная история про хор мальчиков и музыку: ровный ритм без нервов, всего 95 минут — как раз чтобы выдохнуть."
+          },
+          {
+            "movie_id": 168,
+            "tmdb_id": 77338,
+            "title": "1+1",
+            "year": 2011,
+            "runtime": 113,
+            "rating": 8.274,
+            "vote_count": 19204,
+            "age_rating": "16+",
+            "genres": [
+              "драма",
+              "комедия"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/zQsq95pYgjhJwYKqoFdeXlVse88.jpg",
+            "reason": "Тёплая комедия с драмой, где всё идёт своим чередом и заканчивается хорошо — то, что нужно после тяжёлого дня."
+          },
+          {
+            "movie_id": 2490,
+            "tmdb_id": 838240,
+            "title": "Мечты робота",
+            "year": 2023,
+            "runtime": 102,
+            "rating": 7.95,
+            "vote_count": 900,
+            "age_rating": "12+",
+            "genres": [
+              "мультфильм",
+              "драма",
+              "комедия",
+              "фантастика"
+            ],
+            "poster_url": "https://image.tmdb.org/t/p/w342/vI18dkNvHa1pPGkoNOxoDMg8BpD.jpg",
+            "reason": "Тихий мультфильм-притча на 102 минуты: мягкая картинка и никакого напряжения, зато есть над чем подумать."
+          }
+        ],
+        "trace": [
+          {
+            "step": "Оценки",
+            "action": "профиль из оценок",
+            "summary": "профиль учтён"
+          },
+          {
+            "step": "Погода",
+            "action": "get_weather()",
+            "summary": "Москва, облачно, −3°"
+          },
+          {
+            "step": "Контекст",
+            "action": "extract_context()",
+            "summary": "напряжённый день, Весь день на нервах, хочет спокойное"
+          },
+          {
+            "step": "Поиск",
+            "action": "find_movies(жанры: драма, комедия; без триллер, ужасы; длительность ≤ 120)",
+            "summary": "найдено 15 фильмов"
+          }
+        ],
+        "stage": "dialog",
+        "error_code": null
+      },
+      "tokens_in": 21035,
+      "tokens_out": 1712
+    },
+    {
+      "label": "taste",
+      "message": "Что я люблю?",
+      "duration_s": 4.03,
+      "response": {
+        "contract_version": "0.4.0",
+        "type": "message",
+        "text": "Больше всего вам заходит драма, следом фантастика, криминал и музыка — а вот ужасы пока в минусе. Из актёров выше всех в профиле Эми Адамс, Форест Уитакер и Джереми Реннер. Собрать вечер вокруг чего-то из этого?",
+        "movies": [],
+        "trace": [
+          {
+            "step": "Оценки",
+            "action": "профиль из оценок",
+            "summary": "профиль учтён"
+          },
+          {
+            "step": "Оценки",
+            "action": "get_user_profile()",
+            "summary": "оценок: 4, жанров: 7"
+          }
+        ],
+        "stage": "dialog",
+        "error_code": null
+      },
+      "tokens_in": 12325,
+      "tokens_out": 257
+    }
+  ],
+  "profile": {
+    "genre_weights": {
+      "драма": 0.426,
+      "фантастика": 0.25,
+      "криминал": 0.194,
+      "музыка": 0.194,
+      "ужасы": -0.194,
+      "триллер": 0.13,
+      "детектив": 0.044
+    },
+    "actor_weights": {
+      "Jadyn Malone": 0.25,
+      "Джереми Реннер": 0.25,
+      "Джулия Скарлетт Дэн": 0.25,
+      "Майкл Стулбарг": 0.25,
+      "Марк О'Брайен": 0.25,
+      "Форест Уитакер": 0.25,
+      "Фрэнк Шорпион": 0.25,
+      "Ци Ма": 0.25,
+      "Эбигейл Пниовски": 0.25,
+      "Эми Адамс": 0.25,
+      "Austin Stowell": 0.194,
+      "Damon Gupton": 0.194,
+      "Josh Pais": 0.194,
+      "Max Kasch": 0.194,
+      "Nate Lang": 0.194,
+      "Suanne Spoke": 0.194,
+      "Бетти Гэбриел": -0.194,
+      "Билл Кэмп": 0.194,
+      "Бретт Каллен": 0.194,
+      "Брэдли Уитфорд": -0.194
+    },
+    "ratings_count": 4
+  }
+}

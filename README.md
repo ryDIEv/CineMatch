@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/ryDIEv/CineMatch/actions/workflows/docs.yml/badge.svg)](https://github.com/ryDIEv/CineMatch/actions/workflows/docs.yml)
 [![Лицензия: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Версия: 0.1.0](https://img.shields.io/badge/version-0.1.0-blue.svg)](CHANGELOG.md)
+[![Версия: 0.1.0](https://img.shields.io/github/v/release/ryDIEv/CineMatch)](CHANGELOG.md)
 [![Python 3.14](https://img.shields.io/badge/python-3.14-blue.svg)](pyproject.toml)
 [![Node 24](https://img.shields.io/badge/node-24-5FA04E.svg)](Dockerfile.frontend)
 
@@ -163,7 +163,7 @@ npm run dev      # http://localhost:5173, запросы /api проксирую
 ## Тесты
 
 ```bash
-uv run pytest -q          # 572 теста без модели
+uv run pytest -q          # 578 тестов без модели
 uv run pytest -m llm      # 45 тестов с настоящей моделью; нужны ключи
 ```
 
@@ -171,13 +171,15 @@ uv run pytest -m llm      # 45 тестов с настоящей моделью
 
 | Каталог | Тестов | Что проверяет |
 |---|---|---|
-| `tests/agents` | 204 | этапы оркестратора (согласие, город, удаление, история, лимиты), классификатор, инструменты, проверку ответа, трассу, загрузку промптов, регрессии живого показа |
+| `tests/agents` | 210 | этапы оркестратора (согласие, город, удаление, история, лимиты), классификатор, инструменты, проверку ответа, трассу, загрузку промптов, регрессии живого показа |
 | `tests/data` | 246 | схему и миграции, загрузку каталога TMDB (повторы, `--resume`, события), `find_movies`, погоду и кэш, оценки, выборы, профиль, удаление |
 | `tests/interfaces` | 48 | маршруты `/api/v1`, SSE-поток сообщений, согласие, города, историю, `/me`, настройки, `lifespan` |
 | `tests/overall` | 45 | конфигурацию, контракты, коды ошибок, `/health`, журнал, изоляцию окружения |
 | `tests/fakes` | 29 | тестовый двойник модуля данных: сигнатуры, каталог, профиль, сценарии |
 
 `pytest -m llm` проверяет на живой модели 40 запросов не по теме и атак, короткие диалоговые сценарии, замеры времени и сквозной путь «согласие → город → подборка» ([ts-ag.md](docs/testing/ts-ag.md)). Прогон 30 диалогов из `dialogues-30.md` — отдельная методика выбора и оценки модели ([model-eval.md](docs/testing/model-eval.md)). Перед pull request, меняющим поведение агента, тесты с моделью запускаются вручную.
+
+[Протокол и результаты экспериментов декабря](docs/testing/results/2026-12/protocol.md).
 
 CI ([docs.yml](.github/workflows/docs.yml)) на каждый push и pull request проверяет документацию (`python scripts/check_docs.py`), тесты без модели, `ruff check`, `ruff format --check`, размеры файлов и функций, а также сборку веб-приложения.
 

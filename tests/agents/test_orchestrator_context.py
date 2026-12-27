@@ -201,3 +201,31 @@ async def test_classifier_gets_asked_flag_from_session(prompts: PromptLibrary) -
         if isinstance(part, SystemPromptPart) and "Состояние диалога" in part.content
     )
     assert "агент задал уточняющий вопрос" in classifier_prompt
+
+
+async def test_start_resets_evening_context_and_preserves_shown_movies(
+    prompts: PromptLibrary,
+) -> None:
+    """Новый визит очищает контекст и уточнения, но сохраняет подборку (ADR-044)."""
+    data = _dialog_user(FakeDataModule())
+    data.save_session_state(
+        DEFAULT_USER_ID,
+        SessionState(
+            stage="dialog",
+            context=EveningContext(mood="tired", available_minutes=90),
+            clarifications_asked=1,
+            shown_ids=[1, 2, 3],
+            last_shown_ids=[1, 2, 3],
+        ),
+    )
+    script = Script()
+    await _orchestrator(data, prompts, script).handle_user_turn(DEFAULT_USER_ID, "/start")
+    state = data.get_session_state(DEFAULT_USER_ID)
+    assert state.context is None
+    assert state.clarifications_asked == 0
+    assert state.last_shown_ids == state.shown_ids == [1, 2, 3]
+    assert not script.seen
+    await _orchestrator(data, prompts, script).handle_user_turn(DEFAULT_USER_ID, "хочу фантастику")
+    system = "\n".join(script.system_texts())
+    assert "Что уже известно о вечере:" not in system
+    assert "при 90 минутах" not in system

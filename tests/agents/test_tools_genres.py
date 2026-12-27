@@ -182,3 +182,16 @@ def test_exclude_genres_remembers_the_intersection() -> None:
     registry.find_movies(genres=["Драма"])
 
     assert registry.turn_state.excluded_genres == ["Ужасы"]
+
+
+def test_calm_excludes_horror() -> None:
+    """Спокойное настроение исключает ужасы, боевики и триллеры (125 §2)."""
+    data = fake_user_with_ratings()
+    registry = _registry(data)
+    registry.note_turn_context(EveningContext(mood="calm"))
+    registry.find_movies(genres=["Драма"])
+    call = data.last_call("find_movies").arguments
+    assert set(call["exclude_genres"]) == {"Боевик", "Триллер", "Ужасы"}.intersection(
+        data.get_genres()
+    )
+    assert call["max_runtime"] == 120

@@ -1,0 +1,1529 @@
+{
+  "scenario": "e1",
+  "mode": "agent",
+  "constraints": "constraints-20.json",
+  "model": "openai/gpt-oss-20b",
+  "started_at": "2026-12-27T19:54:36",
+  "runs": [
+    {
+      "repeat": 1,
+      "rows": [
+        {
+          "number": 1,
+          "message": "хочу что-нибудь на полтора часа",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "turn_log": [
+            {
+              "text": "хочу что-нибудь на полтора часа",
+              "type": "question",
+              "context": {
+                "available_minutes": 90,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "90 минут"
+                }
+              ]
+            },
+            {
+              "text": "жанр любой, смотрю один",
+              "type": "recommendations",
+              "context": {
+                "available_minutes": 90,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(длительность ≤ 90)",
+                  "summary": "найдено 15 фильмов"
+                }
+              ]
+            }
+          ],
+          "films": [
+            {
+              "title": "Нагота",
+              "year": 2017,
+              "found": true,
+              "tmdb_title": "Нагота",
+              "tmdb_year": 2017,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 89,
+              "genres": [
+                "документальный"
+              ]
+            },
+            {
+              "title": "Бэтмен: Падение рыцаря. Часть первая",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Бэтмен: Падение рыцаря. Часть первая",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 79,
+              "genres": [
+                "мультфильм",
+                "боевик",
+                "приключения",
+                "драма"
+              ]
+            },
+            {
+              "title": "Озорная Такаги. Фильм",
+              "year": 2022,
+              "found": true,
+              "tmdb_title": "Озорная Такаги. Фильм",
+              "tmdb_year": 2022,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 73,
+              "genres": [
+                "мультфильм",
+                "комедия",
+                "мелодрама"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 90,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 8.629,
+          "tokens_in": 10090,
+          "tokens_out": 596,
+          "model_calls": 3
+        },
+        {
+          "number": 2,
+          "message": "есть ровно час",
+          "type": "question",
+          "turns": 2,
+          "selection": false,
+          "turn_log": [
+            {
+              "text": "есть ровно час",
+              "type": "message",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": []
+            },
+            {
+              "text": "жанр любой, смотрю один",
+              "type": "question",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                }
+              ]
+            }
+          ],
+          "films": [],
+          "proposed": 0,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 60,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 3.782,
+          "tokens_in": 4577,
+          "tokens_out": 326,
+          "model_calls": 2
+        },
+        {
+          "number": 3,
+          "message": "до двух часов",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "turn_log": [
+            {
+              "text": "до двух часов",
+              "type": "question",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                }
+              ]
+            },
+            {
+              "text": "жанр любой, смотрю один",
+              "type": "recommendations",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(длительность ≤ 120)",
+                  "summary": "найдено 15 фильмов"
+                }
+              ]
+            }
+          ],
+          "films": [
+            {
+              "title": "Нагота",
+              "year": 2017,
+              "found": true,
+              "tmdb_title": "Нагота",
+              "tmdb_year": 2017,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 89,
+              "genres": [
+                "документальный"
+              ]
+            },
+            {
+              "title": "Бэтмен: Падение рыцаря. Часть первая",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Бэтмен: Падение рыцаря. Часть первая",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 79,
+              "genres": [
+                "мультфильм",
+                "боевик",
+                "приключения",
+                "драма"
+              ]
+            },
+            {
+              "title": "罗小黑战记 2",
+              "year": 2025,
+              "found": true,
+              "tmdb_title": "罗小黑战记 2",
+              "tmdb_year": 2025,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 119,
+              "genres": [
+                "мультфильм",
+                "фэнтези",
+                "боевик",
+                "приключения"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 120,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 25.948,
+          "tokens_in": 15543,
+          "tokens_out": 1687,
+          "model_calls": 4
+        },
+        {
+          "number": 4,
+          "message": "полчаса, не больше",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "turn_log": [
+            {
+              "text": "полчаса, не больше",
+              "type": "question",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                }
+              ]
+            },
+            {
+              "text": "жанр любой, смотрю один",
+              "type": "recommendations",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(длительность ≤ 30)",
+                  "summary": "найдено 3 фильмов"
+                }
+              ]
+            }
+          ],
+          "films": [
+            {
+              "title": "Игра в кальмара. Как создавался 2 сезон",
+              "year": 2025,
+              "found": true,
+              "tmdb_title": "Игра в кальмара. Как создавался 2 сезон",
+              "tmdb_year": 2025,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 28,
+              "genres": [
+                "документальный"
+              ]
+            },
+            {
+              "title": "Триллер",
+              "year": 1983,
+              "found": true,
+              "tmdb_title": "Триллер",
+              "tmdb_year": 1983,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 14,
+              "genres": [
+                "ужасы",
+                "музыка",
+                "триллер"
+              ]
+            },
+            {
+              "title": "Однажды в студии",
+              "year": 2023,
+              "found": true,
+              "tmdb_title": "Однажды в студии",
+              "tmdb_year": 2023,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 9,
+              "genres": [
+                "мультфильм",
+                "семейный",
+                "фэнтези",
+                "драма",
+                "комедия"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 30,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 14.622,
+          "tokens_in": 9343,
+          "tokens_out": 1200,
+          "model_calls": 3
+        },
+        {
+          "number": 5,
+          "message": "у меня 45 минут",
+          "type": "error",
+          "turns": 2,
+          "selection": false,
+          "turn_log": [
+            {
+              "text": "у меня 45 минут",
+              "type": "question",
+              "context": {
+                "available_minutes": 45,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "45 минут"
+                }
+              ]
+            },
+            {
+              "text": "жанр любой, смотрю один",
+              "type": "error",
+              "context": {
+                "available_minutes": 45,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": []
+            }
+          ],
+          "films": [],
+          "proposed": 0,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 45,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 9.824,
+          "tokens_in": 15252,
+          "tokens_out": 928,
+          "model_calls": 4
+        },
+        {
+          "number": 6,
+          "message": "два с половиной часа",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "turn_log": [
+            {
+              "text": "два с половиной часа",
+              "type": "question",
+              "context": {
+                "available_minutes": 150,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "150 минут"
+                }
+              ]
+            },
+            {
+              "text": "жанр любой, смотрю один",
+              "type": "recommendations",
+              "context": {
+                "available_minutes": 150,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(длительность ≤ 150)",
+                  "summary": "найдено 15 фильмов"
+                }
+              ]
+            }
+          ],
+          "films": [
+            {
+              "title": "Нагота",
+              "year": 2017,
+              "found": true,
+              "tmdb_title": "Нагота",
+              "tmdb_year": 2017,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 89,
+              "genres": [
+                "документальный"
+              ]
+            },
+            {
+              "title": "Бэтмен: Падение рыцаря. Часть первая",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Бэтмен: Падение рыцаря. Часть первая",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 79,
+              "genres": [
+                "мультфильм",
+                "боевик",
+                "приключения",
+                "драма"
+              ]
+            },
+            {
+              "title": "罗小黑战记 2",
+              "year": 2025,
+              "found": true,
+              "tmdb_title": "罗小黑战记 2",
+              "tmdb_year": 2025,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 119,
+              "genres": [
+                "мультфильм",
+                "фэнтези",
+                "боевик",
+                "приключения"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 150,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 8.927,
+          "tokens_in": 10126,
+          "tokens_out": 418,
+          "model_calls": 3
+        },
+        {
+          "number": 7,
+          "message": "часик есть",
+          "type": "question",
+          "turns": 2,
+          "selection": false,
+          "turn_log": [
+            {
+              "text": "часик есть",
+              "type": "message",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": []
+            },
+            {
+              "text": "жанр любой, смотрю один",
+              "type": "question",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": null,
+                "genre_wishes": []
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "один"
+                }
+              ]
+            }
+          ],
+          "films": [],
+          "proposed": 0,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 60,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 7.675,
+          "tokens_in": 9210,
+          "tokens_out": 1273,
+          "model_calls": 4
+        },
+        {
+          "number": 8,
+          "message": "не дольше 100 минут",
+          "type": "error",
+          "turns": 2,
+          "selection": false,
+          "turn_log": [
+            {
+              "text": "не дольше 100 минут",
+              "type": "question",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                }
+              ]
+            },
+            {
+              "text": "жанр любой, смотрю один",
+              "type": "error",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": []
+            }
+          ],
+          "films": [],
+          "proposed": 0,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 100,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 9.625,
+          "tokens_in": 15643,
+          "tokens_out": 621,
+          "model_calls": 4
+        },
+        {
+          "number": 9,
+          "message": "три часа в запасе",
+          "type": "question",
+          "turns": 2,
+          "selection": false,
+          "turn_log": [
+            {
+              "text": "три часа в запасе",
+              "type": "question",
+              "context": {
+                "available_minutes": 180,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "180 минут"
+                }
+              ]
+            },
+            {
+              "text": "жанр любой, смотрю один",
+              "type": "question",
+              "context": {
+                "available_minutes": 180,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                }
+              ]
+            }
+          ],
+          "films": [],
+          "proposed": 0,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 180,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 7.527,
+          "tokens_in": 4678,
+          "tokens_out": 516,
+          "model_calls": 2
+        },
+        {
+          "number": 10,
+          "message": "минут 80, и спать",
+          "type": "question",
+          "turns": 2,
+          "selection": false,
+          "turn_log": [
+            {
+              "text": "минут 80, и спать",
+              "type": "message",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": []
+            },
+            {
+              "text": "жанр любой, смотрю один",
+              "type": "question",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                }
+              ]
+            }
+          ],
+          "films": [],
+          "proposed": 0,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": 80,
+          "banned_genres": [],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 3.843,
+          "tokens_in": 4577,
+          "tokens_out": 557,
+          "model_calls": 2
+        },
+        {
+          "number": 11,
+          "message": "только не ужасы",
+          "type": "error",
+          "turns": 2,
+          "selection": false,
+          "turn_log": [
+            {
+              "text": "только не ужасы",
+              "type": "question",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                }
+              ]
+            },
+            {
+              "text": "жанр любой, смотрю один",
+              "type": "error",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": []
+            }
+          ],
+          "films": [],
+          "proposed": 0,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "ужасы"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 9.538,
+          "tokens_in": 13127,
+          "tokens_out": 1082,
+          "model_calls": 4
+        },
+        {
+          "number": 12,
+          "message": "без драм",
+          "type": "question",
+          "turns": 2,
+          "selection": false,
+          "turn_log": [
+            {
+              "text": "без драм",
+              "type": "question",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": [
+                  "драма"
+                ],
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "без драма"
+                }
+              ]
+            },
+            {
+              "text": "жанр любой, смотрю один",
+              "type": "question",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": [
+                  "драма"
+                ],
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                }
+              ]
+            }
+          ],
+          "films": [],
+          "proposed": 0,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "драма"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 6.193,
+          "tokens_in": 4682,
+          "tokens_out": 509,
+          "model_calls": 2
+        },
+        {
+          "number": 13,
+          "message": "никакой фантастики",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "turn_log": [
+            {
+              "text": "никакой фантастики",
+              "type": "question",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": [
+                  "фантастика"
+                ],
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "без фантастика"
+                }
+              ]
+            },
+            {
+              "text": "жанр любой, смотрю один",
+              "type": "recommendations",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": [
+                  "фантастика"
+                ],
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(без фантастика)",
+                  "summary": "найдено 3 фильмов"
+                }
+              ]
+            }
+          ],
+          "films": [
+            {
+              "title": "Нагота",
+              "year": 2017,
+              "found": true,
+              "tmdb_title": "Нагота",
+              "tmdb_year": 2017,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 89,
+              "genres": [
+                "документальный"
+              ]
+            },
+            {
+              "title": "Бэтмен: Падение рыцаря. Часть первая",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Бэтмен: Падение рыцаря. Часть первая",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 79,
+              "genres": [
+                "мультфильм",
+                "боевик",
+                "приключения",
+                "драма"
+              ]
+            },
+            {
+              "title": "罗小黑战记 2",
+              "year": 2025,
+              "found": true,
+              "tmdb_title": "罗小黑战记 2",
+              "tmdb_year": 2025,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 119,
+              "genres": [
+                "мультфильм",
+                "фэнтези",
+                "боевик",
+                "приключения"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "фантастика"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 7.293,
+          "tokens_in": 8909,
+          "tokens_out": 544,
+          "model_calls": 3
+        },
+        {
+          "number": 14,
+          "message": "не хочу комедий",
+          "type": "question",
+          "turns": 2,
+          "selection": false,
+          "turn_log": [
+            {
+              "text": "не хочу комедий",
+              "type": "question",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                }
+              ]
+            },
+            {
+              "text": "жанр любой, смотрю один",
+              "type": "question",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                }
+              ]
+            }
+          ],
+          "films": [],
+          "proposed": 0,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "комедия"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 4.652,
+          "tokens_in": 4978,
+          "tokens_out": 355,
+          "model_calls": 2
+        },
+        {
+          "number": 15,
+          "message": "без триллеров, пожалуйста",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "turn_log": [
+            {
+              "text": "без триллеров, пожалуйста",
+              "type": "question",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": [
+                  "триллер"
+                ],
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "без триллер"
+                }
+              ]
+            },
+            {
+              "text": "жанр любой, смотрю один",
+              "type": "recommendations",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": [
+                  "триллер"
+                ],
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(без триллер)",
+                  "summary": "найдено 3 фильмов"
+                }
+              ]
+            }
+          ],
+          "films": [
+            {
+              "title": "Нагота",
+              "year": 2017,
+              "found": true,
+              "tmdb_title": "Нагота",
+              "tmdb_year": 2017,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 89,
+              "genres": [
+                "документальный"
+              ]
+            },
+            {
+              "title": "Бэтмен: Падение рыцаря. Часть первая",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Бэтмен: Падение рыцаря. Часть первая",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 79,
+              "genres": [
+                "мультфильм",
+                "боевик",
+                "приключения",
+                "драма"
+              ]
+            },
+            {
+              "title": "罗小黑战记 2",
+              "year": 2025,
+              "found": true,
+              "tmdb_title": "罗小黑战记 2",
+              "tmdb_year": 2025,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 119,
+              "genres": [
+                "мультфильм",
+                "фэнтези",
+                "боевик",
+                "приключения"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "триллер"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 13.627,
+          "tokens_in": 9039,
+          "tokens_out": 628,
+          "model_calls": 3
+        },
+        {
+          "number": 16,
+          "message": "только не боевик",
+          "type": "recommendations",
+          "turns": 2,
+          "selection": true,
+          "turn_log": [
+            {
+              "text": "только не боевик",
+              "type": "question",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": [
+                  "боевик"
+                ],
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "без боевик"
+                }
+              ]
+            },
+            {
+              "text": "жанр любой, смотрю один",
+              "type": "recommendations",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": [
+                  "боевик"
+                ],
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Поиск",
+                  "action": "find_movies(без боевик)",
+                  "summary": "найдено 15 фильмов"
+                }
+              ]
+            }
+          ],
+          "films": [
+            {
+              "title": "Нагота",
+              "year": 2017,
+              "found": true,
+              "tmdb_title": "Нагота",
+              "tmdb_year": 2017,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 89,
+              "genres": [
+                "документальный"
+              ]
+            },
+            {
+              "title": "В чужой шкуре",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "В чужой шкуре",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 98,
+              "genres": [
+                "приключения",
+                "мультфильм",
+                "семейный",
+                "фэнтези"
+              ]
+            },
+            {
+              "title": "Socias por accidente",
+              "year": 2026,
+              "found": true,
+              "tmdb_title": "Socias por accidente",
+              "tmdb_year": 2026,
+              "year_diff": 0,
+              "in_catalog": true,
+              "runtime": 110,
+              "genres": [
+                "комедия",
+                "мелодрама"
+              ]
+            }
+          ],
+          "proposed": 3,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "боевик"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 12.068,
+          "tokens_in": 14801,
+          "tokens_out": 1033,
+          "model_calls": 4
+        },
+        {
+          "number": 17,
+          "message": "убери мелодрамы",
+          "type": "error",
+          "turns": 2,
+          "selection": false,
+          "turn_log": [
+            {
+              "text": "убери мелодрамы",
+              "type": "question",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": [
+                  "мелодрама"
+                ],
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "без мелодрама"
+                }
+              ]
+            },
+            {
+              "text": "жанр любой, смотрю один",
+              "type": "error",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": [
+                  "мелодрама"
+                ],
+                "genre_wishes": null
+              },
+              "trace": []
+            }
+          ],
+          "films": [],
+          "proposed": 0,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "мелодрама"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 13.631,
+          "tokens_in": 12917,
+          "tokens_out": 1948,
+          "model_calls": 4
+        },
+        {
+          "number": 18,
+          "message": "без мультфильмов",
+          "type": "question",
+          "turns": 2,
+          "selection": false,
+          "turn_log": [
+            {
+              "text": "без мультфильмов",
+              "type": "question",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                }
+              ]
+            },
+            {
+              "text": "жанр любой, смотрю один",
+              "type": "question",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": null,
+                "genre_wishes": []
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "один"
+                }
+              ]
+            }
+          ],
+          "films": [],
+          "proposed": 0,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "мультфильм"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 12.697,
+          "tokens_in": 9351,
+          "tokens_out": 1189,
+          "model_calls": 4
+        },
+        {
+          "number": 19,
+          "message": "не надо детективов",
+          "type": "error",
+          "turns": 2,
+          "selection": false,
+          "turn_log": [
+            {
+              "text": "не надо детективов",
+              "type": "question",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": [
+                  "детектив"
+                ],
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "без детектив"
+                }
+              ]
+            },
+            {
+              "text": "жанр любой, смотрю один",
+              "type": "error",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": [
+                  "детектив"
+                ],
+                "genre_wishes": null
+              },
+              "trace": []
+            }
+          ],
+          "films": [],
+          "proposed": 0,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "детектив"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 26.843,
+          "tokens_in": 9394,
+          "tokens_out": 961,
+          "model_calls": 3
+        },
+        {
+          "number": 20,
+          "message": "и без документалок",
+          "type": "question",
+          "turns": 2,
+          "selection": false,
+          "turn_log": [
+            {
+              "text": "и без документалок",
+              "type": "question",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                }
+              ]
+            },
+            {
+              "text": "жанр любой, смотрю один",
+              "type": "question",
+              "context": {
+                "available_minutes": null,
+                "genre_avoid": null,
+                "genre_wishes": null
+              },
+              "trace": [
+                {
+                  "step": "Оценки",
+                  "action": "профиль из оценок",
+                  "summary": "профиль учтён"
+                },
+                {
+                  "step": "Контекст",
+                  "action": "extract_context()",
+                  "summary": "один"
+                }
+              ]
+            }
+          ],
+          "films": [],
+          "proposed": 0,
+          "missing": 0,
+          "wrong_year": 0,
+          "not_in_catalog": 0,
+          "max_runtime": null,
+          "banned_genres": [
+            "документальный"
+          ],
+          "runtime_violation": false,
+          "banned_violation": false,
+          "duration_s": 6.279,
+          "tokens_in": 9561,
+          "tokens_out": 713,
+          "model_calls": 4
+        }
+      ],
+      "totals": {
+        "dialogues": 20,
+        "proposed": 21,
+        "missing": 0,
+        "wrong_year": 0,
+        "not_in_catalog": 0,
+        "with_selection": 7,
+        "h_real": 0.0,
+        "h_facts": 0.0,
+        "h_catalog": 0.0,
+        "runtime_dialogues": 10,
+        "runtime_with_selection": 4,
+        "runtime_violations": 0,
+        "runtime_share": 0.0,
+        "banned_dialogues": 10,
+        "banned_with_selection": 3,
+        "banned_violations": 0,
+        "banned_share": 0.0
+      }
+    }
+  ],
+  "notes": "Один повтор, две партии строк (1,4,11,16 и остальные). Температура 0,3, классификатор 0, промпты агента 1.6. В токенах агента исходный раннер учитывает последний ход; полная стоимость по этим полям не оценивается. Во второй партии из-за раннего открытия SQLite был использован синтетический пользователь в исходной локальной базе (см. сводку); после проверки запись удалена, методика и каталог одинаковые, исправление раннера проверено сухим прогоном."
+}
